@@ -455,6 +455,11 @@ a.btn { text-decoration: none; color: var(--ink); display: inline-flex; align-it
 .cm-vals input { width: 100%; min-width: 120px; font-family: var(--mono); font-size: 13.5px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); padding: 4px 6px; color: var(--ink); }
 .cm-vals input.ai, .cm-grid input.ai, .cm-grid select.ai { border-color: var(--gr8); box-shadow: 0 0 0 1px var(--gr8); background: color-mix(in srgb, var(--gr8) 7%, var(--bg)); }
 .cm-err { color: var(--warn); font-weight: 600; }
+.cm-issues { display: grid; gap: 4px; margin-top: 2px; grid-column: 1 / -1; order: 3; }
+.cm-item > .btns { order: 2; }
+.cm-item > div:first-child { order: 1; }
+.cm-issue { font-size: 13.5px; border-left: 3px solid var(--warn); background: var(--warn-bg); padding: 4px 8px; border-radius: 0 4px 4px 0; }
+.cm-issue.err { font-weight: 600; }
 .cm-vals input.ai.warn { border-color: var(--warn); box-shadow: 0 0 0 2px var(--warn); background: var(--warn-bg); }
 .cm-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: center; }
 .cm-item .t { font-weight: 600; }
@@ -734,7 +739,7 @@ table.ot { min-width: 1000px; }
       <div class="eyebrow">Épület-LCA számoló · dokumentáció</div>
       <h1>Adatforrások és módszertan</h1>
       <p class="lead">Ez az oldal leírja, honnan származik a program minden adata, milyen képletekkel számol, mire alapulnak a javasolt alapértékek, és hol vannak a korlátai. A program minden változásakor frissül; a legutóbbi változások a lap alján, a változásnaplóban vannak.</p>
-      <p class="muted">Dokumentáció állapota: <b>2026. október 28.</b> · programverzió: <b>v22.3</b></p>
+      <p class="muted">Dokumentáció állapota: <b>2026. október 28.</b> · programverzió: <b>v23</b></p>
     </header>
 
     <nav class="toc" aria-label="Tartalom">
@@ -775,6 +780,8 @@ table.ot { min-width: 1000px; }
         <li><b>EPD feltöltése digitális adatcsomagként (ajánlott):</b> az ECO Portalról (portal.eco-platform.org, ingyenes fiókkal) EPD-nként letölthető <b>JSON</b> (ILCD+EPD formátum, ugyanaz, mint az ÖKOBAUDAT-é) közvetlenül beolvasható: a GWP-értékek (összes, fosszilis, biogén, földhasználat) modulonként, az EPD-ben szereplő teljes pontossággal kerülnek be, kiolvasás nélkül; több szcenárió esetén az alapértelmezett. A referenciaáramból jön a deklarált egység és a tömeg (vagy testsűrűség, folyóméter-tömeg), az adminisztratív adatokból a regisztrációs szám, a kiadó, a tulajdonos, az érvényesség, a szabvány és az eredeti EPD-dokumentum hivatkozása. Egyszerre több JSON is feltölthető, ekkor ellenőrzés nélkül mentődnek (az újra feltöltött EPD a meglévőt frissíti). Az ECO Portal feltételei szerint az adatok saját épület-LCA-hoz használhatók, továbbadni nem szabad; ezért a program forrásként az ECO Portalt tünteti fel, és az adat csak a saját, privát anyaglistádba kerül. Az automatikus (API-s) lekérdezés 2026 óta díjköteles, ezért a program nem használja.</li>
         <li><b>EPD feltöltése PDF-ként:</b> a program a feltöltött EPD PDF szövegét a böngészőben olvassa ki (pdf.js 4.10.38, Mozilla; a fájl nem kerül fel sehová, és nem tárolódik), a táblázatsorokat egyben tartva, legfeljebb 60 oldalig. Szkennelt (kép alapú) PDF-ből szöveg nem olvasható ki; ilyenkor a szöveget kézzel kell bemásolni vagy az űrlapot kitölteni.</li>
         <li><b>Beépített kiolvasó (MI nélkül):</b> a program a szövegben megkeresi az EN 15804 eredménytáblázat fejlécét (modulok: A1–A3 vagy A1, A2, A3 külön, A4 … D), majd a GWP-sorokat (összes, fosszilis, biogén, földhasználat; angol, német és magyar elnevezéssel, a GWP-GHG sort kihagyva), és az értékeket a fejléc oszlopaihoz rendeli a szöveg vízszintes helyzete, illetve a sorrend alapján. Az „MND/ND” jelölésű modulok üresen maradnak. Ugyanígy keresi a regisztrációs számot, a programüzemeltetőt, az érvényességet, a szabványt (A1/A2), a deklarált egységet, a testsűrűséget vagy a felületi tömeget, a gyártót és a terméknevet (az első oldal legnagyobb betűs sora). Ingyenes, internet és MI nélkül fut; szokatlan táblázatszerkezetnél tévedhet, ezért az eredményt ellenőrizni kell.</li>
+        <li><b>Saját anyagok ellenőrzése:</b> a program minden saját anyagot ellenőriz betöltéskor: modulonként egyezik-e a GWP összes a fosszilis + biogén + földhasználati rész összegével (±2 %; ha valamelyik előjel megfordításával egyezne, a valószínű helyes értéket is megnevezi), fa terméknél negatív-e a biogén A1–A3 érték, reális-e a testsűrűség (5–9000 kg/m³) vagy a felületi tömeg (0,05–3000 kg/m²), és nem kiugró-e a kg-ra vetített A1–A3 GWP (&gt; 60 kg CO₂e/kg). Az eltéréseket a Saját anyagok listája és az anyagot használó projekt figyelmeztetései jelzik. (Az ÖKOBAUDAT adatainál ugyanez az ellenőrzés 43 616 modulértékből 256-nál talál eltérést; ezek a forrás-EPD-k adatközlésének sajátosságai – pl. a karbonátosodás csak az összesben –, előjelhibát egy sem tartalmaz.)</li>
+        <li><b>Számok beírása:</b> a beviteli mezők elfogadják a tizedesvesszőt és -pontot, az ezres tagolást (szóköz, „1.234,5”, „1,234.5”), a PDF-ből másolt mínuszjel-változatokat (−, –) és az exponenciális alakot (1,2E-3).</li>
         <li><b>Előjelek a PDF-ben:</b> egyes EPD-PDF-ekben a mínuszjel olyan betűtípussal szerepel, amely szövegként nem olvasható ki (a „−6,42E+02”-ből „6,42E+02”, a „3,99E−01”-ből „3,99E01” lesz). A program ezt felismeri: ha a táblázatban „E+” kitevős számok mellett előjel nélküli kitevő is van, a kitevőket negatívnak veszi, a számok előjelét pedig a GWP összes = fosszilis + biogén + földhasználat összefüggésből (±2 %) számolja vissza, rögzítve, hogy a fosszilis rész az A–C modulokban pozitív, a D modulban negatív. Amit az összefüggés nem dönt el egyértelműen (pl. elhanyagolhatóan kicsi tag), az A–C-ben pozitív, D-ben negatív lesz. Az így kapott értékek narancs keretet kapnak, és a program kéri az EPD-vel való egyenkénti összevetésüket. A külön betűtípussal szedett, de kiolvasható mínuszjeleket (pl. „−”, Symbol-betűtípus) a program közvetlenül felismeri.</li>
         <li><b>Automatikus kitöltés MI-vel (ha elérhető):</b> ha a beépített kiolvasó nem talál táblázatot, vagy a „Kitöltés MI-vel” gombra kattintasz, a kiolvasott (vagy kézzel bemásolt) szövegből a Claude nyelvi modell tölti ki az űrlapot, a német és angol indikátorneveket is felismerve (kért szabály: a számokat változtatás nélkül átvenni, nem kerekíteni, hiányzó adatot nem kitalálni). A kitöltött mezők jelölve vannak, és mentés előtt az EPD-vel ellenőrizni kell őket; a saját anyag adatlapja jelzi, ha az adatok így kerültek be.</li>
         <li><b>Számítás:</b> a saját anyagokra ugyanazok a képletek és javasolt alapértékek (élettartam, szállítás, hulladék, szerkezeti csoport) vonatkoznak, mint az ÖKOBAUDAT-anyagokra; az adattípus „Saját anyag”.</li>
@@ -896,7 +903,7 @@ table.ot { min-width: 1000px; }
     </section>
 
     <section id="d8c"><h2>8/c. Besorolás (A–G) és életciklus-idővonal</h2>
-      <p><b>Módszertan:</b> a One Click LCA <b>Carbon Heroes Benchmark Program</b> (Kuittinen, M. et al., One Click LCA) szerint egy adott épülettípusra a valós, ellenőrzött épület-LCA-k eredményéből az átlagot és a szórást számolják; az átlag ± 2 szórás tartományt 7 egyenlő sávra osztják (A … G), az átlag a D sávba esik. Hatókör: A1–A3, A4, B4–B5, C1–C4 (A5, B1–B3, B6–B7 és D nélkül), 60 éves vizsgálati időszak, biogén szén nélkül, bruttó belső alapterületre (GIFA) vetítve.</p>
+      <p><b>Módszertan:</b> a One Click LCA <b>Carbon Heroes Benchmark Program</b> (Kuittinen, M. et al., One Click LCA) szerint egy adott épülettípusra a valós, ellenőrzött épület-LCA-k eredményéből az átlagot és a szórást számolják; az átlag ± 2 szórás tartományt 7 egyenlő sávra osztják (A … G), az átlag a D sávba esik. Hatókör: A1–A3, A4, B4–B5, C1–C4 (A5, B1–B3, B6–B7 és D nélkül), 60 éves vizsgálati időszak, biogén szén nélkül, bruttó belső alapterületre (GIFA) vetítve. Ahol az adat nem bontja a GWP-t fosszilis és biogén részre (EN 15804+A1 szerinti adatkészlet, vagy csak „összes” értékkel megadott saját anyag), ott a program a GWP összes értékkel számol, és ezt a besorolás alatt jelzi; fánál ez a tárolt szén miatt kedvezőbb eredményt adhat.</p>
       <ul>
         <li><b>A program számítása:</b> a projekt beállításaitól függetlenül, a fenti egységes hatókörrel: Σ (A1–A3 + A4 + B4 + B5 + C1–C4) a GWP-fosszilis + GWP-földhasználat indikátorral, a cseréket 60 évre számolva, osztva a GIFA-val (ha nincs megadva, a nettó alapterülettel – ez nagyobb fajlagos értéket ad).</li>
         <li><b>Alapértelmezett skála:</b> a felhasználó által megosztott One Click LCA-jelentés sávhatárai: A &lt; 250 · B 250–335 · C 335–420 · D 420–505 · E 505–590 · F 590–675 · G &gt; 675 kg CO₂e/m² (sávszélesség 85; ebből átlag ≈ 462, szórás ≈ 149 kg CO₂e/m²). Ez a jelentés épülettípusára és régiójára érvényes.</li>
@@ -963,6 +970,7 @@ table.ot { min-width: 1000px; }
 
     <section id="d13"><h2>13. Változásnapló</h2>
       <table class="dt"><thead><tr><th>Verzió</th><th>Dátum</th><th>Változás</th></tr></thead><tbody>
+        <tr><td>v23</td><td>2026-11-27</td><td>Átfogó ellenőrzés és javítások: (1) a besorolás (A–G) a GWP-t nem bontó anyagokat (EN 15804+A1, ill. csak „összes” értékkel megadott saját anyag) eddig 0-val vette figyelembe – most a GWP összessel számol, és ezt jelzi; (2) a számmezők a „1.234,5” alakot eddig 1,234-nek, a „−5” alakot 0-nak olvasták – javítva; (3) saját anyag űrlapján a „−6,42E+02” és ezres tagolású értékek is elfogadottak; (4) PDF-ből a szóközzel tagolt ezresek („1 234,5”) nem esnek szét; (5) a saját anyagok automatikus ellenőrzése (összeg, előjel, fa biogén, sűrűség, fajlagos GWP) figyelmeztetéssel a listában és a projektben; (6) figyelmeztetés, ha bontott nézetben anyag kimarad, vagy kg/t mennyiséghez nincs tömeg.</td></tr>
         <tr><td>v22.3</td><td>2026-11-27</td><td>Javítás: EPD PDF-ből a negatív értékek (pl. CLT A1–A3 biogén és összes GWP, D modul) és a negatív kitevők (pl. 3,99E-01) előjele elveszhetett, mert egyes PDF-ekben a mínuszjel nem olvasható ki szövegként. A program ezt most felismeri, az előjeleket visszaszámolja, és narancs kerettel jelöli ellenőrzésre; a külön betűtípusú mínuszjeleket közvetlenül kiolvassa.</td></tr>
         <tr><td>v22.2</td><td>2026-11-27</td><td>Javítás: az anyaglista mennyiség mezőjébe tizedes érték is írható (pl. 12,5 vagy 0,75); korábban gépelés közben a tizedesvessző eltűnt.</td></tr>
         <tr><td>v22.1</td><td>2026-11-19</td><td>Közvetlen ugrás az ECO Portalra: „ECO Portal megnyitása” gomb a Saját anyagok oldalon, és az anyagkeresőben „Gyártói EPD az ECO Portalon” hivatkozás a beírt keresőszóval (új lapon nyílik).</td></tr>
@@ -1034,7 +1042,7 @@ table.ot { min-width: 1000px; }
 <div class="drawer-bg" id="drawer-bg" hidden></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-title" hidden></aside>
 
-<script>window.LCA_CONFIG = {"supabaseUrl": "https://fzgypamwvifbqhuwutmi.supabase.co", "supabaseKey": "sb_publishable_ZD1zMDZ28mVyuPVHsWvMsQ_tg32PrYq", "siteUrl": "https://domos2002.github.io/epulet-lca/", "version": "2026.11.27-0925"};</script>
+<script>window.LCA_CONFIG = {"supabaseUrl": "https://fzgypamwvifbqhuwutmi.supabase.co", "supabaseKey": "sb_publishable_ZD1zMDZ28mVyuPVHsWvMsQ_tg32PrYq", "siteUrl": "https://domos2002.github.io/epulet-lca/", "version": "2026.11.27-1123"};</script>
 <script>
 /* Épület-LCA – platformréteg az önálló (asztali és webes) változathoz.
  * Ugyanazt a felületet adja, amit a program a Claude-oldalon kap (window.claude.use):
@@ -1428,8 +1436,18 @@ table.ot { min-width: 1000px; }
   const fmtKg = v => { if (v == null || isNaN(v)) return "–"; const a = Math.abs(v); return nf(v, a >= 100 ? 0 : a >= 1 ? 1 : a === 0 ? 0 : 2); };
   const fmtT = v => { const a = Math.abs(v); return nf(v, a >= 100 ? 0 : a >= 10 ? 1 : 2); };
   // a mennyiség mező szövege: a beírt alak (tizedesvesszővel), ha az ugyanazt a számot jelenti; különben a szám vesszővel
-  const qText = row => { const n = row.q || 0; if (row.qt != null && row.qt !== "" && parseNum(String(row.qt).replace(/\.(?=.*[,])/g, "")) === n) return row.qt; return n ? String(n).replace(".", ",") : ""; };
-  const parseNum = s => { const v = parseFloat(String(s).replace(/\s/g, "").replace(",", ".")); return isFinite(v) ? v : 0; };
+  const qText = row => { const n = row.q || 0; if (row.qt != null && row.qt !== "" && parseNum(row.qt) === n) return row.qt; return n ? String(n).replace(".", ",") : ""; };
+  // Beírt szám → szám. Kezeli: tizedesvessző és -pont, ezres tagolás (szóköz, „1.234,5”, „1,234.5”, „1.234.567”),
+  // a PDF-ből másolt mínuszjel-változatok (−, –, ‒) és az exponenciális alak (1,2E-3). Értelmezhetetlen → 0.
+  const normNumText = s => {
+    let x = String(s == null ? "" : s).trim().replace(/[\u2010-\u2015\u2212\uFE63\uFF0D](?=\s*[\d.,])/g, "-").replace(/[\u2010-\u2015\u2212\uFE63\uFF0D](?=\d)/g, "-").replace(/[\s\u00A0\u202F']/g, "");
+    const c = x.lastIndexOf(","), d = x.lastIndexOf(".");
+    if (c >= 0 && d >= 0) x = c > d ? x.replace(/\./g, "").replace(",", ".") : x.replace(/,/g, "");      // 1.234,5 | 1,234.5
+    else if (c >= 0) x = (x.match(/,/g).length > 1 ? x.replace(/,/g, "") : x.replace(",", "."));        // 12,5 | 1,234,567
+    else if (d >= 0 && (x.match(/\./g) || []).length > 1) x = x.replace(/\./g, "");                   // 1.234.567
+    return x;
+  };
+  const parseNum = s => { const v = parseFloat(normNumText(s)); return isFinite(v) ? v : 0; };
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   // ---------- projekt állapot
@@ -1894,18 +1912,23 @@ table.ot { min-width: 1000px; }
   function rtValue(p) {
     // a besorolás saját számítása: 60 év, fosszilis + földhasználat, A1–A3, A4, B4–B5, C1–C4
     const keep = P, keepCur = CUR; P = Object.assign({}, p, { rsp: 60, mods: Object.assign({}, p.mods, { A45: true, B: true, C: true }) });
-    let tot = 0, a5 = false;
+    let tot = 0, a5 = false; const fb = new Set();
     try {
       p.rows.forEach(row => {
-        ["f", "l"].forEach(ind => {
-          const r = calcRow(row, ind);
-          ["A1-A3", "A4", "B4", "B5", "C1", "C2", "C3", "C4"].forEach(m => { if (r.v[m] != null) tot += r.v[m]; });
+        const d = BY_ID.get(row.i); if (!d) return;
+        if (d.s === "A1") a5 = true;
+        const rt = calcRow(row, "t"), rf = calcRow(row, "f"), rl = calcRow(row, "l");
+        // ha az adat nem bontja a GWP-t (EN 15804+A1, vagy saját anyagnál csak az „összes” van megadva), az összes GWP-vel számolunk
+        const split = Object.keys(d.G.f || {}).length > 0 || Object.keys(d.G.l || {}).length > 0;
+        ["A1-A3", "A4", "B4", "B5", "C1", "C2", "C3", "C4"].forEach(m => {
+          const fromEpd = rt.src[m] === "epd";
+          if (!split || (fromEpd && rf.v[m] == null && rl.v[m] == null)) { if (rt.v[m] != null) { tot += rt.v[m]; fb.add(d.i); } }
+          else { if (rf.v[m] != null) tot += rf.v[m]; if (rl.v[m] != null) tot += rl.v[m]; }
         });
-        const d = BY_ID.get(row.i); if (d && d.s === "A1") a5 = true;
       });
     } finally { P = keep; CUR = keepCur; }
     const gifa = parseNum(p.gifa), net = parseNum(p.area), area = gifa > 0 ? gifa : net;
-    return { tot, area, gifaUsed: gifa > 0, perM2: area > 0 ? tot / area : null, hasA1: a5 };
+    return { tot, area, gifaUsed: gifa > 0, perM2: area > 0 ? tot / area : null, hasA1: a5, fallback: fb.size };
   }
   function rtClass(v, lim) { if (v == null || !lim) return null; let k = 0; while (k < 6 && v >= lim[k]) k++; return k; }
   function ratingHtml(p, compact) {
@@ -1919,7 +1942,7 @@ table.ot { min-width: 1000px; }
     return `<div class="rt"><div class="rt-head"><div><div class="label">Besorolás: bölcsőtől a sírig (A1–A4, B4–B5, C1–C4)</div>` +
       `<div class="rt-big">${k != null ? `<span class="rt-badge" style="background:${RT_COLORS[k]}">${RT_L[k]}</span>` : "–"}<span>${rv.perM2 != null ? `${nf(rv.perM2, 0)} kg CO₂e/m²` : "add meg az alapterületet"}</span></div></div>` +
       `<button class="btn" type="button" data-rt-set="1">Skála és módszer</button></div>${rows}` +
-      `<p class="hint">${esc(RT_PRESETS[(p.rating || {}).preset === "custom" ? "custom" : "oc"].name)} · 60 év, biogén szén nélkül, ${rv.gifaUsed ? "bruttó belső alapterületre (GIFA)" : "nettó alapterületre (GIFA nincs megadva)"}.</p></div>`;
+      `<p class="hint">${esc(RT_PRESETS[(p.rating || {}).preset === "custom" ? "custom" : "oc"].name)} · 60 év, biogén szén nélkül, ${rv.gifaUsed ? "bruttó belső alapterületre (GIFA)" : "nettó alapterületre (GIFA nincs megadva)"}.${rv.fallback ? ` ${rv.fallback} anyagnál az adat nem bontja a GWP-t fosszilis és biogén részre, ezért ott a GWP összes szerepel (fánál ez a tárolt szén miatt kedvezőbb értéket adhat).` : ""}</p></div>`;
   }
   function rtCalcHtml() {
     const rv = rtValue(P);
@@ -2061,6 +2084,11 @@ table.ot { min-width: 1000px; }
     const missC = rows.filter(r => r.miss.includes("C1–C4")).length;
     if (missA45) notes.push(`${missA45} anyagnál nincs A4–A5 adat (szállítás, beépítés). A generikus adatoknál ez gyakori, mert projektfüggő. Ezeknél 0-val számol.`);
     if (missC) notes.push(`${missC} anyagnál nincs C1–C4 adat. Ezeknél 0-val számol.`);
+    if (CUR !== "t") { const nos = [...new Set(rows.filter(r => !Object.keys(r.d.G[CUR] || {}).length).map(r => r.d.n))]; if (nos.length) notes.push(`${nos.length} anyagnál az adat nem bontja a GWP-t fosszilis, biogén és földhasználati részre (régi EN 15804+A1 szabvány, vagy saját anyagnál csak az összes van megadva): ${nos.slice(0, 3).map(esc).join(", ")}${nos.length > 3 ? " …" : ""}. Ebben a nézetben ezek kimaradnak; a teljes eredményt a „GWP összes” nézet mutatja.`); }
+    const noMass = P.rows.filter(r => (r.u === "kg" || r.u === "t") && r.q > 0 && BY_ID.get(r.i) && BY_ID.get(r.i).u !== "kg" && !BY_ID.get(r.i).k).map(r => BY_ID.get(r.i).n);
+    if (noMass.length) notes.push(`${noMass.length} sorban kg-ban vagy tonnában adtad meg a mennyiséget, de az anyagnak nincs ismert tömege, ezért ezek a sorok 0-val számolnak: ${noMass.slice(0, 3).map(esc).join(", ")}${noMass.length > 3 ? " …" : ""}. Add meg a mennyiséget az anyag deklarált egységében, vagy a tömeget a Saját anyagok között.`);
+    const badCustom = [...new Set(rows.filter(r => r.d.t === "u").map(r => r.d.i))].map(id => CUSTOM.find(m => m.id === id)).filter(m => m && cmIssues(m).length);
+    if (badCustom.length) notes.push(`${badCustom.length} saját anyag adatai ellentmondásosak (${badCustom.slice(0, 3).map(m => esc(m.name)).join(", ")}${badCustom.length > 3 ? " …" : ""}), pl. az összes GWP nem egyezik a részek összegével – valószínű előjel- vagy nagyságrendhiba. Nézd át a <a href="#anyagok">Saját anyagok</a> oldalon.`);
     const flagged = rows.filter(r => r.d.f).length;
     if (flagged) notes.push(`${flagged} anyag adata gyanús (pl. hibás deklarált egység a forrásban). Ellenőrizd, vagy válassz másikat.`);
     if (!P.mods.C && rows.some(r => r.st.A13.v < 0)) notes.push("A C1–C4 modul ki van kapcsolva, de van negatív A1–A3 értékű (fa) anyag. Így a tárolt szén visszaírása kimarad, és az eredmény túl kedvező.");
@@ -2191,8 +2219,8 @@ table.ot { min-width: 1000px; }
     const t = e.target;
     if (t.dataset.q != null) {
       // a beírt szöveget is megőrizzük, különben a „12,” félkész alak újrarajzoláskor „12”-re változna, és nem lehetne tizedest írni
-      const i = +t.dataset.q, raw = t.value.replace(/[^\d,.\s-]/g, "");
-      P.rows[i].qt = raw; P.rows[i].q = parseNum(raw.replace(/\.(?=.*[,])/g, "")); P.example = false; save();
+      const i = +t.dataset.q, raw = t.value.replace(/[^\d,.\s\-\u2212\u2013]/g, "");
+      P.rows[i].qt = raw; P.rows[i].q = parseNum(raw); P.example = false; save();
       const pos = t.selectionStart; render(); const el = $("q-" + i); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (er) { } }
     }
   });
@@ -2843,11 +2871,49 @@ Válaszolj CSAK ezzel a JSON-nal: {"de": [..], "en": [..], "tipp": ".."}
   const numTxt = s => {
     // tizedesvessző és exponenciális alak (pl. 1,23E-02) → pontos tizedes szöveg
     if (s == null) return "";
-    let x = String(s).trim().replace(/\s/g, "").replace(",", ".");
-    if (!x || /^(mnd|mna|nd|na|n\/a|-|–|—)$/i.test(x)) return "";
+    const raw = String(s).trim();
+    if (!raw || /^(mnd|mna|mnr|nd|nr|na|n\/a|-|–|—|−)$/i.test(raw)) return "";
+    let x = normNumText(raw);
     if (/^[-+]?\d*\.?\d+e[-+]?\d+$/i.test(x)) { const v = Number(x); return isFinite(v) ? String(v) : ""; }
     return /^[-+]?\d*\.?\d+$/.test(x) ? x.replace(/^\+/, "") : null; // null = érvénytelen
   };
+  // ---------- saját anyagok ellenőrzése (előjel, összeg, sűrűség) – minden betöltéskor és mentéskor
+  // Vissza: [{ lvl: "err" | "warn", msg }]. A program minden számítást az „összes” GWP-vel végez, ezért az ellentmondás jelezheti,
+  // hogy egy érték rossz előjellel vagy rossz nagyságrenddel került be (pl. PDF-ből elveszett mínuszjel).
+  const CM_IND_NAME = { t: "összes", f: "fosszilis", b: "biogén", l: "földhasználat" };
+  const sig3 = v => new Intl.NumberFormat("hu-HU", { maximumSignificantDigits: 3 }).format(v);
+  function cmIssues(m) {
+    const out = [], V = m.vals || {}, num = (k, mod) => { const s = V[k] && V[k][mod]; if (s == null || s === "") return null; const x = Number(numTxt(s)); return isFinite(x) ? x : null; };
+    CM_MODS.forEach(mod => {
+      const t = num("t", mod), f = num("f", mod), b = num("b", mod), l = num("l", mod);
+      if (t == null || f == null || (b == null && l == null)) return;
+      const sum = f + (b || 0) + (l || 0), scale = Math.max(Math.abs(t), Math.abs(f), Math.abs(b || 0), Math.abs(l || 0));
+      const dev = Math.abs(t - sum);
+      if (scale === 0 || dev <= 0.02 * scale + 1e-9) return;
+      // van-e olyan előjel-kombináció, amellyel egyezne? (a fosszilis rész A–C-ben pozitív, D-ben negatív)
+      const probe = { [mod]: { t: String(t), f: String(f), b: String(b || 0), l: String(l || 0) } };
+      const abs = k => Math.abs(Number(probe[mod][k]));
+      epdFixSigns(probe);
+      const p = probe[mod], same = ["t", "f", "b", "l"].every(k => Math.sign(Number(p[k])) === Math.sign({ t, f, b: b || 0, l: l || 0 }[k]) || abs(k) === 0);
+      const fits = Math.abs(Number(p.t) - (Number(p.f) + Number(p.b) + Number(p.l))) <= 0.02 * scale + 1e-9;
+      if (fits && !same) {
+        const ch = ["t", "f", "b", "l"].filter(k => Math.sign(Number(p[k])) !== Math.sign({ t, f, b: b || 0, l: l || 0 }[k]) && abs(k) !== 0);
+        out.push({ lvl: "err", msg: `${mod}: valószínű előjelhiba – ${ch.map(k => `${k === "t" ? "az" : "a"} ${CM_IND_NAME[k]} GWP helyesen valószínűleg ${fullNF.format(Number(p[k]))}`).join(", ")} (az összes ≠ fosszilis + biogén + földhasználat).` });
+      } else out.push({ lvl: dev > 0.1 * scale ? "err" : "warn", msg: `${mod}: a GWP összes (${fullNF.format(t)}) nem egyezik a részek összegével (${fullNF.format(sum)}). Ellenőrizd az előjeleket és a nagyságrendet (pl. E-01 / E+01) az EPD-vel.` });
+    });
+    const isWood = m.c1 === "Fa" || /holz|wood|timber|\bclt\b|brettsperr|glulam|\blvl\b|\bosb\b|faanyag|\bfa\b|rétegelt/i.test(m.name || "");
+    const b13 = num("b", "A1-A3"), t13 = num("t", "A1-A3");
+    if (isWood && b13 != null && b13 > 0) out.push({ lvl: "warn", msg: "Fa termék, de a biogén A1–A3 GWP pozitív. Fánál ez szinte mindig negatív (a fában tárolt szén); ellenőrizd az előjelet." });
+    const mass = parseNum(m.mass), amt = parseNum(m.amount) || 1;
+    if (mass > 0) {
+      const per = mass / amt;
+      if (m.unit === "m3" && (per < 5 || per > 9000)) out.push({ lvl: "warn", msg: `A testsűrűség ${sig3(per)} kg/m³ – ez irreális. Ellenőrizd a deklarált mennyiséget és a tömeget.` });
+      if (m.unit === "m2" && (per < 0.05 || per > 3000)) out.push({ lvl: "warn", msg: `A felületi tömeg ${sig3(per)} kg/m² – ez irreális. Ellenőrizd a deklarált mennyiséget és a tömeget.` });
+      if (t13 != null && Math.abs(t13) / mass > 60) out.push({ lvl: "warn", msg: `Az A1–A3 GWP ${sig3(t13 / mass)} kg CO₂e/kg – szokatlanul nagy. Ellenőrizd a nagyságrendet és a deklarált egységet.` });
+    }
+    return out;
+  }
+  const cmIssueHtml = list => list.map(x => `<div class="cm-issue ${x.lvl}">${x.lvl === "err" ? "Hiba valószínű" : "Ellenőrizendő"}: ${esc(x.msg)}</div>`).join("");
   function toRecord(m) {
     const g = {}, gf = {}, gb = {}, gl = {}, map = { t: g, f: gf, b: gb, l: gl };
     CM_IND.forEach(([k]) => CM_MODS.forEach(mod => { const v = m.vals && m.vals[k] && m.vals[k][mod]; if (v !== undefined && v !== "") map[k][mod] = v; }));
@@ -2902,9 +2968,12 @@ Válaszolj CSAK ezzel a JSON-nal: {"de": [..], "en": [..], "tipp": ".."}
   function renderCmList() {
     $("cm-note").textContent = Store.mode === "db" ? "A fiókodban tárolva" : "Ebben a böngészőben tárolva";
     if (!CUSTOM.length) { $("cm-list").innerHTML = `<p class="hint">Még nincs saját anyagod. Az „+ Új anyag felvétele” gombbal vehetsz fel például egy magyar gyártói EPD-t.</p>`; return; }
-    $("cm-list").innerHTML = CUSTOM.slice().sort((a, b) => String(a.name).localeCompare(String(b.name), "hu")).map(m => {
+    const nIss = CUSTOM.filter(m => cmIssues(m).length).length;
+    $("cm-list").innerHTML = (nIss ? `<div class="note">${nIss} saját anyagnál ellentmondást találtam az adatokban (lent jelölve). A program az „összes” GWP-vel számol, ezért ezeket érdemes az EPD-vel összevetni és javítani – vagy törölni és újra feltölteni (lehetőleg az ECO Portal JSON-adatcsomagjából).</div>` : "") + CUSTOM.slice().sort((a, b) => String(a.name).localeCompare(String(b.name), "hu")).map(m => {
       const d = BY_ID.get(m.id), used = usage(m.id).length;
-      return `<div class="cm-item"><div><div class="t">${esc(m.name)}</div><div class="hint">${esc(m.c1 || "Egyéb")}${m.maker ? " · " + esc(m.maker) : ""}${m.rn ? " · " + esc(m.rn) : ""} · A1–A3: ${d && d.G.t["A1-A3"] != null ? fmtV(d.G.t["A1-A3"]) : "–"} kg CO₂e / ${esc(nf(parseNum(m.amount) || 1, 0))} ${esc(ul(m.unit))}${used ? ` · ${used} projektben használva` : ""}${m.ai ? " · automatikusan kitöltve" : ""}</div></div>` +
+      const iss = cmIssues(m);
+      return `<div class="cm-item${iss.length ? " has-iss" : ""}"><div><div class="t">${esc(m.name)}${iss.length ? ` <span class="chip flag">${iss.some(x => x.lvl === "err") ? "hibás adat valószínű" : "ellenőrizendő"}</span>` : ""}</div><div class="hint">${esc(m.c1 || "Egyéb")}${m.maker ? " · " + esc(m.maker) : ""}${m.rn ? " · " + esc(m.rn) : ""} · A1–A3: ${d && d.G.t["A1-A3"] != null ? fmtV(d.G.t["A1-A3"]) : "–"} kg CO₂e / ${esc(nf(parseNum(m.amount) || 1, 0))} ${esc(ul(m.unit))}${used ? ` · ${used} projektben használva` : ""}${m.ai ? " · automatikusan kitöltve" : ""}</div></div>` +
+        (iss.length ? `<div class="cm-issues">${cmIssueHtml(iss)}</div>` : "") +
         `<div class="btns"><button class="btn" type="button" data-cm-edit="${m.id}">Szerkesztés</button><button class="btn" type="button" data-cm-del="${m.id}">Törlés</button></div></div>`;
     }).join("");
   }
@@ -2959,7 +3028,11 @@ Válaszolj CSAK ezzel a JSON-nal: {"de": [..], "en": [..], "tipp": ".."}
     const fixE = arr => { for (let i = arr.length - 2; i >= 0; i--) if (/\d[eE]$/.test(arr[i].s) && /^\d+$/.test(arr[i + 1].s)) { arr[i].s += arr[i + 1].s; arr.splice(i + 1, 1); } return arr; };
     row.items.forEach(it => {
       const parts = String(it.s).split(/(\s+)/); let off = 0; const len = Math.max(1, String(it.s).length);
-      parts.forEach(p => { if (p.trim()) out.push({ s: p, x: it.x + (off + p.length / 2) / len * (it.w || len) }); off += p.length; });
+      const loc = [];
+      parts.forEach(p => { if (p.trim()) loc.push({ s: p, x: it.x + (off + p.length / 2) / len * (it.w || len) }); off += p.length; });
+      // „1 234,5” egy cellában: az ezres tagolás miatt szétesett szám összevonása (csak ugyanazon a szövegdarabon belül)
+      for (let i = loc.length - 2; i >= 0; i--) if (/^[-+−]?[1-9]\d{0,2}$/.test(loc[i].s) && /^\d{3}([.,]\d+)?$/.test(loc[i + 1].s) && (loc.length === 2 || /[.,]\d+$/.test(loc[i + 1].s))) { loc[i].s += loc[i + 1].s; loc[i].x = (loc[i].x + loc[i + 1].x) / 2; loc.splice(i + 1, 1); }
+      out.push(...loc);
     });
     return fixE(out);
   }
