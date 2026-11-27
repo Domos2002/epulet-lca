@@ -733,7 +733,7 @@ table.ot { min-width: 1000px; }
       <div class="eyebrow">Épület-LCA számoló · dokumentáció</div>
       <h1>Adatforrások és módszertan</h1>
       <p class="lead">Ez az oldal leírja, honnan származik a program minden adata, milyen képletekkel számol, mire alapulnak a javasolt alapértékek, és hol vannak a korlátai. A program minden változásakor frissül; a legutóbbi változások a lap alján, a változásnaplóban vannak.</p>
-      <p class="muted">Dokumentáció állapota: <b>2026. október 28.</b> · programverzió: <b>v22.1</b></p>
+      <p class="muted">Dokumentáció állapota: <b>2026. október 28.</b> · programverzió: <b>v22.2</b></p>
     </header>
 
     <nav class="toc" aria-label="Tartalom">
@@ -961,6 +961,7 @@ table.ot { min-width: 1000px; }
 
     <section id="d13"><h2>13. Változásnapló</h2>
       <table class="dt"><thead><tr><th>Verzió</th><th>Dátum</th><th>Változás</th></tr></thead><tbody>
+        <tr><td>v22.2</td><td>2026-11-27</td><td>Javítás: az anyaglista mennyiség mezőjébe tizedes érték is írható (pl. 12,5 vagy 0,75); korábban gépelés közben a tizedesvessző eltűnt.</td></tr>
         <tr><td>v22.1</td><td>2026-11-19</td><td>Közvetlen ugrás az ECO Portalra: „ECO Portal megnyitása” gomb a Saját anyagok oldalon, és az anyagkeresőben „Gyártói EPD az ECO Portalon” hivatkozás a beírt keresőszóval (új lapon nyílik).</td></tr>
         <tr><td>v22</td><td>2026-11-19</td><td>Az ECO Portalról letöltött EPD-adatcsomagok (JSON, ILCD+EPD) közvetlen, pontos beolvasása; egyszerre több fájl importálása; az anyag forrásaként „ECO Portal (ILCD+EPD)” és az eredeti EPD hivatkozása.</td></tr>
         <tr><td>v21</td><td>2026-11-18</td><td>Beépített EPD-kiolvasó MI nélkül: a feltöltött EPD PDF eredménytáblázatából a GWP-értékek modulonként, valamint a regisztrációs szám, programüzemeltető, érvényesség, szabvány, deklarált egység, tömeg, gyártó és terméknév automatikusan bekerül; az MI csak tartalék vagy külön gombbal kérhető.</td></tr>
@@ -1030,7 +1031,7 @@ table.ot { min-width: 1000px; }
 <div class="drawer-bg" id="drawer-bg" hidden></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-title" hidden></aside>
 
-<script>window.LCA_CONFIG = {"supabaseUrl": "https://fzgypamwvifbqhuwutmi.supabase.co", "supabaseKey": "sb_publishable_ZD1zMDZ28mVyuPVHsWvMsQ_tg32PrYq", "siteUrl": "https://domos2002.github.io/epulet-lca/", "version": "2026.11.19-1415"};</script>
+<script>window.LCA_CONFIG = {"supabaseUrl": "https://fzgypamwvifbqhuwutmi.supabase.co", "supabaseKey": "sb_publishable_ZD1zMDZ28mVyuPVHsWvMsQ_tg32PrYq", "siteUrl": "https://domos2002.github.io/epulet-lca/", "version": "2026.11.27-0824"};</script>
 <script>
 /* Épület-LCA – platformréteg az önálló (asztali és webes) változathoz.
  * Ugyanazt a felületet adja, amit a program a Claude-oldalon kap (window.claude.use):
@@ -1423,6 +1424,8 @@ table.ot { min-width: 1000px; }
   const nf = (v, dig) => new Intl.NumberFormat("hu-HU", { minimumFractionDigits: dig, maximumFractionDigits: dig }).format(v);
   const fmtKg = v => { if (v == null || isNaN(v)) return "–"; const a = Math.abs(v); return nf(v, a >= 100 ? 0 : a >= 1 ? 1 : a === 0 ? 0 : 2); };
   const fmtT = v => { const a = Math.abs(v); return nf(v, a >= 100 ? 0 : a >= 10 ? 1 : 2); };
+  // a mennyiség mező szövege: a beírt alak (tizedesvesszővel), ha az ugyanazt a számot jelenti; különben a szám vesszővel
+  const qText = row => { const n = row.q || 0; if (row.qt != null && row.qt !== "" && parseNum(String(row.qt).replace(/\.(?=.*[,])/g, "")) === n) return row.qt; return n ? String(n).replace(".", ",") : ""; };
   const parseNum = s => { const v = parseFloat(String(s).replace(/\s/g, "").replace(",", ".")); return isFinite(v) ? v : 0; };
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -2089,7 +2092,7 @@ table.ot { min-width: 1000px; }
           `${mass != null && row.u === "du" && d.u !== "kg" && row.q ? `<span>≈ ${fmtKg(mass)} kg</span>` : ""}` +
           `${d.f ? `<span class="chip flag" title="${esc(d.f)}">ellenőrizendő</span>` : ""}</div>` +
           `<label class="gsel"><span class="gdot"></span><select id="g-${idx}" data-grp="${idx}" aria-label="Szerkezeti csoport">${SGROUPS.map(x => `<option value="${x.id}" ${x.id === g.id ? "selected" : ""}>${x.name}</option>`).join("")}</select></label></td>` +
-          `<td><div class="qty"><input id="q-${idx}" type="text" inputmode="decimal" value="${row.q ? String(row.q).replace(".", ",") : ""}" data-q="${idx}" aria-label="Mennyiség">` +
+          `<td><div class="qty"><input id="q-${idx}" type="text" inputmode="decimal" value="${esc(qText(row))}" data-q="${idx}" aria-label="Mennyiség">` +
           `<select id="u-${idx}" data-u="${idx}" aria-label="Egység">${opts}</select></div></td>` +
           COLS.map(c => `<td class="v${counted(c.m) ? "" : " off"}">${cell(r, c.m)}</td>`).join("") +
           `<td class="v tot">${fmtOut(r.tot)}</td>` +
@@ -2184,7 +2187,9 @@ table.ot { min-width: 1000px; }
   $("tbody").addEventListener("input", e => {
     const t = e.target;
     if (t.dataset.q != null) {
-      const i = +t.dataset.q; P.rows[i].q = parseNum(t.value); P.example = false; save();
+      // a beírt szöveget is megőrizzük, különben a „12,” félkész alak újrarajzoláskor „12”-re változna, és nem lehetne tizedest írni
+      const i = +t.dataset.q, raw = t.value.replace(/[^\d,.\s-]/g, "");
+      P.rows[i].qt = raw; P.rows[i].q = parseNum(raw.replace(/\.(?=.*[,])/g, "")); P.example = false; save();
       const pos = t.selectionStart; render(); const el = $("q-" + i); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (er) { } }
     }
   });
