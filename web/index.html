@@ -455,6 +455,7 @@ a.btn { text-decoration: none; color: var(--ink); display: inline-flex; align-it
 .cm-vals input { width: 100%; min-width: 120px; font-family: var(--mono); font-size: 13.5px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); padding: 4px 6px; color: var(--ink); }
 .cm-vals input.ai, .cm-grid input.ai, .cm-grid select.ai { border-color: var(--gr8); box-shadow: 0 0 0 1px var(--gr8); background: color-mix(in srgb, var(--gr8) 7%, var(--bg)); }
 .cm-err { color: var(--warn); font-weight: 600; }
+.cm-vals input.ai.warn { border-color: var(--warn); box-shadow: 0 0 0 2px var(--warn); background: var(--warn-bg); }
 .cm-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: center; }
 .cm-item .t { font-weight: 600; }
 .gfilter { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
@@ -733,7 +734,7 @@ table.ot { min-width: 1000px; }
       <div class="eyebrow">Épület-LCA számoló · dokumentáció</div>
       <h1>Adatforrások és módszertan</h1>
       <p class="lead">Ez az oldal leírja, honnan származik a program minden adata, milyen képletekkel számol, mire alapulnak a javasolt alapértékek, és hol vannak a korlátai. A program minden változásakor frissül; a legutóbbi változások a lap alján, a változásnaplóban vannak.</p>
-      <p class="muted">Dokumentáció állapota: <b>2026. október 28.</b> · programverzió: <b>v22.2</b></p>
+      <p class="muted">Dokumentáció állapota: <b>2026. október 28.</b> · programverzió: <b>v22.3</b></p>
     </header>
 
     <nav class="toc" aria-label="Tartalom">
@@ -774,6 +775,7 @@ table.ot { min-width: 1000px; }
         <li><b>EPD feltöltése digitális adatcsomagként (ajánlott):</b> az ECO Portalról (portal.eco-platform.org, ingyenes fiókkal) EPD-nként letölthető <b>JSON</b> (ILCD+EPD formátum, ugyanaz, mint az ÖKOBAUDAT-é) közvetlenül beolvasható: a GWP-értékek (összes, fosszilis, biogén, földhasználat) modulonként, az EPD-ben szereplő teljes pontossággal kerülnek be, kiolvasás nélkül; több szcenárió esetén az alapértelmezett. A referenciaáramból jön a deklarált egység és a tömeg (vagy testsűrűség, folyóméter-tömeg), az adminisztratív adatokból a regisztrációs szám, a kiadó, a tulajdonos, az érvényesség, a szabvány és az eredeti EPD-dokumentum hivatkozása. Egyszerre több JSON is feltölthető, ekkor ellenőrzés nélkül mentődnek (az újra feltöltött EPD a meglévőt frissíti). Az ECO Portal feltételei szerint az adatok saját épület-LCA-hoz használhatók, továbbadni nem szabad; ezért a program forrásként az ECO Portalt tünteti fel, és az adat csak a saját, privát anyaglistádba kerül. Az automatikus (API-s) lekérdezés 2026 óta díjköteles, ezért a program nem használja.</li>
         <li><b>EPD feltöltése PDF-ként:</b> a program a feltöltött EPD PDF szövegét a böngészőben olvassa ki (pdf.js 4.10.38, Mozilla; a fájl nem kerül fel sehová, és nem tárolódik), a táblázatsorokat egyben tartva, legfeljebb 60 oldalig. Szkennelt (kép alapú) PDF-ből szöveg nem olvasható ki; ilyenkor a szöveget kézzel kell bemásolni vagy az űrlapot kitölteni.</li>
         <li><b>Beépített kiolvasó (MI nélkül):</b> a program a szövegben megkeresi az EN 15804 eredménytáblázat fejlécét (modulok: A1–A3 vagy A1, A2, A3 külön, A4 … D), majd a GWP-sorokat (összes, fosszilis, biogén, földhasználat; angol, német és magyar elnevezéssel, a GWP-GHG sort kihagyva), és az értékeket a fejléc oszlopaihoz rendeli a szöveg vízszintes helyzete, illetve a sorrend alapján. Az „MND/ND” jelölésű modulok üresen maradnak. Ugyanígy keresi a regisztrációs számot, a programüzemeltetőt, az érvényességet, a szabványt (A1/A2), a deklarált egységet, a testsűrűséget vagy a felületi tömeget, a gyártót és a terméknevet (az első oldal legnagyobb betűs sora). Ingyenes, internet és MI nélkül fut; szokatlan táblázatszerkezetnél tévedhet, ezért az eredményt ellenőrizni kell.</li>
+        <li><b>Előjelek a PDF-ben:</b> egyes EPD-PDF-ekben a mínuszjel olyan betűtípussal szerepel, amely szövegként nem olvasható ki (a „−6,42E+02”-ből „6,42E+02”, a „3,99E−01”-ből „3,99E01” lesz). A program ezt felismeri: ha a táblázatban „E+” kitevős számok mellett előjel nélküli kitevő is van, a kitevőket negatívnak veszi, a számok előjelét pedig a GWP összes = fosszilis + biogén + földhasználat összefüggésből (±2 %) számolja vissza, rögzítve, hogy a fosszilis rész az A–C modulokban pozitív, a D modulban negatív. Amit az összefüggés nem dönt el egyértelműen (pl. elhanyagolhatóan kicsi tag), az A–C-ben pozitív, D-ben negatív lesz. Az így kapott értékek narancs keretet kapnak, és a program kéri az EPD-vel való egyenkénti összevetésüket. A külön betűtípussal szedett, de kiolvasható mínuszjeleket (pl. „−”, Symbol-betűtípus) a program közvetlenül felismeri.</li>
         <li><b>Automatikus kitöltés MI-vel (ha elérhető):</b> ha a beépített kiolvasó nem talál táblázatot, vagy a „Kitöltés MI-vel” gombra kattintasz, a kiolvasott (vagy kézzel bemásolt) szövegből a Claude nyelvi modell tölti ki az űrlapot, a német és angol indikátorneveket is felismerve (kért szabály: a számokat változtatás nélkül átvenni, nem kerekíteni, hiányzó adatot nem kitalálni). A kitöltött mezők jelölve vannak, és mentés előtt az EPD-vel ellenőrizni kell őket; a saját anyag adatlapja jelzi, ha az adatok így kerültek be.</li>
         <li><b>Számítás:</b> a saját anyagokra ugyanazok a képletek és javasolt alapértékek (élettartam, szállítás, hulladék, szerkezeti csoport) vonatkoznak, mint az ÖKOBAUDAT-anyagokra; az adattípus „Saját anyag”.</li>
         <li><b>Felelősség:</b> a saját anyagok értékeinek helyességéért a felvivő felel; a program csak formai ellenőrzést végez (szám-e, van-e A1–A3).</li>
@@ -961,6 +963,7 @@ table.ot { min-width: 1000px; }
 
     <section id="d13"><h2>13. Változásnapló</h2>
       <table class="dt"><thead><tr><th>Verzió</th><th>Dátum</th><th>Változás</th></tr></thead><tbody>
+        <tr><td>v22.3</td><td>2026-11-27</td><td>Javítás: EPD PDF-ből a negatív értékek (pl. CLT A1–A3 biogén és összes GWP, D modul) és a negatív kitevők (pl. 3,99E-01) előjele elveszhetett, mert egyes PDF-ekben a mínuszjel nem olvasható ki szövegként. A program ezt most felismeri, az előjeleket visszaszámolja, és narancs kerettel jelöli ellenőrzésre; a külön betűtípusú mínuszjeleket közvetlenül kiolvassa.</td></tr>
         <tr><td>v22.2</td><td>2026-11-27</td><td>Javítás: az anyaglista mennyiség mezőjébe tizedes érték is írható (pl. 12,5 vagy 0,75); korábban gépelés közben a tizedesvessző eltűnt.</td></tr>
         <tr><td>v22.1</td><td>2026-11-19</td><td>Közvetlen ugrás az ECO Portalra: „ECO Portal megnyitása” gomb a Saját anyagok oldalon, és az anyagkeresőben „Gyártói EPD az ECO Portalon” hivatkozás a beírt keresőszóval (új lapon nyílik).</td></tr>
         <tr><td>v22</td><td>2026-11-19</td><td>Az ECO Portalról letöltött EPD-adatcsomagok (JSON, ILCD+EPD) közvetlen, pontos beolvasása; egyszerre több fájl importálása; az anyag forrásaként „ECO Portal (ILCD+EPD)” és az eredeti EPD hivatkozása.</td></tr>
@@ -1031,7 +1034,7 @@ table.ot { min-width: 1000px; }
 <div class="drawer-bg" id="drawer-bg" hidden></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-title" hidden></aside>
 
-<script>window.LCA_CONFIG = {"supabaseUrl": "https://fzgypamwvifbqhuwutmi.supabase.co", "supabaseKey": "sb_publishable_ZD1zMDZ28mVyuPVHsWvMsQ_tg32PrYq", "siteUrl": "https://domos2002.github.io/epulet-lca/", "version": "2026.11.27-0824"};</script>
+<script>window.LCA_CONFIG = {"supabaseUrl": "https://fzgypamwvifbqhuwutmi.supabase.co", "supabaseKey": "sb_publishable_ZD1zMDZ28mVyuPVHsWvMsQ_tg32PrYq", "siteUrl": "https://domos2002.github.io/epulet-lca/", "version": "2026.11.27-0925"};</script>
 <script>
 /* Épület-LCA – platformréteg az önálló (asztali és webes) változathoz.
  * Ugyanazt a felületet adja, amit a program a Claude-oldalon kap (window.claude.use):
@@ -2832,6 +2835,7 @@ Válaszolj CSAK ezzel a JSON-nal: {"de": [..], "en": [..], "tipp": ".."}
   let CUSTOM = [];             // tárolt rekordok
   let cmEdit = null;           // éppen szerkesztett rekord (másolat)
   let cmAi = new Set();        // automatikusan kitöltött mezők
+  let cmWarn = new Set();      // visszaszámolt előjelű (ellenőrizendő) értékek
   let cmReturn = "projektek";
   const CM_MODS = ["A1-A3", "A1", "A2", "A3", "A4", "A5", "B1", "B2", "B3", "B4", "B5", "B6", "B7", "C1", "C2", "C3", "C4", "D"];
   const CM_IND = [["t", "GWP összes"], ["f", "GWP fosszilis"], ["b", "GWP biogén"], ["l", "GWP földhasználat"]];
@@ -2910,7 +2914,9 @@ Válaszolj CSAK ezzel a JSON-nal: {"de": [..], "en": [..], "tipp": ".."}
   const EPD_MODS = ["A1-A3", "A1", "A2", "A3", "A4", "A5", "B1", "B2", "B3", "B4", "B5", "B6", "B7", "C1", "C2", "C3", "C4", "D"];
   const EPD_NUM = /^[-+−–]?(\d{1,3}([ .]\d{3})+|\d+)?([.,]\d+)?([eE][-+−–]?\d+)?$/;
   const EPD_ND = /^(mnd|mna|mnr|nd|nr|na|n\/a|n\.a\.|n\.d\.|inA|x|-|–|—|\*)$/i;
-  function epdNormMinus(s) { return String(s).replace(/[−‒–—](?=\s*\d)/g, "-"); }
+  // mínuszjel-változatok: kötőjelek (U+2010–2015), matematikai mínusz (U+2212), kis/teljes szélességű mínusz, a Word „Symbol” betűtípusának mínusza (U+F02D), lágy kötőjel
+  const EPD_MINUS = /[\u2010-\u2015\u2212\uFE63\uFF0D\uF02D\u00AD](?=\s*\d)/g;
+  function epdNormMinus(s) { return String(s).replace(EPD_MINUS, "-"); }
   // egy szövegdarab → modulcímke(k)
   function epdModTokens(s) {
     const out = [];
@@ -2921,8 +2927,10 @@ Válaszolj CSAK ezzel a JSON-nal: {"de": [..], "en": [..], "tipp": ".."}
     return out;
   }
   function epdIsNumTok(s) { const t = epdNormMinus(String(s).trim()); return t !== "" && EPD_NUM.test(t) && /\d/.test(t); }
-  function epdNum(s) {
+  function epdNum(s, minusLost) {
     let t = epdNormMinus(String(s).trim()).replace(/\s/g, "");
+    // ha a PDF-ből kiesett a mínuszjel, a kitevő előjele hiányzik („3.99E01” = 3,99E-01): ilyenkor negatív kitevő
+    if (minusLost && /\d[eE]\d/.test(t)) t = t.replace(/([eE])(\d)/, "$1-$2");
     if (!t || EPD_ND.test(t)) return "";
     // ezres elválasztó nélküli egyszerű eset: tizedesvessző → pont
     if (/^[-+]?\d+,\d+([eE][-+]?\d+)?$/.test(t)) t = t.replace(",", ".");
@@ -2947,14 +2955,23 @@ Válaszolj CSAK ezzel a JSON-nal: {"de": [..], "en": [..], "tipp": ".."}
   // sorok: [{ items: [{x, w, s, h}] }]; a cellákat (szövegdarabokat) szóközzel tagolt tokenekre bontjuk, becsült x-szel
   function epdTokens(row) {
     const out = [];
+    // „3.99E” + „01”: a kitevő mínuszjele képként/vonalként volt rajzolva, szövegként kimaradt → „3.99E01” (az elveszett mínusz felismerése ebből történik)
+    const fixE = arr => { for (let i = arr.length - 2; i >= 0; i--) if (/\d[eE]$/.test(arr[i].s) && /^\d+$/.test(arr[i + 1].s)) { arr[i].s += arr[i + 1].s; arr.splice(i + 1, 1); } return arr; };
     row.items.forEach(it => {
       const parts = String(it.s).split(/(\s+)/); let off = 0; const len = Math.max(1, String(it.s).length);
       parts.forEach(p => { if (p.trim()) out.push({ s: p, x: it.x + (off + p.length / 2) / len * (it.w || len) }); off += p.length; });
     });
-    return out;
+    return fixE(out);
   }
   function epdParseTables(pages) {
     const res = {}; let found = 0, header = null, headerPage = -1, a1only = false;
+    // Elveszett mínuszjelek: ha a dokumentumban van „E+” kitevős szám, de előjel nélküli kitevő is („3.99E01”),
+    // akkor a PDF betűtípusa a mínuszjelet nem adja vissza szövegként – a kitevők negatívak, a számok előjele visszaszámolandó.
+    let plusExp = false, bareExp = false;
+    pages.forEach(pg => pg.rows.forEach(row => epdTokens(row).forEach(tk => {
+      const x = epdNormMinus(tk.s); if (/\d[eE][+]\d/.test(x)) plusExp = true; if (/^\d[\d.,]*[eE]\d+$/.test(x)) bareExp = true;
+    })));
+    const minusLost = plusExp && bareExp;
     const put = (k, mod, v) => { res[mod] = res[mod] || {}; if (res[mod][k] == null) { res[mod][k] = v; found++; } };
     pages.forEach((pg, pi) => {
       const rows = pg.rows;
@@ -2989,14 +3006,14 @@ Válaszolj CSAK ezzel a JSON-nal: {"de": [..], "en": [..], "tipp": ".."}
         const firstX = header[0].x, gap = header.length > 1 ? (header[header.length - 1].x - header[0].x) / (header.length - 1) : 40;
         const vals = valToks.length === header.length ? valToks : valToks.filter(t => t.x > firstX - gap * 0.6);
         if (!vals.length) continue;
-        if (vals.length === header.length) vals.forEach((t, i) => { const v = epdNum(t.s); if (v !== "") put(ind, header[i].mod, v); });
+        if (vals.length === header.length) vals.forEach((t, i) => { const v = epdNum(t.s, minusLost); if (v !== "") put(ind, header[i].mod, v); });
         else vals.forEach(t => {
           let best = null, bd = 1e9; header.forEach(h => { const d = Math.abs(h.x - t.x); if (d < bd) { bd = d; best = h; } });
-          if (best && bd < gap * 0.6) { const v = epdNum(t.s); if (v !== "") put(ind, best.mod, v); }
+          if (best && bd < gap * 0.6) { const v = epdNum(t.s, minusLost); if (v !== "") put(ind, best.mod, v); }
         });
       }
     });
-    return { values: res, found, a1only };
+    return { values: res, found, a1only, minusLost };
   }
   function epdFindAfter(text, labels, maxLen) {
     for (const re of labels) {
@@ -3014,10 +3031,41 @@ Válaszolj CSAK ezzel a JSON-nal: {"de": [..], "en": [..], "tipp": ".."}
     [/pvc|kunststoff|plastic|polyeth|polyprop|műanyag|membran|folie|bitumen/i, "Műanyagok"],
     [/ziegel|brick|beton|concrete|zement|cement|mörtel|mortar|putz|plaster|gips|gypsum|kalksand|porenbeton|tégla|falaz|habarcs|vakolat|gipsz|estrich|screed|stein|stone|porotherm|ytong/i, "Ásványi építőanyagok"],
     [/heiz|wärmepumpe|lüftung|pipe|rohr|kabel|cable|boiler|hvac|gépész/i, "Épületgépészet"]];
+  // Előjel-visszaszámolás, ha a mínuszjelek elvesztek. Ismert: a négy GWP-érték abszolút értéke modulonként.
+  // Feltétel: összes = fosszilis + biogén + földhasználat (±2 %). Rögzítés: a fosszilis rész A–C-ben pozitív, D-ben negatív.
+  // Amit az összefüggés nem dönt el (pl. elhanyagolható földhasználati rész), az A–C-ben pozitív, D-ben negatív lesz – ezeket „bizonytalan”-nak jelöljük.
+  function epdFixSigns(values) {
+    const unsure = [], fixed = [];
+    Object.entries(values).forEach(([mod, o]) => {
+      const keys = ["t", "f", "b", "l"].filter(k => o[k] != null && Number(o[k]) !== 0);
+      if (!keys.length) return;
+      const abs = {}; keys.forEach(k => abs[k] = Math.abs(Number(o[k])));
+      const def = mod === "D" ? -1 : 1;
+      const has4 = ["t", "f"].every(k => o[k] != null) && (o.b != null || o.l != null);
+      if (!has4) { keys.forEach(k => { o[k] = String(def * abs[k]); unsure.push(k + "|" + mod); }); return; }
+      const val = (k, s) => (abs[k] || 0) * s;
+      const tol = 0.02 * Math.max(...keys.map(k => abs[k])) + 1e-12;
+      const sols = [];
+      const fs = abs.f ? [mod === "D" ? -1 : 1] : [1];
+      for (const sf of fs) for (const st of [1, -1]) for (const sb of [1, -1]) for (const sl of [1, -1]) {
+        const err = Math.abs(val("t", st) - (val("f", sf) + val("b", sb) + val("l", sl)));
+        if (err <= tol) sols.push({ t: st, f: sf, b: sb, l: sl, err });
+      }
+      if (!sols.length) { keys.forEach(k => { o[k] = String(def * abs[k]); unsure.push(k + "|" + mod); }); return; }
+      keys.forEach(k => {
+        const ss = new Set(sols.map(s => s[k]));
+        const s = ss.size === 1 ? [...ss][0] : def;
+        o[k] = String(s * abs[k]);
+        (ss.size === 1 ? fixed : unsure).push(k + "|" + mod);
+      });
+    });
+    return { unsure, fixed };
+  }
   function parseEpd(pages, plainText) {
     const text = (plainText || "").replace(/\r/g, "");
     const tab = epdParseTables(pages);
     const r = { values: tab.values };
+    if (tab.minusLost) { const fx = epdFixSigns(r.values); r.minusLost = true; r.signUnsure = fx.unsure; r.signFixed = fx.fixed; }
     // regisztrációs szám
     let rn = epdFindAfter(text, ["deklarationsnummer", "declaration number", "registration number", "epd registration number", "regisztrációs szám", "epd number", "epd no\\.?", "número de registro"], 60);
     if (rn) rn = (rn.match(/[A-Z0-9][A-Z0-9\-_.\/ ]{4,}[A-Z0-9]/i) || [rn])[0].trim();
@@ -3188,6 +3236,24 @@ Válaszolj CSAK ezzel a JSON-nal: {"de": [..], "en": [..], "tipp": ".."}
         r.items.push({ x, s: it.str, w: it.width || 0, h: it.height || Math.abs(it.transform[3]) || 0 });
       });
       rows.sort((a, b) => b.y - a.y);
+      rows.forEach(r => {
+        r.items.sort((a, b) => a.x - b.x);
+        const mg = [];
+        r.items.forEach(it => {
+          const last = mg[mg.length - 1];
+          const glued = last && it.x - (last.x + last.w) < Math.max(0.6, 0.12 * (it.h || 8)) && !/\s$/.test(last.s) && !/^\s/.test(it.s);
+          if (glued) {
+            // Más betűtípussal szedett előjel (pl. Symbol): a szám elé vagy a kitevő „E”-je után tapadó egyetlen idegen jel csak mínusz lehet
+            // (a „+” mindig rendesen kiolvasható). Pl. „n”+„6.42E+02” → „-6.42E+02”, „3.99E”+„n”+„01” → „3.99E-01”.
+            const odd = s => s.length === 1 && !/[\d+.,\s]/.test(s);
+            if (odd(last.s) && /^\d/.test(it.s) && (mg.length < 2 || last.x - (mg[mg.length - 2].x + mg[mg.length - 2].w) > Math.max(2, 0.3 * (it.h || 8)))) last.s = "-";
+            if (odd(it.s) && /\d[eE]$/.test(last.s)) { last.s += "-"; last.w = it.x + it.w - last.x; return; }
+            last.s += it.s; last.w = it.x + it.w - last.x; last.h = Math.max(last.h, it.h);
+          }
+          else mg.push(Object.assign({}, it));
+        });
+        r.items = mg;
+      });
       const lines = rows.map(r => { r.items.sort((a, b) => a.x - b.x); let s = "", end = null; r.items.forEach(it => { s += end == null ? it.s : (it.x - end > 6 ? " | " : (/\s$/.test(s) ? "" : " ")) + it.s; end = it.x + it.w; }); return s; });
       out.push(`--- ${i}. oldal ---\n` + lines.join("\n"));
       struct.push({ rows });
@@ -3233,7 +3299,7 @@ Válaszolj CSAK ezzel a JSON-nal: {"de": [..], "en": [..], "tipp": ".."}
       if (pdf.length) $("cm-note").insertAdjacentHTML("beforeend", ` <b>${pdf.length} PDF-et kihagytam</b> – a PDF-eket egyenként töltsd fel, mert ellenőrizni kell őket.`);
       return;
     }
-    if (!intoForm) { cmEdit = blankCustom(); cmAi = new Set(); cmPasteTxt = ""; cmPasteOpen = false; renderCmForm(); $("cm-form-wrap").scrollIntoView(); }
+    if (!intoForm) { cmEdit = blankCustom(); cmAi = new Set(); cmWarn = new Set(); cmPasteTxt = ""; cmPasteOpen = false; renderCmForm(); $("cm-form-wrap").scrollIntoView(); }
     if (json.length) {
       const st = $("cm-ai-st");
       try { const r = await readIlcdFile(json[0]); cmEdit.note = ilcdNote(json[0], r); applyFill(r, "json"); }
@@ -3291,7 +3357,7 @@ Válaszolj CSAK ezzel a JSON-nal: {"de": [..], "en": [..], "tipp": ".."}
       `<div class="tbl-wrap"><table class="cm-vals"><thead><tr><th>Modul</th>${CM_IND.map(([, l]) => `<th>${l}</th>`).join("")}</tr></thead><tbody>` +
       CM_MODS.map(mod => `<tr><td><b>${mod}</b> <span class="muted">${MOD_NAME[mod] || ""}</span></td>` + CM_IND.map(([k]) => {
         const key = k + "|" + mod, v = (m.vals[k] || {})[mod];
-        return `<td><input data-cmv="${k}" data-mod="${mod}" id="cmv-${k}-${mod}" class="${cmAi.has(key) ? "ai" : ""}" inputmode="decimal" value="${esc(v != null ? String(v).replace(".", ",") : "")}"></td>`;
+        return `<td><input data-cmv="${k}" data-mod="${mod}" id="cmv-${k}-${mod}" class="${cmWarn.has(key) ? "ai warn" : cmAi.has(key) ? "ai" : ""}"${cmWarn.has(key) ? ' title="Az előjelet a program visszaszámolta, mert a PDF-ből a mínuszjel nem volt kiolvasható. Ellenőrizd az EPD-vel."' : ""} inputmode="decimal" value="${esc(v != null ? String(v).replace(".", ",") : "")}"></td>`;
       }).join("") + `</tr>`).join("") + `</tbody></table></div>` +
       `<div class="btns" style="margin-top:12px"><button class="btn primary" type="button" id="cm-save2">Mentés</button><span class="cm-err" id="cm-err"></span></div>`;
   }
@@ -3315,7 +3381,7 @@ Válaszolj CSAK ezzel a JSON-nal: {"de": [..], "en": [..], "tipp": ".."}
   });
   $("cm-form-wrap").addEventListener("click", async e => {
     const id = e.target.id;
-    if (id === "cm-cancel") { cmEdit = null; cmAi = new Set(); renderCmForm(); return; }
+    if (id === "cm-cancel") { cmEdit = null; cmAi = new Set(); cmWarn = new Set(); renderCmForm(); return; }
     if (id === "cm-save" || id === "cm-save2") return saveCm();
     if (id === "cm-ai-go") return aiFill();
     if (id === "cm-parse-go") return parseFill();
@@ -3338,7 +3404,7 @@ Válaszolj CSAK ezzel a JSON-nal: {"de": [..], "en": [..], "tipp": ".."}
     const i = CUSTOM.findIndex(x => x.id === rec.id); if (i >= 0) CUSTOM[i] = rec; else CUSTOM.push(rec);
     installCustom(rec);
     const ok = await writeCustom(rec);
-    cmEdit = null; cmAi = new Set();
+    cmEdit = null; cmAi = new Set(); cmWarn = new Set();
     renderCmForm(); renderCmList();
     $("cm-note").textContent = ok ? `„${rec.name}” elmentve. A keresőben „Saját anyag” jelöléssel találod.` : "A mentés nem sikerült, próbáld újra.";
     search();
@@ -3361,7 +3427,7 @@ Válaszolj CSAK ezzel a JSON-nal: {"de": [..], "en": [..], "tipp": ".."}
     return n;
   }
   function applyFill(r, how) {
-    const m = cmEdit; cmAi = new Set();
+    const m = cmEdit; cmAi = new Set(); cmWarn = new Set(r.minusLost ? [...(r.signFixed || []), ...(r.signUnsure || [])] : []);
     const n = fillFromParsed(m, r, cmAi);
     m.ai = how !== "json";
     if (how === "json") {
@@ -3371,7 +3437,8 @@ Válaszolj CSAK ezzel a JSON-nal: {"de": [..], "en": [..], "tipp": ".."}
     const miss = [];
     if (!m.vals.t || m.vals.t["A1-A3"] == null && !["A1", "A2", "A3"].some(x => m.vals.t[x] != null)) miss.push("az A1–A3 GWP-érték");
     if (!r.name) miss.push("a termék neve"); if (!r.declared_unit) miss.push("a deklarált egység");
-    renderCmForm(`${how === "ai" ? "Az MI kitöltötte" : "A program kiolvasta"}: ${n} GWP-érték${r.reg_number ? ", regisztrációs szám" : ""}${r.declared_unit ? ", deklarált egység" : ""}${r.name ? ", név" : ""}. A lila keretes mezőket ellenőrizd az EPD-vel, mielőtt mented.` +
+    const signMsg = r.minusLost ? `<b>Figyelem: ebből a PDF-ből a mínuszjelek nem olvashatók ki</b> (a PDF betűtípusa nem adja vissza őket szövegként). A program a kitevők előjelét javította, a számok előjelét pedig a GWP összes = fosszilis + biogén + földhasználat összefüggésből visszaszámolta. A narancs keretes mezőket <b>egyenként vesd össze az EPD-vel</b>${(r.signUnsure || []).length ? ` – különösen ezeket, ahol az előjel nem volt egyértelmű: ${r.signUnsure.map(x => { const [k, mod] = x.split("|"); return mod + " " + ({ t: "összes", f: "fosszilis", b: "biogén", l: "földhasználat" })[k]; }).join(", ")}` : ""}. ` : "";
+    renderCmForm(signMsg + `${how === "ai" ? "Az MI kitöltötte" : "A program kiolvasta"}: ${n} GWP-érték${r.reg_number ? ", regisztrációs szám" : ""}${r.declared_unit ? ", deklarált egység" : ""}${r.name ? ", név" : ""}. A lila keretes mezőket ellenőrizd az EPD-vel, mielőtt mented.` +
       (miss.length ? ` <b>Nem találtam: ${miss.join(", ")}</b> – ezt írd be kézzel${sampleFn && how !== "ai" ? ", vagy próbáld a „Kitöltés MI-vel” gombot" : ""}.` : ""));
     return n;
   }
@@ -3416,7 +3483,7 @@ A szöveg PDF-ből automatikusan kiolvasott: a táblázatok cellái között " |
     const ed = e.target.closest("[data-cm-edit]");
     if (ed) {
       const m = CUSTOM.find(x => x.id === +ed.dataset.cmEdit); if (!m) return;
-      cmEdit = clone(m); cmEdit.vals = cmEdit.vals || { t: {}, f: {}, b: {}, l: {} }; cmAi = new Set(); cmPasteTxt = ""; cmPasteOpen = false;
+      cmEdit = clone(m); cmEdit.vals = cmEdit.vals || { t: {}, f: {}, b: {}, l: {} }; cmAi = new Set(); cmWarn = new Set(); cmPasteTxt = ""; cmPasteOpen = false;
       if ($("view-mats").hidden) { closeInfo(); const cur = location.hash.slice(1); if (cur !== "anyagok") cmReturn = cur || "projektek"; go("anyagok"); } else renderCmForm();
       $("cm-form-wrap").scrollIntoView(); return;
     }
@@ -3429,9 +3496,9 @@ A szöveg PDF-ből automatikusan kiolvasott: a táblázatok cellái között " |
       cmDelArmed = null; await deleteCustom(m); renderCmList(); search();
     }
   });
-  $("cm-new").addEventListener("click", () => { cmEdit = blankCustom(); cmAi = new Set(); cmPasteTxt = ""; cmPasteOpen = true; renderCmForm(); $("cm-form-wrap").scrollIntoView(); });
+  $("cm-new").addEventListener("click", () => { cmEdit = blankCustom(); cmAi = new Set(); cmWarn = new Set(); cmPasteTxt = ""; cmPasteOpen = true; renderCmForm(); $("cm-form-wrap").scrollIntoView(); });
   $("cm-back").addEventListener("click", () => { cmEdit = null; go(cmReturn || "projektek"); });
-  $("b-newmat").addEventListener("click", () => { const cur = location.hash.slice(1); cmReturn = cur || "projektek"; cmEdit = blankCustom(); cmAi = new Set(); go("anyagok"); });
+  $("b-newmat").addEventListener("click", () => { const cur = location.hash.slice(1); cmReturn = cur || "projektek"; cmEdit = blankCustom(); cmAi = new Set(); cmWarn = new Set(); go("anyagok"); });
 
   // ---------- elemzés: diagramok
   // Színek: validált kategorikus paletta (--c1..--c8, fix sorrendben); szövegek mindig a szöveg-tokenekkel.
