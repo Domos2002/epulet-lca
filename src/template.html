@@ -446,6 +446,36 @@ a.btn { text-decoration: none; color: var(--ink); display: inline-flex; align-it
 .cm-vals input { width: 100%; min-width: 120px; font-family: var(--mono); font-size: 13.5px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); padding: 4px 6px; color: var(--ink); }
 .cm-vals input.ai, .cm-grid input.ai, .cm-grid select.ai { border-color: var(--gr8); box-shadow: 0 0 0 1px var(--gr8); background: color-mix(in srgb, var(--gr8) 7%, var(--bg)); }
 .cm-err { color: var(--warn); font-weight: 600; }
+.st-list { display: grid; gap: 8px; }
+.st-card { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px 18px; align-items: center; border: 1px solid var(--line); border-left: 5px solid var(--g); border-radius: var(--r); padding: 10px 12px; }
+.st-t { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.st-t .nm { font-weight: 600; font-size: 16px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); text-align: left; }
+.st-t .nm:hover { color: var(--accent); }
+.st-t .gdot { background: var(--g); }
+.st-l { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+.st-num { display: grid; text-align: right; font-family: var(--mono); font-size: 14px; }
+.st-num span { font-size: 12.5px; color: var(--muted); }
+.st-chip { display: block; margin-top: 4px; margin-left: auto; font-size: 12px; background: none; border: 1px solid var(--line); border-radius: 10px; padding: 1px 8px; color: var(--accent); cursor: pointer; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qty input[readonly] { background: var(--sunken); color: var(--muted); }
+.st-tbl { min-width: 900px; border-collapse: collapse; font-size: 14px; }
+.st-tbl th, .st-tbl td { padding: 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.st-tbl input, .st-tbl select { background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); padding: 5px 7px; color: var(--ink); font: inherit; font-size: 14px; }
+.st-tbl .st-mat { min-width: 320px; }
+.st-pick { position: relative; }
+.st-pick input { width: 100%; }
+.st-drop { position: absolute; z-index: 5; left: 0; right: 0; top: 36px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.15); max-height: 320px; overflow: auto; display: grid; }
+.st-drop button { text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 7px 10px; cursor: pointer; color: var(--ink); display: grid; gap: 2px; font-size: 14px; }
+.st-drop button:hover, .st-drop button:focus-visible { background: var(--sunken); }
+.st-drop small { color: var(--muted); font-size: 12px; }
+.st-val input { width: 96px; text-align: right; font-family: var(--mono); }
+.st-rho { display: block; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+.st-rho input { width: 70px; }
+.st-q { min-width: 200px; font-family: var(--mono); font-size: 13.5px; }
+.st-q .hint { font-family: var(--body); }
+.st-no { color: var(--muted); font-family: var(--mono); }
+.st-act { white-space: nowrap; }
+.st-net { font-family: var(--mono); font-size: 16px; padding: 7px 0; }
+@media (max-width: 700px) { .st-card { grid-template-columns: minmax(0, 1fr); } .st-num { text-align: left; } }
 .cm-issues { display: grid; gap: 4px; margin-top: 2px; grid-column: 1 / -1; order: 3; }
 .cm-item > .btns { order: 2; }
 .cm-item > div:first-child { order: 1; }
@@ -533,6 +563,7 @@ table.ot { min-width: 1000px; }
     <div class="btns">
       <button class="btn primary" id="h-new" type="button">+ Új projekt</button>
       <button class="btn" id="h-example" type="button">Példaprojekt létrehozása</button>
+      <button class="btn" id="h-import" type="button" title="Korábban exportált projektfájl (.lca.json) betöltése – a projekt, a benne használt saját anyagok és az épületkép">Projekt importálása</button><input type="file" id="h-import-f" accept=".json,application/json" hidden>
       <div class="kebab"><button class="btn kb-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="További lehetőségek" title="További lehetőségek">⋯</button>
         <div class="kb-menu" role="menu" hidden><button type="button" role="menuitem" data-go="anyagok">Saját anyagok</button><button type="button" role="menuitem" data-go="modszertan">Adatforrások és módszertan</button><button type="button" role="menuitem" data-go="modszertan" data-anchor="d13">Változásnapló</button></div></div>
     </div>
@@ -550,7 +581,7 @@ table.ot { min-width: 1000px; }
     <span class="save-st" id="save-st" role="status"></span>
     <span style="margin-left:auto"></span>
     <div class="kebab"><button class="btn kb-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="További lehetőségek" title="További lehetőségek">⋯</button>
-        <div class="kb-menu" role="menu" hidden><button type="button" role="menuitem" data-go="anyagok">Saját anyagok</button><button type="button" role="menuitem" data-go="modszertan">Adatforrások és módszertan</button><button type="button" role="menuitem" data-go="modszertan" data-anchor="d13">Változásnapló</button></div></div>
+        <div class="kb-menu" role="menu" hidden><button type="button" role="menuitem" data-act="export">Projekt exportálása (fájl)</button><button type="button" role="menuitem" data-go="anyagok">Saját anyagok</button><button type="button" role="menuitem" data-go="modszertan">Adatforrások és módszertan</button><button type="button" role="menuitem" data-go="modszertan" data-anchor="d13">Változásnapló</button></div></div>
   </div>
   <section class="hero" id="p-hero" aria-label="Az épület képe és fő eredményei">
     <img id="hero-img" alt="Az épület képe">
@@ -627,6 +658,14 @@ table.ot { min-width: 1000px; }
       </div>
       <div class="chart-body" id="chart"></div>
     </div>
+  </section>
+
+  <section class="panel" aria-label="Szerkezetek (rétegrendek)">
+    <div class="panel-head">
+      <h2>Szerkezetek <span class="h2-sub">rétegrend × felület → mennyiségek</span></h2>
+      <div class="btns"><button class="btn primary" id="st-new" type="button">+ Új szerkezet</button></div>
+    </div>
+    <div id="st-list" class="st-list"></div>
   </section>
 
   <section class="panel" aria-label="Anyaglista">
@@ -728,13 +767,13 @@ table.ot { min-width: 1000px; }
       <div class="eyebrow">Épület-LCA számoló · dokumentáció</div>
       <h1>Adatforrások és módszertan</h1>
       <p class="lead">Ez az oldal leírja, honnan származik a program minden adata, milyen képletekkel számol, mire alapulnak a javasolt alapértékek, és hol vannak a korlátai. A program minden változásakor frissül; a legutóbbi változások a lap alján, a változásnaplóban vannak.</p>
-      <p class="muted">Dokumentáció állapota: <b>2026. október 28.</b> · programverzió: <b>v23</b></p>
+      <p class="muted">Dokumentáció állapota: <b>2026. október 28.</b> · programverzió: <b>v24</b></p>
     </header>
 
     <nav class="toc" aria-label="Tartalom">
       <a href="#d1">1. Szabványos keret</a><a href="#d2">2. Háttéradatbázis</a><a href="#d2b">2/b. Saját anyagok</a><a href="#d3">3. Adatfeldolgozás</a>
       <a href="#d4">4. Indikátorok</a><a href="#d5">5. Életciklus-modulok</a><a href="#d6">6. Számítási képletek</a>
-      <a href="#d7">7. Javasolt alapértékek</a><a href="#d8">8. Üzemeltetés (B6–B7)</a><a href="#d8b">8/b. Elemzés, diagramok</a><a href="#d8c">8/c. Besorolás, idővonal</a><a href="#d8d">8/d. Szakvélemény</a><a href="#d9">9. Elnevezések, csoportok</a>
+      <a href="#d7">7. Javasolt alapértékek</a><a href="#d8">8. Üzemeltetés (B6–B7)</a><a href="#d8b">8/b. Elemzés, diagramok</a><a href="#d8c">8/c. Besorolás, idővonal</a><a href="#d8d">8/d. Szakvélemény</a><a href="#d8e">8/e. Szerkezetek, projektfájl</a><a href="#d9">9. Elnevezések, csoportok</a>
       <a href="#d10">10. Mentés, adatkezelés</a><a href="#d11">11. Korlátok</a><a href="#d12">12. Hivatkozások</a><a href="#d13">13. Változásnapló</a>
     </nav>
 
@@ -910,6 +949,20 @@ table.ot { min-width: 1000px; }
       <p><b>Technika:</b> az ábrák az elemzés ábráiból készülnek világos témában. A PDF A4-es, oldalszámozott, oldalanként egy nagy felbontású képpel (2×, JPEG), ezért a szövege nem kijelölhető. A HTML-változat nyomtatható (A4 nyomtatási stílus), és a szövege szerkeszthető. A jelentés adatai (készítő, megbízó, helyszín stb.) a projekttel együtt mentődnek.</p>
     </section>
 
+    <section id="d8e"><h2>8/e. Szerkezetek (rétegrendek) és projektfájl</h2>
+      <p><b>Szerkezetek.</b> Egy szerkezet (pl. külső fal) a felületéből (bruttó felület − levonandó nyílások = nettó felület) és rétegeiből áll. Minden réteg mennyisége az anyag EPD-jének deklarált egységében számolódik, és sorként kerül az anyaglistába a szerkezet csoportjával; a sor mennyisége csak a szerkezetben módosítható, a sor többi beállítása (élettartam, szállítás, hulladék) megmarad.</p>
+      <table class="dt"><thead><tr><th>EPD deklarált egysége</th><th>Számítás módja</th><th>Képlet</th></tr></thead><tbody>
+        <tr><td>m³</td><td>vastagság</td><td>nettó felület × vastagság</td></tr>
+        <tr><td>m² (ismert EPD-vastagsággal)</td><td>vastagság</td><td>nettó felület × vastagság ÷ az EPD-ben deklarált vastagság (pl. 150 mm EPS egy 100 mm-es EPD-ből: 1,5 × felület) – a vastagsággal arányos skálázás hőszigetelésnél és lemezeknél jó közelítés</td></tr>
+        <tr><td>m²</td><td>teljes felület</td><td>nettó felület (vastagságtól független termékeknél, pl. fólia, membrán)</td></tr>
+        <tr><td>kg</td><td>vastagság + sűrűség</td><td>nettó felület × vastagság × sűrűség (az ÖKOBAUDAT testsűrűsége, vagy megadott érték)</td></tr>
+        <tr><td>bármely, ismert tömeggel</td><td>kg/m²</td><td>nettó felület × fajlagos tömeg (pl. vasalás: lemezvastagság × vasalási arány kg/m³)</td></tr>
+        <tr><td>db, fm</td><td>egység/m²</td><td>nettó felület × darab vagy folyóméter négyzetméterenként (pl. léc 0,6 m-enként: 1,67 fm/m²)</td></tr>
+        <tr><td>bármely</td><td>fix mennyiség</td><td>a megadott mennyiség, a felülettől függetlenül</td></tr>
+      </tbody></table>
+      <p><b>Projektfájl.</b> A projekt menüjében („⋯ → Projekt exportálása”) a projekt egyetlen fájlba menthető (.lca.json): anyaglista, szerkezetek, üzemeltetés, beállítások, szakvélemény-adatok, a projektben használt saját anyagok és az épületkép. A kezdőlapon a „Projekt importálása” gombbal bármelyik változatba (telepített program, böngésző, Claude-os oldal) betölthető; a már meglévő saját anyagokat (azonos EPD) nem duplikálja. Az import mindig új projektet hoz létre, a meglévőket nem írja felül.</p>
+    </section>
+
     <section id="d9"><h2>9. Elnevezések, fordítás, szerkezeti csoportok</h2>
       <h3>Szerkezeti csoportok</h3>
       <p>Az anyagok épületszerkezeti egységekbe sorolhatók: Alapozás, talajon fekvő szerkezetek · Külső falak · Belső falak · Födémek, lépcsők · Tető · Homlokzat, hőszigetelés · Nyílászárók · Burkolatok, felületképzés · Épületgépészet · Egyéb / besorolatlan. A felosztás a program saját, a hazai tervezési gyakorlatot és a német DIN 276 költségcsoportjainak (300: építmény – szerkezetek, 400: épületgépészet) logikáját követő egyszerűsítése. Új anyagnál a program a kategória és a név alapján javasol csoportot (pl. ablak → Nyílászárók, épületgépészeti termék → Épületgépészet, esztrich, parketta → Burkolatok, hőszigetelés → Homlokzat, hőszigetelés); ha nem egyértelmű (pl. beton, tégla), „Egyéb / besorolatlan” lesz, és kézzel kell besorolni. Ha a lista egyetlen csoportra van szűrve, az új anyag abba a csoportba kerül. A csoportosítás csak a megjelenítést és a csoportonkénti összesítést befolyásolja, a számítást nem; a szűrő csak a táblázatot szűri, az eredmények mindig a teljes projektre vonatkoznak.</p>
@@ -959,6 +1012,7 @@ table.ot { min-width: 1000px; }
 
     <section id="d13"><h2>13. Változásnapló</h2>
       <table class="dt"><thead><tr><th>Verzió</th><th>Dátum</th><th>Változás</th></tr></thead><tbody>
+        <tr><td>v24</td><td>2026-12-03</td><td>Szerkezetek (rétegrendek): felület és rétegek alapján a mennyiségek automatikus számítása az EPD deklarált egységében (m³, m² vastagság-arányosan, kg sűrűséggel, kg/m², db/fm per m², fix), nyílások levonása, újraszámolás módosításkor; projekt exportálása és importálása fájlként (saját anyagokkal és épületképpel).</td></tr>
         <tr><td>v23</td><td>2026-11-27</td><td>Átfogó ellenőrzés és javítások: (1) a besorolás (A–G) a GWP-t nem bontó anyagokat (EN 15804+A1, ill. csak „összes” értékkel megadott saját anyag) eddig 0-val vette figyelembe – most a GWP összessel számol, és ezt jelzi; (2) a számmezők a „1.234,5” alakot eddig 1,234-nek, a „−5” alakot 0-nak olvasták – javítva; (3) saját anyag űrlapján a „−6,42E+02” és ezres tagolású értékek is elfogadottak; (4) PDF-ből a szóközzel tagolt ezresek („1 234,5”) nem esnek szét; (5) a saját anyagok automatikus ellenőrzése (összeg, előjel, fa biogén, sűrűség, fajlagos GWP) figyelmeztetéssel a listában és a projektben; (6) figyelmeztetés, ha bontott nézetben anyag kimarad, vagy kg/t mennyiséghez nincs tömeg.</td></tr>
         <tr><td>v22.3</td><td>2026-11-27</td><td>Javítás: EPD PDF-ből a negatív értékek (pl. CLT A1–A3 biogén és összes GWP, D modul) és a negatív kitevők (pl. 3,99E-01) előjele elveszhetett, mert egyes PDF-ekben a mínuszjel nem olvasható ki szövegként. A program ezt most felismeri, az előjeleket visszaszámolja, és narancs kerettel jelöli ellenőrzésre; a külön betűtípusú mínuszjeleket közvetlenül kiolvassa.</td></tr>
         <tr><td>v22.2</td><td>2026-11-27</td><td>Javítás: az anyaglista mennyiség mezőjébe tizedes érték is írható (pl. 12,5 vagy 0,75); korábban gépelés közben a tizedesvessző eltűnt.</td></tr>
@@ -1184,6 +1238,9 @@ table.ot { min-width: 1000px; }
     p.view = Object.assign({ groups: [] }, p.view || {});
     p.rating = Object.assign({ preset: "oc" }, p.rating || {});
     p.report = Object.assign({}, p.report || {});
+    p.structs = Array.isArray(p.structs) ? p.structs : [];
+    // szerkezet nélküli (törölt szerkezethez tartozó) sorok szerkezeti jelölése törlődik
+    const sids = new Set(p.structs.map(s => s.id)); p.rows.forEach(r => { if (r.sid && !sids.has(r.sid)) { delete r.sid; delete r.lid; } });
     p.rows.forEach(r => { if (!["alap", "kfal", "bfal", "fodem", "teto", "hom", "nyil", "burk", "gep", "egyeb"].includes(r.g)) r.g = defGroup(BY_ID.get(r.i)); });
     return p;
   }
@@ -1716,6 +1773,7 @@ table.ot { min-width: 1000px; }
 
   function render() {
     const rows = P.rows.map(calcRow);
+    renderStructs(rows);
     const tot = { A13: 0, A45: 0, B: 0, C: 0 }; let all = 0, D = 0;
     rows.forEach(r => { STAGES.forEach(s => { if (r.st[s.key].on) tot[s.key] += r.st[s.key].v; }); all += r.tot; if (r.D != null) D += r.D; });
     const notes = [];
@@ -1783,9 +1841,11 @@ table.ot { min-width: 1000px; }
           `${d.v ? `<span>${exp ? "lejárt: " : "érvényes: "}${d.v}</span>` : ""}` +
           `${mass != null && row.u === "du" && d.u !== "kg" && row.q ? `<span>≈ ${fmtKg(mass)} kg</span>` : ""}` +
           `${d.f ? `<span class="chip flag" title="${esc(d.f)}">ellenőrizendő</span>` : ""}</div>` +
-          `<label class="gsel"><span class="gdot"></span><select id="g-${idx}" data-grp="${idx}" aria-label="Szerkezeti csoport">${SGROUPS.map(x => `<option value="${x.id}" ${x.id === g.id ? "selected" : ""}>${x.name}</option>`).join("")}</select></label></td>` +
+          `<label class="gsel"><span class="gdot"></span><select id="g-${idx}" data-grp="${idx}" aria-label="Szerkezeti csoport"${row.sid ? " disabled title=\"A szerkezet csoportja – a szerkezetben módosítható\"" : ""}>${SGROUPS.map(x => `<option value="${x.id}" ${x.id === g.id ? "selected" : ""}>${x.name}</option>`).join("")}</select></label></td>` +
+          (row.sid ? `<td><div class="qty"><input id="q-${idx}" type="text" value="${esc(qText(row))}" readonly title="A mennyiség a szerkezet rétegrendjéből számolódik – a szerkezetben módosítható" aria-label="Mennyiség (szerkezetből)">` +
+            `<select id="u-${idx}" disabled aria-label="Egység">${opts}</select></div><button class="st-chip" type="button" data-st-edit="${row.sid}" title="A szerkezet megnyitása">▤ ${esc(((P.structs || []).find(s => s.id === row.sid) || {}).name || "szerkezet")}</button></td>` :
           `<td><div class="qty"><input id="q-${idx}" type="text" inputmode="decimal" value="${esc(qText(row))}" data-q="${idx}" aria-label="Mennyiség">` +
-          `<select id="u-${idx}" data-u="${idx}" aria-label="Egység">${opts}</select></div></td>` +
+          `<select id="u-${idx}" data-u="${idx}" aria-label="Egység">${opts}</select></div></td>`) +
           COLS.map(c => `<td class="v${counted(c.m) ? "" : " off"}">${cell(r, c.m)}</td>`).join("") +
           `<td class="v tot">${fmtOut(r.tot)}</td>` +
           parCells(r, row, idx) +
@@ -1894,7 +1954,11 @@ table.ot { min-width: 1000px; }
   });
   $("tbody").addEventListener("click", e => {
     const t = e.target.closest("button"); if (!t) return;
-    if (t.dataset.del != null) { const i = +t.dataset.del; P.rows.splice(i, 1); P.example = false; save(); render(); }
+    if (t.dataset.del != null) {
+      const i = +t.dataset.del, row = P.rows[i];
+      if (row && row.sid) { const s = (P.structs || []).find(x => x.id === row.sid); if (s) { s.layers = s.layers.filter(L => L.id !== row.lid); if (!s.layers.length) deleteStruct(s.id); } }
+      P.rows.splice(i, 1); P.example = false; save(); render();
+    }
     if (t.dataset.row != null) { const i = +t.dataset.row; showInfo(BY_ID.get(P.rows[i].i), P.rows[i], t, i); }
     if (t.dataset.calc != null) { showCalc(+t.dataset.calc, t); }
   });
@@ -2297,6 +2361,22 @@ table.ot { min-width: 1000px; }
     go("p-" + p.id);
   }
   $("h-new").addEventListener("click", () => createProject());
+  $("h-import").addEventListener("click", () => $("h-import-f").click());
+  $("h-import-f").addEventListener("change", async e => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    const note = $("store-note");
+    try {
+      const r = await importProjectFile(f);
+      const msg = `„${r.p.name || "Projekt"}” importálva${r.added ? `, ${r.added} új saját anyaggal` : ""}${r.reused ? `, ${r.reused} meglévő saját anyag felhasználva` : ""}${r.dropped ? `; ${r.dropped} sor kimaradt, mert az anyaga ebben a változatban nem található` : ""}.`;
+      go("p-" + r.p.id); setTimeout(() => { const st = $("save-st"); if (st) st.textContent = msg; }, 50);
+    } catch (err) { note.textContent = err.message || "Az importálás nem sikerült."; }
+  });
+  document.addEventListener("click", async e => {
+    const b = e.target.closest && e.target.closest('[data-act="export"]'); if (!b || !P) return;
+    b.closest(".kb-menu").hidden = true;
+    const r = await exportProject(P);
+    const st = $("save-st"); if (st) st.textContent = r === "ok" ? "Projektfájl letöltve." : "Az exportálás megszakadt.";
+  });
   $("h-example").addEventListener("click", () => createProject(clone(EXAMPLE)));
   $("b-home").addEventListener("click", () => go("projektek"));
   $("p-switch").addEventListener("change", e => go("p-" + e.target.value));
@@ -2505,6 +2585,199 @@ Válaszolj CSAK ezzel a JSON-nal: {"de": [..], "en": [..], "tipp": ".."}
       showTr(dictHtml + `<div class="muted">${msg}</div>`);
     }
   });
+  // ---------- szerkezetek (rétegrendek): felület × rétegvastagság → mennyiség az EPD deklarált egységében
+  // P.structs = [{ id, name, g (szerkezeti csoport), area (m²), open (levonandó nyílások, m²), note, layers: [{ id, i (anyag), mode, v (érték), rho (sűrűség, opcionális) }] }]
+  // Az anyaglista sorai a rétegekből generálódnak (row.sid, row.lid); a sor saját beállításai (élettartam, km, hulladék, jármű) megmaradnak.
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const LMODES = {
+    th: "vastagság, mm", area: "teljes felület (m²)", kgm2: "kg/m²", perm2: "egység/m²", fix: "fix mennyiség"
+  };
+  function layerModes(d) {
+    if (!d) return ["th"];
+    if (d.u === "m3") return d.k ? ["th", "kgm2", "fix"] : ["th", "fix"];
+    if (d.u === "m2") return ["th", "area", "kgm2", "fix"].filter(m => m !== "kgm2" || d.k);
+    if (d.u === "kg") return ["th", "kgm2", "fix"];
+    return d.k ? ["perm2", "kgm2", "fix"] : ["perm2", "fix"];        // m, db
+  }
+  function defLayerMode(d) { if (!d) return "th"; if (d.u === "m2") return d.th ? "th" : "area"; if (d.u === "kg") return (d.rho || d.bd) ? "th" : "kgm2"; if (d.u === "m" || d.u === "pcs") return "perm2"; return "th"; }
+  const structNet = s => Math.max(0, parseNum(s.area) - parseNum(s.open));
+  // egy réteg mennyisége: { q (a sor mennyisége), u (a sor egysége: "du" | "kg"), txt (magyarázat), err }
+  function layerQty(L, s) {
+    const d = BY_ID.get(L.i); if (!d) return { err: "nincs anyag kiválasztva" };
+    const A = structNet(s), v = parseNum(L.v), du = ul(d.u), f = (x, n) => nf(x, n == null ? 3 : n);
+    if (!(A > 0) && L.mode !== "fix") return { err: "add meg a szerkezet felületét" };
+    if (!(v > 0) && L.mode !== "area") return { err: L.mode === "th" ? "add meg a vastagságot" : "add meg az értéket" };
+    switch (L.mode) {
+      case "th": {
+        const t = v / 1000;
+        if (d.u === "m3") return { q: A * t, u: "du", txt: `${f(A, 2)} m² × ${f(t, 3)} m = ${f(A * t)} m³` };
+        if (d.u === "m2") {
+          if (d.th) return { q: A * t / d.th, u: "du", txt: `${f(A, 2)} m² × ${f(v, 0)} mm ÷ ${f(d.th * 1000, 0)} mm (az EPD vastagsága) = ${f(A * t / d.th)} m² EPD-egység` };
+          return { err: "ennek az EPD-nek nem ismert a vastagsága – válaszd a „teljes felület” módot" };
+        }
+        if (d.u === "kg") {
+          const rho = parseNum(L.rho) || d.rho || d.bd;
+          if (!rho) return { err: "add meg a sűrűséget (kg/m³)" };
+          return { q: A * t * rho, u: "du", txt: `${f(A, 2)} m² × ${f(t, 3)} m × ${f(rho, 0)} kg/m³ = ${f(A * t * rho, 1)} kg` };
+        }
+        return { err: `${du} egységű anyagnál add meg a mennyiséget m²-enként` };
+      }
+      case "area": return { q: A, u: "du", txt: `${f(A, 2)} m² (vastagságtól függetlenül)` };
+      case "kgm2": {
+        const m = A * v;
+        if (d.u === "kg") return { q: m, u: "du", txt: `${f(A, 2)} m² × ${f(v, 2)} kg/m² = ${f(m, 1)} kg` };
+        if (!d.k) return { err: "az anyag tömege nem ismert, kg/m² nem használható" };
+        return { q: m, u: "kg", txt: `${f(A, 2)} m² × ${f(v, 2)} kg/m² = ${f(m, 1)} kg` };
+      }
+      case "perm2": return { q: A * v, u: "du", txt: `${f(A, 2)} m² × ${f(v, 3)} ${du}/m² = ${f(A * v)} ${du}` };
+      case "fix": return { q: v, u: "du", txt: `${f(v)} ${du} (a felülettől független)` };
+    }
+    return { err: "ismeretlen mód" };
+  }
+  // a szerkezet rétegeiből az anyaglista sorai
+  function syncStruct(s) {
+    const old = P.rows.filter(r => r.sid === s.id);
+    const firstIdx = P.rows.findIndex(r => r.sid === s.id);
+    const keep = new Map(old.map(r => [r.lid, r]));
+    const fresh = s.layers.filter(L => BY_ID.has(L.i)).map(L => {
+      const r = keep.get(L.id) || {}, c = layerQty(L, s);
+      return Object.assign({}, r, { i: L.i, sid: s.id, lid: L.id, g: s.g, q: c.err ? 0 : +c.q.toPrecision(12), qt: undefined, u: c.err ? "du" : c.u });
+    });
+    const rest = P.rows.filter(r => r.sid !== s.id);
+    const at = firstIdx >= 0 ? P.rows.slice(0, firstIdx).filter(r => r.sid !== s.id).length : rest.length;
+    rest.splice(at, 0, ...fresh);
+    P.rows = rest;
+  }
+  function deleteStruct(id) { P.structs = P.structs.filter(s => s.id !== id); P.rows = P.rows.filter(r => r.sid !== id); }
+  // helyi anyagkeresés (a jobb oldali keresővel azonos rangsorolás, szűrők nélkül)
+  function matSearch(raw, lim) {
+    const q = norm(String(raw || "").trim()); if (!q) return [];
+    const alts = q.split(/\s+/).filter(Boolean).map(synAlts);
+    const hits = DATA.filter(d => d.u && alts.every(a => a.some(x => d._s.includes(x))));
+    const score = d => {
+      const n = norm(d.n + " " + (d.e || ""));
+      const inName = alts.every(a => a.some(x => n.includes(x)));
+      const starts = alts[0].some(x => norm(d.n).startsWith(x) || norm(d.e || "").startsWith(x));
+      return (inName ? 0 : 4) + (starts ? 0 : 1) + (d.t === "g" || d.t === "u" ? 0 : 1) + (d.f ? 3 : 0) + (d.t === "t" ? 2 : 0);
+    };
+    return hits.map(d => [score(d), d]).sort((a, b) => a[0] - b[0] || a[1].n.length - b[1].n.length).slice(0, lim || 12).map(x => x[1]);
+  }
+  // összesítés szerkezetenként (az anyaglista számításából)
+  function structTotals(rows) {
+    const o = {};
+    P.rows.forEach((row, i) => { if (!row.sid) return; const r = rows[i]; o[row.sid] = o[row.sid] || { tot: 0, mass: 0 }; o[row.sid].tot += r.tot; o[row.sid].mass += r.mass || 0; });
+    return o;
+  }
+  function renderStructs(rows) {
+    const box = $("st-list"); if (!box) return;
+    const S = P.structs || [];
+    if (!S.length) { box.innerHTML = `<div class="hint">Vegyél fel szerkezeteket (pl. „Külső fal”, „Zárófödém”) rétegrendjükkel és felületükkel – a program kiszámolja az egyes rétegek mennyiségét, és beteszi őket az anyaglistába. Ha módosítod a felületet vagy egy vastagságot, minden réteg újraszámolódik.</div>`; return; }
+    const tt = structTotals(rows);
+    box.innerHTML = S.map(s => {
+      const g = SG_BY[s.g] || SG_BY.egyeb, A = structNet(s), t = tt[s.id] || { tot: 0, mass: 0 };
+      const lay = s.layers.map(L => { const d = BY_ID.get(L.i); return d ? `${esc(d.n.length > 38 ? d.n.slice(0, 36) + "…" : d.n)}${L.mode === "th" ? ` <b>${nf(parseNum(L.v), 0)} mm</b>` : ""}` : `<i>nincs anyag</i>`; }).join(" · ");
+      const errs = s.layers.filter(L => layerQty(L, s).err).length;
+      return `<div class="st-card" style="--g:${g.color}"><div class="st-main"><div class="st-t"><span class="gdot"></span><button class="nm" type="button" data-st-edit="${s.id}">${esc(s.name || "Névtelen szerkezet")}</button><span class="muted">${esc(g.name)} · ${nf(A, 2)} m² · ${s.layers.length} réteg</span>${errs ? ` <span class="chip flag">${errs} réteg hiányos</span>` : ""}</div>` +
+        `<div class="st-l">${lay || "<i>nincs réteg</i>"}</div></div>` +
+        `<div class="st-num"><b>${fmtOut(t.tot)} kg CO₂e</b><span>${A ? nf(t.tot / A, 1) + " kg CO₂e/m²" : ""}</span></div>` +
+        `<div class="btns"><button class="btn" type="button" data-st-edit="${s.id}">Szerkesztés</button><button class="btn" type="button" data-st-dup="${s.id}">Másolat</button><button class="btn danger" type="button" data-st-del="${s.id}">Törlés</button></div></div>`;
+    }).join("");
+  }
+  // --- szerkesztő
+  let stEdit = null;
+  function openStruct(s, from) {
+    stEdit = JSON.parse(JSON.stringify(s || { id: "s" + uid(), name: "", g: "kfal", area: "", open: "", note: "", layers: [] }));
+    if (!stEdit.layers.length) stEdit.layers.push({ id: uid(), i: null, mode: "th", v: "" });
+    stEdit._new = !s;
+    renderStructForm(from);
+  }
+  function stLayerRow(L, k) {
+    const d = BY_ID.get(L.i), modes = layerModes(d), c = d ? layerQty(L, stEdit) : null;
+    const modeSel = `<select data-ls="mode" data-k="${k}" aria-label="Számítás módja">${modes.map(m => `<option value="${m}" ${L.mode === m ? "selected" : ""}>${m === "perm2" && d ? `${ul(d.u)}/m²` : LMODES[m]}</option>`).join("")}</select>`;
+    const ph = { th: "pl. 380", kgm2: "pl. 20", perm2: "pl. 1,67", fix: "pl. 4", area: "" }[L.mode] || "";
+    const valIn = L.mode === "area" ? `<span class="muted">–</span>` : `<input data-ls="v" data-k="${k}" type="text" inputmode="decimal" value="${esc(L.v || "")}" placeholder="${ph}" aria-label="Érték">`;
+    const rhoIn = d && d.u === "kg" && L.mode === "th" ? `<label class="st-rho">sűrűség <input data-ls="rho" data-k="${k}" type="text" inputmode="decimal" value="${esc(L.rho || "")}" placeholder="${d.rho || d.bd ? nf(d.rho || d.bd, 0) : "kg/m³"}"> kg/m³</label>` : "";
+    return `<tr data-row-k="${k}"><td class="st-no">${k + 1}</td>` +
+      `<td class="st-mat"><div class="st-pick"><input data-ls="q" data-k="${k}" type="text" value="${esc(d ? d.n : "")}" placeholder="Anyag keresése (pl. tégla, EPS, beton C25)" autocomplete="off" aria-label="Anyag">${d ? `<div class="hint">${TYPES[d.t] || ""} · deklarált egység: ${d.a && d.a !== 1 ? nf(d.a, 0) + " " : ""}${ul(d.u)}${d.u === "m2" && d.th ? ` (${nf(d.th * 1000, 0)} mm)` : ""}${d.rho ? ` · ${nf(d.rho, 0)} kg/m³` : ""}</div>` : ""}<div class="st-drop" data-drop="${k}" hidden></div></div></td>` +
+      `<td>${modeSel}</td><td class="st-val">${valIn}${rhoIn}</td>` +
+      `<td class="st-q">${!d ? "" : c.err ? `<span class="cm-err">${esc(c.err)}</span>` : `<b>${nf(c.q, c.q < 10 ? 3 : 1)} ${c.u === "kg" ? "kg" : ul(d.u)}</b><div class="hint">${esc(c.txt)}</div>`}</td>` +
+      `<td class="st-act"><button class="del" type="button" data-lup="${k}" title="Feljebb" aria-label="Feljebb">↑</button><button class="del" type="button" data-ldn="${k}" title="Lejjebb" aria-label="Lejjebb">↓</button><button class="del" type="button" data-ldel="${k}" title="Réteg törlése" aria-label="Réteg törlése">×</button></td></tr>`;
+  }
+  function renderStructForm(from) {
+    const s = stEdit;
+    let h = head(s._new ? "Új szerkezet (rétegrend)" : "Szerkezet szerkesztése", "Rétegrend");
+    h += `<div class="cm-grid">` +
+      `<label class="field wide"><span class="label">Megnevezés</span><input id="st-name" value="${esc(s.name)}" placeholder="pl. Külső fal – 38-as tégla + 15 cm EPS"></label>` +
+      `<label class="field"><span class="label">Szerkezeti csoport</span><select id="st-g">${SGROUPS.map(x => `<option value="${x.id}" ${x.id === s.g ? "selected" : ""}>${x.name}</option>`).join("")}</select></label>` +
+      `<label class="field"><span class="label">Felület, m² (bruttó)</span><input id="st-area" type="text" inputmode="decimal" value="${esc(s.area)}" placeholder="pl. 185,4"></label>` +
+      `<label class="field"><span class="label">Levonandó nyílások, m²</span><input id="st-open" type="text" inputmode="decimal" value="${esc(s.open)}" placeholder="pl. 32,6"></label>` +
+      `<div class="field"><span class="label">Nettó felület</span><div class="st-net" id="st-net">${nf(structNet(s), 2)} m²</div></div></div>` +
+      `<h3 class="sub-h" style="margin-top:14px">Rétegek <span class="h2-sub">kívülről befelé (vagy felülről lefelé)</span></h3>` +
+      `<div class="tbl-wrap"><table class="st-tbl"><thead><tr><th></th><th class="l">Anyag</th><th class="l">Számítás módja</th><th class="l">Érték</th><th class="l">Mennyiség (EPD-egységben)</th><th></th></tr></thead><tbody id="st-body">${s.layers.map(stLayerRow).join("")}</tbody></table></div>` +
+      `<div class="btns" style="margin-top:8px"><button class="btn" type="button" id="st-addl">+ Réteg</button></div>` +
+      `<label class="field wide" style="margin-top:12px"><span class="label">Megjegyzés (forrás, rajzszám)</span><input id="st-note" value="${esc(s.note || "")}"></label>` +
+      `<p class="hint">Számítás: m³-es EPD-nél felület × vastagság; m²-es EPD-nél a vastagság az EPD-ben deklarált vastagsághoz arányítva (pl. 150 mm EPS egy 100 mm-es EPD-ből 1,5 × felület), vagy „teljes felület” módban vastagságtól függetlenül (pl. fólia, gipszkarton); kg-os EPD-nél felület × vastagság × sűrűség, vagy kg/m²; darabos és folyóméteres anyagnál egység/m² (pl. léc 0,6 m-enként: 1,67 fm/m²). Vasalásnál a kg/m² mód (pl. 20 cm lemez × 100 kg/m³ = 20 kg/m²).</p>` +
+      `<div class="btns" style="margin-top:12px"><button class="btn primary" type="button" id="st-save">Mentés és mennyiségek az anyaglistába</button><button class="btn" type="button" id="st-cancel">Mégse</button><span class="hint" id="st-msg" role="status"></span></div>`;
+    openDrawer(h, from, true);
+  }
+  function stRefreshRow(k) {
+    const tr = document.querySelector(`#st-body tr[data-row-k="${k}"]`); if (!tr) return;
+    const L = stEdit.layers[k], d = BY_ID.get(L.i), c = d ? layerQty(L, stEdit) : null;
+    tr.querySelector(".st-q").innerHTML = !d ? "" : c.err ? `<span class="cm-err">${esc(c.err)}</span>` : `<b>${nf(c.q, c.q < 10 ? 3 : 1)} ${c.u === "kg" ? "kg" : ul(d.u)}</b><div class="hint">${esc(c.txt)}</div>`;
+  }
+  function stRebuildBody() { $("st-body").innerHTML = stEdit.layers.map(stLayerRow).join(""); }
+  document.addEventListener("input", e => {
+    if (!stEdit || !e.target.closest || !e.target.closest("#drawer")) return;
+    const t = e.target;
+    if (t.id === "st-name") stEdit.name = t.value;
+    if (t.id === "st-area" || t.id === "st-open") { stEdit[t.id === "st-area" ? "area" : "open"] = t.value; $("st-net").textContent = nf(structNet(stEdit), 2) + " m²"; stEdit.layers.forEach((_, k) => stRefreshRow(k)); }
+    if (t.id === "st-note") stEdit.note = t.value;
+    if (t.dataset.ls === "v" || t.dataset.ls === "rho") { stEdit.layers[+t.dataset.k][t.dataset.ls] = t.value; stRefreshRow(+t.dataset.k); }
+    if (t.dataset.ls === "q") {
+      const k = +t.dataset.k, drop = document.querySelector(`[data-drop="${k}"]`), hits = matSearch(t.value, 10);
+      drop.hidden = !hits.length;
+      drop.innerHTML = hits.map(d => `<button type="button" data-pick="${d.i}" data-k="${k}"><span>${esc(d.n)}</span><small>${TYPES[d.t] || ""} · ${d.a && d.a !== 1 ? nf(d.a, 0) + " " : ""}${ul(d.u)}${d.u === "m2" && d.th ? ` · ${nf(d.th * 1000, 0)} mm` : ""} · A1–A3: ${nf(d.g["A1-A3"], 2)}</small></button>`).join("");
+    }
+  });
+  document.addEventListener("change", e => {
+    if (!stEdit || !e.target.closest || !e.target.closest("#drawer")) return;
+    const t = e.target;
+    if (t.id === "st-g") stEdit.g = t.value;
+    if (t.dataset.ls === "mode") { const L = stEdit.layers[+t.dataset.k]; L.mode = t.value; if (t.value === "area") L.v = ""; stRebuildBody(); }
+  });
+  document.addEventListener("click", e => {
+    const t = e.target.closest && e.target.closest("button"); if (!t) return;
+    if (t.dataset.stEdit) { const s = P.structs.find(x => x.id === t.dataset.stEdit); if (s) openStruct(s, t); return; }
+    if (t.dataset.stDup) { const s = P.structs.find(x => x.id === t.dataset.stDup); if (!s) return; const c = JSON.parse(JSON.stringify(s)); c.id = "s" + uid(); c.name = (s.name || "Szerkezet") + " (másolat)"; c.layers.forEach(L => L.id = uid()); P.structs.push(c); syncStruct(c); P.example = false; save(); render(); return; }
+    if (t.dataset.stDel) {
+      if (t.dataset.armed !== "1") { t.dataset.armed = "1"; t.textContent = "Biztosan?"; setTimeout(() => { t.dataset.armed = ""; t.textContent = "Törlés"; }, 3000); return; }
+      deleteStruct(t.dataset.stDel); P.example = false; save(); render(); return;
+    }
+    if (t.id === "st-new") { openStruct(null, t); return; }
+    if (!stEdit || !t.closest("#drawer")) return;
+    if (t.dataset.pick) {
+      const k = +t.dataset.k, L = stEdit.layers[k], d = BY_ID.get(+t.dataset.pick) || BY_ID.get(t.dataset.pick);
+      L.i = d.i; if (!layerModes(d).includes(L.mode) || (L.mode === "th" && defLayerMode(d) !== "th")) L.mode = defLayerMode(d);
+      stRebuildBody(); const nx = document.querySelector(`[data-ls="v"][data-k="${k}"]`); if (nx) nx.focus(); return;
+    }
+    if (t.id === "st-addl") { stEdit.layers.push({ id: uid(), i: null, mode: "th", v: "" }); stRebuildBody(); const q = document.querySelector(`[data-ls="q"][data-k="${stEdit.layers.length - 1}"]`); if (q) q.focus(); return; }
+    if (t.dataset.ldel != null) { stEdit.layers.splice(+t.dataset.ldel, 1); stRebuildBody(); return; }
+    if (t.dataset.lup != null) { const k = +t.dataset.lup; if (k > 0) { const a = stEdit.layers; [a[k - 1], a[k]] = [a[k], a[k - 1]]; stRebuildBody(); } return; }
+    if (t.dataset.ldn != null) { const k = +t.dataset.ldn, a = stEdit.layers; if (k < a.length - 1) { [a[k + 1], a[k]] = [a[k], a[k + 1]]; stRebuildBody(); } return; }
+    if (t.id === "st-cancel") { stEdit = null; closeInfo(); return; }
+    if (t.id === "st-save") {
+      const s = stEdit, msg = $("st-msg");
+      s.layers = s.layers.filter(L => L.i != null);
+      if (!s.name.trim()) { msg.textContent = "Adj nevet a szerkezetnek."; return; }
+      if (!s.layers.length) { msg.textContent = "Adj hozzá legalább egy réteget anyaggal."; stEdit.layers.push({ id: uid(), i: null, mode: "th", v: "" }); stRebuildBody(); return; }
+      delete s._new;
+      P.structs = P.structs || [];
+      const j = P.structs.findIndex(x => x.id === s.id); if (j >= 0) P.structs[j] = s; else P.structs.push(s);
+      syncStruct(s); P.example = false; stEdit = null; save(); render(); closeInfo();
+    }
+  });
+  // a lenyíló találatlista bezárása máshová kattintáskor
+  document.addEventListener("mousedown", e => { if (!e.target.closest || e.target.closest(".st-pick")) return; document.querySelectorAll(".st-drop").forEach(x => x.hidden = true); });
   function addMaterial(d) {
     P.example = false;
     const vg = (P.view && P.view.groups) || [];
@@ -3708,6 +3981,58 @@ A szöveg PDF-ből automatikusan kiolvasott: a táblázatok cellái között " |
       (k != null ? `<i class="tb-rt" style="background:${RT_COLORS[k]}" title="Besorolás">${RT_L[k]}</i>` : "") + `</button>`;
   }
 
+  // ---------- projekt exportálása / importálása fájlként (a Claude-os és a telepített változat között is)
+  // Formátum: { format: "epulet-lca-projekt", v: 1, exported, project, custom: [saját anyagok], image }
+  const XFER_FMT = "epulet-lca-projekt";
+  function usedCustomIds(p) {
+    const ids = new Set();
+    (p.rows || []).forEach(r => { const d = BY_ID.get(r.i); if (d && d.t === "u") ids.add(r.i); });
+    (p.structs || []).forEach(s => (s.layers || []).forEach(L => { const d = BY_ID.get(L.i); if (d && d.t === "u") ids.add(L.i); }));
+    return ids;
+  }
+  async function saveFile(filename, blob) {
+    if (dlFn) { try { await dlFn.save({ filename, data: blob }); return "ok"; } catch (e) { if (e && e.code === "declined") return "declined"; } }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000); return "ok";
+  }
+  async function exportProject(p) {
+    const ids = usedCustomIds(p);
+    const pr = clone(p); delete pr.sum;
+    const obj = { format: XFER_FMT, v: 1, exported: new Date().toISOString(), project: pr, custom: CUSTOM.filter(m => ids.has(m.id)).map(clone), image: IMGS.get(p.id) || null };
+    const name = `${slug(p.name || "projekt")}.lca.json`;
+    return saveFile(name, new Blob([JSON.stringify(obj)], { type: "application/json" }));
+  }
+  // saját anyag beillesztése: ha már megvan (ugyanaz az EPD), azt használjuk; különben új azonosítóval felvesszük
+  async function mergeCustom(list) {
+    const map = new Map(); let added = 0, reused = 0, k = 0;
+    for (const m0 of list || []) {
+      if (!m0 || m0.id == null || !m0.vals) continue;
+      const same = CUSTOM.find(x => (m0.uuid && x.uuid === m0.uuid) || (x.id === m0.id && x.name === m0.name) || (m0.rn && x.rn === m0.rn && x.name === m0.name));
+      if (same) { map.set(m0.id, same.id); reused++; continue; }
+      const m = clone(m0);
+      if (CUSTOM.some(x => x.id === m.id) || BY_ID.has(m.id)) m.id = Date.now() + (k++);
+      CUSTOM.push(m); installCustom(m); await writeCustom(m); map.set(m0.id, m.id); added++;
+    }
+    return { map, added, reused };
+  }
+  async function importProjectFile(file) {
+    let o; try { o = JSON.parse(await file.text()); } catch (e) { throw new Error("A fájl nem érvényes projektfájl (JSON)."); }
+    if (!o || o.format !== XFER_FMT || !o.project) throw new Error("Ez nem Épület-LCA projektfájl.");
+    const cm = await mergeCustom(o.custom);
+    const remap = i => cm.map.has(i) ? cm.map.get(i) : i;
+    const src = o.project, base = clone(src);
+    delete base.id; delete base.created; delete base.updated; delete base.sum;
+    (base.rows || []).forEach(r => r.i = remap(r.i));
+    (base.structs || []).forEach(s => (s.layers || []).forEach(L => L.i = remap(L.i)));
+    const before = (base.rows || []).length;
+    const p = normalize(newProject(base));
+    // a szerkezetek sorainak frissítése (ha a forrás régebbi vagy hiányos)
+    const keepP = P; P = p; (p.structs || []).forEach(syncStruct); P = keepP;
+    if (PROJECTS.some(x => x.name === p.name)) p.name = (p.name || "Projekt") + " (importált)";
+    PROJECTS.push(p); P = p; dirty = true; await flush();
+    if (o.image && o.image.full) await storeImg(p.id, o.image);
+    return { p, dropped: before - p.rows.length, added: cm.added, reused: cm.reused };
+  }
   // ---------- szakvélemény (LCA-jelentés) – PDF és HTML
   // Szerkezet: (EU) 2026/52 felhatalmazáson alapuló rendelet (életciklus-GWP uniós kerete), EN 15978, német QNG/BNB jelentésgyakorlat.
   const RP_DEF = { author: "", company: "", license: "", client: "", address: "", btype: "Lakóépület – családi ház", phase: "Tervezési fázis", purpose: "Az épület életciklusra vetített üvegházhatású gáz-kibocsátásának (GWP) meghatározása és értékelése.", desc: "", date: "" };
