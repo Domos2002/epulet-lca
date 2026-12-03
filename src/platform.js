@@ -231,7 +231,7 @@
         r = await fetch("https://api.anthropic.com/v1/messages", {
           method: "POST", signal: opts && opts.signal,
           headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
-          body: JSON.stringify({ model: MODELS[(opts && opts.modelTier) || "default"] || MODELS.default, max_tokens: 2048, messages: [{ role: "user", content: prompt + "\n\nVálaszolj kizárólag egyetlen érvényes JSON-objektummal, magyarázat nélkül." }] })
+          body: JSON.stringify({ model: MODELS[(opts && opts.modelTier) || "default"] || MODELS.default, max_tokens: (opts && opts.maxTokens) || 2048, messages: [{ role: "user", content: prompt + "\n\nVálaszolj kizárólag egyetlen érvényes JSON-objektummal, magyarázat nélkül." }] })
         });
       } catch (e) { if (e && e.name === "AbortError") throw err("cancelled"); throw err("unavailable", "Az MI-szolgáltatás nem érhető el."); }
       const j = await r.json().catch(() => null);
