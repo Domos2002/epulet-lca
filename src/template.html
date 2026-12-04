@@ -683,7 +683,7 @@ table.ot { min-width: 1000px; }
         <div class="kpi"><div class="label">Fajlagos</div><div class="v" id="k-m2"></div><div class="sub" id="k-m2y"></div></div>
         <div class="kpi d"><div class="label">D modul (külön)</div><div class="v" id="k-d"></div><div class="sub">t CO₂e, nem része az összesnek</div></div>
       </div>
-      <div class="btns"><button class="btn primary" id="b-an" type="button">Részletes elemzés – diagramok</button><button class="btn primary" type="button" data-report="1">Szakvélemény (PDF)</button><button class="btn calc-main" id="b-calc" type="button">Számítás megtekintése</button></div>
+      <div class="btns"><button class="btn primary" id="b-an" type="button">Részletes elemzés – diagramok</button><button class="btn primary" type="button" data-report="1">Szakvélemény (Word)</button><button class="btn calc-main" id="b-calc" type="button">Számítás megtekintése</button></div>
       <div id="rating"></div>
       <div class="notes" id="notes"></div>
     </div>
@@ -985,7 +985,7 @@ table.ot { min-width: 1000px; }
       <p><b>Jogszabályi háttér.</b> Magyarországon jelenleg nincs hatályos előírás az épület-LCA jelentésének tartalmára; a hatályos szabályok (9/2023. (V. 25.) ÉKM rendelet, 176/2008. Korm. rendelet) csak az üzemeltetési CO₂-kibocsátást kezelik. Az épületenergetikai irányelv ((EU) 2024/1275, 7. cikk) alapján az életciklus-GWP-t az energetikai tanúsítványban közzé kell tenni: az 1000 m² feletti új épületeknél 2028-tól, minden új épületnél 2030-tól. A számítás uniós keretét az <b>(EU) 2026/52 felhatalmazáson alapuló rendelet</b> határozza meg (hatályos 2026. május 24-től). A magyar átültetésig ezt, valamint az EN 15978 jelentési követelményeit és a német QNG/BNB jelentésgyakorlatot követjük.</p>
       <p><b>Felépítés:</b> címlap (projekt, helyszín, készítő, fő eredmény, besorolás) · 1. összefoglaló az (EU) 2026/52 szerinti szakaszbontásban (A1–A3 | A4–A5 | B1–B5 | B6 | B7 | C1–C4 | GWP összes | D1 | D2), t-ban, kg/m²-ben és kg/m²/évben, a legnagyobb hozzájárulókkal · 2. a vizsgálat tárgya és célja · 3. módszertan és rendszerhatár (szabványok, modulok, épületrészek, adatforrások, feltevések) · 4. bemenő adatok (anyagjegyzék csoportonként tömeggel, élettartammal, cserékkel, szállítással, hulladékkal; üzemeltetési adatok) · 5. eredmények indikátoronként (összes, fosszilis, biogén, földhasználat), csoportonként, ábrákkal · 6. értékelés (besorolás, javaslatok, korlátok) · 7. nyilatkozat aláírással · A. melléklet: modulonkénti eredmények · B. melléklet: felhasznált adatkészletek.</p>
       <p><b>Eltérések az (EU) 2026/52 rendelettől:</b> a referencia-időszak a projektben beállított érték (a rendelet 50 évet ír elő); a D2 (exportált energia) nincs modellezve; a B6 tényezők időben állandók; a háttéradatbázis német. A javaslatok szabályalapúak (a legnagyobb tételek, generikus adatarány, üzemeltetési és csereszakasz aránya alapján).</p>
-      <p><b>Technika:</b> az ábrák az elemzés ábráiból készülnek világos témában. A PDF A4-es, oldalszámozott, oldalanként egy nagy felbontású képpel (2×, JPEG), ezért a szövege nem kijelölhető. A HTML-változat nyomtatható (A4 nyomtatási stílus), és a szövege szerkeszthető. A jelentés adatai (készítő, megbízó, helyszín stb.) a projekttel együtt mentődnek.</p>
+      <p><b>Technika:</b> az ábrák az elemzés ábráiból készülnek világos témában. A szakvélemény <b>Word-fájlként (.docx)</b> töltődik le: A4, 2 cm-es margók, valódi címsorstílusok (Címsor 1, Címsor 2), szerkeszthető szöveg és táblázatok (a fejlécsor oldaltörésnél ismétlődik), az ábrák képként, élőfej a projekt nevével, élőláb a készítővel, dátummal és oldalszámmal (a címlapon nincs élőfej és élőláb). A tördelést a Word végzi, így semmi nem csúszik egymásra; Wordből PDF-be is menthető. A nyomtatható HTML-változat a böngésző „Nyomtatás → Mentés PDF-ként” funkciójával is PDF-fé alakítható. A Word-készítő könyvtár (docx) az első használatkor töltődik be.</p>
     </section>
 
     <section id="d8e"><h2>8/e. Szerkezetek (rétegrendek) és projektfájl</h2>
@@ -1062,6 +1062,7 @@ table.ot { min-width: 1000px; }
 
     <section id="d13"><h2>13. Változásnapló</h2>
       <table class="dt"><thead><tr><th>Verzió</th><th>Dátum</th><th>Változás</th></tr></thead><tbody>
+        <tr><td>v29</td><td>2026-12-04</td><td>Szakvélemény Word-fájlként (.docx): szerkeszthető szöveg, címsorstílusok, táblázatok tartalomhoz igazított oszlopszélességgel és ismétlődő fejlécsorral, ábrák, címlap épületképpel és eredménydobozzal, élőfej és élőláb oldalszámmal. A korábbi, képekből összerakott PDF (amelyben a szöveg, ábrák és táblázatok egymásra csúszhattak) helyett; a nyomtatható HTML megmaradt, a táblázatai már nem darabolódnak.</td></tr>
         <tr><td>v28</td><td>2026-12-04</td><td>MI-asszisztens: a fájlok egymás után is hozzáadhatók („+ Újabb fájl hozzáadása…”), a lista gyűlik; ha a telefonos alkalmazás a többes kijelölést nem adja át, a program ezt jelzi.</td></tr>
         <tr><td>v27</td><td>2026-12-04</td><td>MI-asszisztens: az eredmény a projektben megmarad (újranyitáskor és újratöltés után is visszajön, a már felvett sorok „hozzáadva” jelöléssel, kétszer nem vehetők fel); mennyiség nélkül is felvehetők az anyagok (felület nélküli szerkezet, vastagság nélküli réteg, 0 mennyiségű tétel, m²-es tétel vastagság nélkül egyrétegű szerkezetként), a pipák minden kiválasztott adatkészletű sorban kapcsolhatók; „Mind bekapcsolása” és „Eredmény elvetése” gomb; a réteg számítási módja mindig az adat egységéhez illő.</td></tr>
         <tr><td>v26</td><td>2026-12-04</td><td>MI-asszisztens: egyszerre több fájl feltöltése (kiválasztással vagy behúzással), a fájlok listája eltávolítási lehetőséggel; a fájlok és a bemásolt szöveg együtt kerülnek feldolgozásra, így pl. a rétegrend és a felületek lehetnek külön fájlban; a forrás a fájlnevet is mutatja.</td></tr>
@@ -1120,7 +1121,7 @@ table.ot { min-width: 1000px; }
   <div class="topbar">
     <button class="btn back" id="an-back" type="button">← Vissza a projekthez</button>
     <span class="save-st" id="an-name"></span>
-    <span style="margin-left:auto"></span><button class="btn primary" type="button" data-report="1">Szakvélemény letöltése (PDF)</button>
+    <span style="margin-left:auto"></span><button class="btn primary" type="button" data-report="1">Szakvélemény (Word)</button>
   </div>
   <header class="head">
     <div>
@@ -2320,7 +2321,7 @@ table.ot { min-width: 1000px; }
     });
     const fl = rows.filter(r => r.d.f).map(r => esc(r.d.n));
     if (fl.length) miss.push(`<p><b>Gyanús forrásadat</b> (ellenőrizd): ${fl.join(", ")}.</p>`);
-    h += `<div class="btns" style="margin-top:6px"><button class="btn primary" type="button" data-report="1">A számítás vége: szakvélemény készítése (PDF)</button></div>`;
+    h += `<div class="btns" style="margin-top:6px"><button class="btn primary" type="button" data-report="1">A számítás vége: szakvélemény készítése (Word)</button></div>`;
     if (miss.length) h += step(no++, "Hiányzó vagy ellenőrizendő adatok", miss.join("") + `<p class="muted">A hiányzó modulok miatt a valós kibocsátás a kimutatottnál nagyobb lehet.</p>`);
     openDrawer(h, from, true);
   }
@@ -4417,13 +4418,13 @@ ${JSON.stringify(list)}`;
       f("date", "A jelentés dátuma", new Date().toLocaleDateString("hu-HU")) +
       `<label class="field wide"><span class="label">Az épület rövid leírása (szerkezet, szintek, energiaellátás)</span><textarea data-rp="desc" rows="3">${esc(r.desc || "")}</textarea></label>` +
       `<label class="field wide"><span class="label">A vizsgálat célja</span><textarea data-rp="purpose" rows="2">${esc(r.purpose || "")}</textarea></label></div>` +
-      `<div class="btns" style="margin-top:14px"><button class="btn primary" type="button" id="rp-pdf">Szakvélemény letöltése (PDF)</button><button class="btn" type="button" id="rp-html">Letöltés nyomtatható HTML-ként</button><span class="hint" id="rp-st"></span></div>` +
-      `<p class="hint">A jelentés mindig a GWP összes indikátorral és a projekt jelenlegi beállításaival készül; a bontott indikátorok (fosszilis, biogén, földhasználat) külön táblázatban szerepelnek. Az elkészítés fél–egy percig is tarthat.</p>`;
+      `<div class="btns" style="margin-top:14px"><button class="btn primary" type="button" id="rp-docx">Szakvélemény letöltése (Word)</button><button class="btn" type="button" id="rp-html">Nyomtatható HTML</button><span class="hint" id="rp-st"></span></div>` +
+      `<p class="hint">A jelentés mindig a GWP összes indikátorral és a projekt jelenlegi beállításaival készül; a bontott indikátorok (fosszilis, biogén, földhasználat) külön táblázatban szerepelnek. Az elkészítés fél–egy percig is tarthat. A Word-fájl szabadon szerkeszthető, és Wordből PDF-be is menthető; a nyomtatható HTML a böngésző nyomtatás → „Mentés PDF-ként” funkciójával is PDF-fé alakítható.</p>`;
     openDrawer(h, from, true);
     const dr = $("drawer");
     dr.querySelectorAll("[data-rp]").forEach(el => el.addEventListener("input", () => { P.report = Object.assign(rpData(), { [el.dataset.rp]: el.value }); save(); }));
     dr.querySelectorAll("select[data-rp]").forEach(el => el.addEventListener("change", () => { P.report = Object.assign(rpData(), { [el.dataset.rp]: el.value }); save(); }));
-    $("rp-pdf").addEventListener("click", () => makeReport("pdf"));
+    $("rp-docx").addEventListener("click", () => makeReport("docx"));
     $("rp-html").addEventListener("click", () => makeReport("html"));
   }
 
@@ -4462,11 +4463,11 @@ ${JSON.stringify(list)}`;
     }
     return out;
   }
-  function reportBlocks(img) {
+  function reportBlocks(img, flow) {
     const r = rpData(), B = [], area = parseNum(P.area), gifa = parseNum(P.gifa), rsp = parseNum(P.rsp) || 50;
     const H1 = t => B.push(`<h1>${t}</h1>`), H2 = t => B.push(`<h2>${t}</h2>`), H3 = t => B.push(`<h3>${t}</h3>`), Pp = t => B.push(`<p>${t}</p>`);
     const T = (head, rows, cls, chunk) => {
-      const n = chunk || 26;
+      const n = flow ? 1e9 : chunk || 26;
       for (let i = 0; i < Math.max(rows.length, 1); i += n) {
         const part = rows.slice(i, i + n);
         B.push(`<table class="${cls || ""}"><thead><tr>${head.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${part.map(row => `<tr>${row.map((c, j) => `<td${j && /^[-–0-9 ,.%]+$/.test(String(c).replace(/&nbsp;/g, "")) ? ' class="n"' : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>` + (i + n < rows.length ? `<p class="cont">(a táblázat a következő oldalon folytatódik)</p>` : ""));
@@ -4681,17 +4682,171 @@ ${JSON.stringify(list)}`;
     push(xr + `trailer\n<< /Size ${infoId + 1} /Root 1 0 R /Info ${infoId} 0 R >>\nstartxref\n${xref}\n%%EOF`);
     return new Blob(parts, { type: "application/pdf" });
   }
+  // --- Word (.docx) export: a jelentés blokkjaiból szerkeszthető dokumentum (docx könyvtár, igény szerint betöltve)
+  let docxP = null;
+  function loadDocx() {
+    if (window.docx && window.docx.Document) return Promise.resolve(window.docx);
+    if (!docxP) docxP = new Promise((ok, bad) => {
+      const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/docx@9.8.1/dist/index.iife.js";
+      s.onload = () => window.docx && window.docx.Document ? ok(window.docx) : bad(new Error("docx"));
+      s.onerror = () => { docxP = null; bad(new Error("A Word-készítő nem töltődött be (internetkapcsolat?).")); };
+      document.head.appendChild(s);
+    });
+    return docxP;
+  }
+  const dataUrlBytes = u => { const b = atob(u.split(",")[1]); const a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; };
+  const imgSize = u => new Promise(ok => { const i = new Image(); i.onload = () => ok({ w: i.naturalWidth, h: i.naturalHeight }); i.onerror = () => ok({ w: 4, h: 3 }); i.src = u; });
+  // épületkép kivágása a címlap arányára (a képernyőn beállított függőleges pozícióval)
+  async function coverCrop(url, pos) {
+    const i = new Image(); await new Promise(ok => { i.onload = ok; i.onerror = ok; i.src = url; });
+    if (!i.naturalWidth) return null;
+    const W = Math.min(1600, i.naturalWidth), H = Math.round(W * 0.45), sc = W / i.naturalWidth, sh = H / sc;
+    const sy = Math.max(0, (i.naturalHeight - sh) * (pos == null ? 50 : pos) / 100);
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    cv.getContext("2d").drawImage(i, 0, sy, i.naturalWidth, Math.min(sh, i.naturalHeight), 0, 0, W, Math.min(H, i.naturalHeight * sc));
+    return cv.toDataURL("image/jpeg", 0.88);
+  }
+  async function blocksToDocx(blocks, meta) {
+    const D = await loadDocx();
+    const { Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, WidthType, AlignmentType, HeadingLevel, ShadingType, BorderStyle, PageNumber, Header, Footer, PageBreak, TabStopType, VerticalAlign, LineRuleType } = D;
+    const GREEN = "1D6A5A", INK = "16222A", MUTED = "556677", LINE = "DDE4E2", HEAD_BG = "EEF3F1";
+    const FW = 9638;                         // A4, 2 cm margók: használható szélesség (twip)
+    const out = [];
+    const none = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
+    const noBorders = { top: none, bottom: none, left: none, right: none, insideHorizontal: none, insideVertical: none };
+    // szöveges tartalom → futamok (félkövér, kis betű, sortörés)
+    const runs = (node, st = {}) => {
+      const r = [];
+      node.childNodes.forEach(n => {
+        if (n.nodeType === 3) { const t = n.textContent.replace(/\s+/g, " "); if (t) r.push(new TextRun({ text: t, bold: st.b, italics: st.i, size: st.size, color: st.color, font: st.font })); }
+        else if (n.nodeType === 1) {
+          const tg = n.tagName.toLowerCase();
+          if (tg === "br") { r.push(new TextRun({ text: "", break: 1 })); return; }
+          const s2 = Object.assign({}, st);
+          if (tg === "b" || tg === "strong") s2.b = true;
+          if (tg === "i" || tg === "em") s2.i = true;
+          if (n.classList.contains("small")) { s2.size = 18; s2.color = MUTED; }
+          if (tg === "sub" || tg === "sup") { r.push(new TextRun({ text: n.textContent, bold: st.b, size: st.size, subScript: tg === "sub", superScript: tg === "sup" })); return; }
+          r.push(...runs(n, s2));
+        }
+      });
+      return r;
+    };
+    const para = (node, o = {}) => new Paragraph(Object.assign({ children: runs(node, o.st || {}), spacing: { after: 120 } }, o.p || {}));
+    const table = (tb, o = {}) => {
+      const cls = tb.className || "", sz = o.size || (/\bs\b/.test(cls) ? 15 : /\bw\b/.test(cls) ? 17 : 18);
+      const trs = [...tb.querySelectorAll("tr")]; if (!trs.length) return null;
+      const ncol = Math.max(...trs.map(tr => tr.children.length));
+      const rows = trs.map(tr => {
+        const isHead = tr.parentElement.tagName === "THEAD";
+        return new TableRow({ tableHeader: isHead, cantSplit: true, children: [...tr.children].map(c => {
+          const th = c.tagName === "TH", num = c.classList.contains("n");
+          return new TableCell({
+            children: [new Paragraph({ alignment: num ? AlignmentType.RIGHT : AlignmentType.LEFT, spacing: { before: 30, after: 30 }, children: runs(c, { b: th && !o.kv ? true : undefined, size: sz, color: th && o.kv ? MUTED : undefined }) })],
+            shading: th && !o.kv ? { type: ShadingType.CLEAR, color: "auto", fill: HEAD_BG } : undefined,
+            verticalAlign: th ? VerticalAlign.BOTTOM : VerticalAlign.TOP,
+            margins: { top: 30, bottom: 30, left: 70, right: 70 },
+            borders: { top: none, left: none, right: none, bottom: { style: BorderStyle.SINGLE, size: th && !o.kv ? 6 : 4, color: th && !o.kv ? "99BBBB" : LINE } }
+          });
+        }) });
+      });
+      // oszlopszélesség a tartalom hossza szerint (a hosszú szöveges oszlop szélesebb)
+      const wt = Array.from({ length: ncol }, (_, j) => { const ls = trs.map(tr => tr.children[j] ? tr.children[j].textContent.trim().length : 0); const avg = ls.reduce((a, x) => a + x, 0) / ls.length, mx = Math.max(...ls); return Math.min(40, Math.max(5, avg * 0.7 + Math.min(mx, 30) * 0.3)); });
+      const tw = wt.reduce((a, x) => a + x, 0), cw = o.kv ? [Math.round(FW * 0.32), FW - Math.round(FW * 0.32)] : wt.map(x => Math.round(FW * x / tw));
+      return new Table({ rows, width: { size: FW, type: WidthType.DXA }, columnWidths: cw, borders: noBorders });
+    };
+    const image = async (url, maxW, maxH) => {
+      const s = await imgSize(url); let w = maxW, h = Math.round(maxW * s.h / s.w);
+      if (maxH && h > maxH) { h = maxH; w = Math.round(maxH * s.w / s.h); }
+      return new ImageRun({ type: /^data:image\/png/.test(url) ? "png" : "jpg", data: dataUrlBytes(url), transformation: { width: w, height: h } });
+    };
+    for (const b of blocks) {
+      if (b === "<!--page-->") { out.push(new Paragraph({ children: [new PageBreak()] })); continue; }
+      const box = document.createElement("div"); box.innerHTML = b;
+      for (const el of [...box.children]) {
+        const tg = el.tagName.toLowerCase();
+        if (el.classList.contains("cover")) {
+          const q = s => el.querySelector(s);
+          out.push(new Paragraph({ spacing: { after: 120 }, children: [new TextRun({ text: (q(".eyebrow") || {}).textContent || "", color: GREEN, bold: true, size: 20, allCaps: true, characterSpacing: 40 })] }));
+          out.push(new Paragraph({ spacing: { after: 240 }, children: [new TextRun({ text: (q(".ctitle") || {}).textContent || "", bold: true, size: 48, color: INK, font: "Arial Narrow" })] }));
+          out.push(new Paragraph({ spacing: { after: 240 }, children: [new TextRun({ text: (q(".cproj") || {}).textContent || "", bold: true, size: 32 })] }));
+          const ci = q("img.cimg");
+          if (ci && meta.coverImg) out.push(new Paragraph({ spacing: { after: 240 }, children: [await image(meta.coverImg, 642)] }));
+          const kv = q("table.kvt"); if (kv) out.push(table(kv, { kv: true, size: 20 }));
+          const cres = q(".cres");
+          if (cres) {
+            const cells = [...cres.children].map(c => {
+              const ps = [];
+              c.childNodes.forEach(n => {
+                if (n.nodeType !== 1) return;
+                if (n.classList.contains("big")) ps.push(new Paragraph({ spacing: { after: 40 }, children: runs(n, { b: true, size: 52 }) }));
+                else if (n.classList.contains("badge")) ps.push(new Paragraph({ spacing: { before: 40, after: 40 }, shading: { type: ShadingType.CLEAR, color: "auto", fill: (n.style.background || "#1D6A5A").replace(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/, (m, r, g, bb) => "#" + [r, g, bb].map(x => (+x).toString(16).padStart(2, "0")).join("")).replace("#", "").toUpperCase() }, children: [new TextRun({ text: " " + n.textContent + " ", bold: true, size: 56, color: "FFFFFF" })] }));
+                else ps.push(new Paragraph({ spacing: { after: 40 }, children: runs(n, { size: 19, color: "445566" }) }));
+              });
+              return new TableCell({ children: ps, shading: { type: ShadingType.CLEAR, color: "auto", fill: HEAD_BG }, margins: { top: 160, bottom: 160, left: 200, right: 200 }, borders: { top: none, bottom: none, left: none, right: none } });
+            });
+            out.push(new Paragraph({ spacing: { after: 120 }, children: [] }));
+            out.push(new Table({ rows: [new TableRow({ children: cells })], width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: cells.map(() => Math.floor(FW / cells.length)), borders: noBorders }));
+          }
+          const sm = q("p.small"); if (sm) out.push(new Paragraph({ spacing: { before: 240 }, children: runs(sm, { size: 18, color: MUTED }) }));
+          continue;
+        }
+        if (tg === "h1") out.push(new Paragraph({ heading: HeadingLevel.HEADING_1, keepNext: true, children: runs(el) }));
+        else if (tg === "h2" || tg === "h3") out.push(new Paragraph({ heading: HeadingLevel.HEADING_2, keepNext: true, children: runs(el) }));
+        else if (tg === "p") { if (!el.classList.contains("cont")) out.push(para(el)); }
+        else if (tg === "ul") el.querySelectorAll(":scope > li").forEach(li => out.push(new Paragraph({ bullet: { level: 0 }, spacing: { after: 80 }, children: runs(li) })));
+        else if (tg === "table") { const t = table(el); if (t) { out.push(t); out.push(new Paragraph({ spacing: { after: 80 }, children: [] })); } }
+        else if (tg === "figure") {
+          const im = el.querySelector("img"), cap = el.querySelector("figcaption");
+          if (im) out.push(new Paragraph({ keepNext: true, spacing: { before: 120, after: 60 }, children: [await image(im.getAttribute("src"), 642, 760)] }));
+          if (cap) out.push(new Paragraph({ spacing: { after: 200 }, children: runs(cap, { i: true, size: 18, color: MUTED }) }));
+        }
+        else if (el.classList.contains("sign")) {
+          const cells = [...el.children].map(c => new TableCell({ margins: { right: 600 }, borders: { top: none, bottom: none, left: none, right: none },
+            children: [new Paragraph({ spacing: { before: 720 }, border: { top: { style: BorderStyle.SINGLE, size: 6, color: "333333", space: 4 } }, children: runs(c.children[1] || c) })].concat(c.children[2] ? [new Paragraph({ children: runs(c.children[2], { size: 18, color: MUTED }) })] : []) }));
+          out.push(new Table({ rows: [new TableRow({ children: cells })], width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: cells.map(() => Math.floor(FW / cells.length)), borders: noBorders }));
+        }
+        else out.push(para(el));
+      }
+    }
+    const doc = new Document({
+      creator: meta.author || "Épület-LCA számoló", title: meta.title, description: "Épület életciklus-elemzés (LCA) szakvélemény",
+      styles: {
+        default: { document: { run: { font: "Calibri", size: 21, color: INK }, paragraph: { spacing: { line: 276, lineRule: LineRuleType.AUTO } } } },
+        paragraphStyles: [
+          { id: "Heading1", name: "Heading 1", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: "Arial Narrow", size: 34, bold: true, color: INK }, paragraph: { spacing: { before: 360, after: 160 }, border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: GREEN, space: 4 } } } },
+          { id: "Heading2", name: "Heading 2", basedOn: "Normal", next: "Normal", quickFormat: true, run: { size: 24, bold: true, color: GREEN }, paragraph: { spacing: { before: 240, after: 100 } } }
+        ]
+      },
+      sections: [{
+        properties: { titlePage: true, page: { size: { width: 11906, height: 16838 }, margin: { top: 1134, bottom: 1134, left: 1134, right: 1134, header: 567, footer: 567 } } },
+        headers: { default: new Header({ children: [new Paragraph({ tabStops: [{ type: TabStopType.RIGHT, position: FW }], border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: LINE, space: 4 } }, children: [new TextRun({ text: meta.head, size: 18, color: MUTED }), new TextRun({ text: "\tÉpület életciklus-elemzés (LCA)", size: 18, color: MUTED })] })] }) },
+        footers: {
+          default: new Footer({ children: [new Paragraph({ tabStops: [{ type: TabStopType.RIGHT, position: FW }], border: { top: { style: BorderStyle.SINGLE, size: 4, color: LINE, space: 4 } }, children: [new TextRun({ text: meta.foot, size: 18, color: MUTED }), new TextRun({ children: ["\t", PageNumber.CURRENT, " / ", PageNumber.TOTAL_PAGES], size: 18, color: MUTED })] })] }),
+          first: new Footer({ children: [new Paragraph({ children: [] })] })
+        },
+        children: out
+      }]
+    });
+    return Packer.toBlob(doc);
+  }
+
   async function makeReport(kind) {
-    const st = $("rp-st"), btns = [$("rp-pdf"), $("rp-html")];
+    const st = $("rp-st"), btns = [$("rp-docx"), $("rp-html")];
     btns.forEach(b => b.disabled = true); st.textContent = "Ábrák készítése…";
     const prevInd = CUR; setInd("t");
     let host = null;
     try {
       const img = await captureCharts(["wf", "mat", "grp", "time", "abc", "par"]);
       st.textContent = "Szöveg és táblázatok összeállítása…";
-      const blocks = reportBlocks(img), r = rpData();
+      const blocks = reportBlocks(img, kind !== "pdf"), r = rpData();
       const fname = `${slug(P.name || "projekt")}-lca-szakvelemeny`;
-      if (kind === "html") {
+      if (kind === "docx") {
+        st.textContent = "Word-dokumentum készítése…";
+        const im = IMGS.get(P.id), coverImg = im ? await coverCrop(im.full, P.imgPos) : null;
+        const blob = await blocksToDocx(blocks, { title: `${P.name || "Projekt"} – LCA szakvélemény`, author: r.author, head: P.name || "Projekt", foot: [r.author, r.date || new Date().toLocaleDateString("hu-HU")].filter(Boolean).join(" · ") || "Épület-LCA számoló", coverImg });
+        await deliver(fname + ".docx", blob, null);
+      } else if (kind === "html") {
         const html = `<!doctype html><html lang="hu"><head><meta charset="utf-8"><title>${esc(P.name || "Projekt")} – LCA szakvélemény</title><style>${RP_CSS}
 body{margin:0;background:#e9eeec}.rp-doc{width:794px;margin:20px auto;background:#fff;padding:56px 64px;box-sizing:border-box;font-family:"Source Sans 3","Segoe UI",Roboto,Arial,sans-serif;font-size:12.5px;line-height:1.5;color:#16222a}
 .rp-doc h1{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:24px;font-weight:600;border-bottom:2px solid #1D6A5A;padding-bottom:4px;margin:26px 0 10px}.rp-doc h3{font-size:14px;color:#1D6A5A;margin:12px 0 6px}
