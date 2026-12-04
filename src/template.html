@@ -1062,6 +1062,7 @@ table.ot { min-width: 1000px; }
 
     <section id="d13"><h2>13. Változásnapló</h2>
       <table class="dt"><thead><tr><th>Verzió</th><th>Dátum</th><th>Változás</th></tr></thead><tbody>
+        <tr><td>v28</td><td>2026-12-04</td><td>MI-asszisztens: a fájlok egymás után is hozzáadhatók („+ Újabb fájl hozzáadása…”), a lista gyűlik; ha a telefonos alkalmazás a többes kijelölést nem adja át, a program ezt jelzi.</td></tr>
         <tr><td>v27</td><td>2026-12-04</td><td>MI-asszisztens: az eredmény a projektben megmarad (újranyitáskor és újratöltés után is visszajön, a már felvett sorok „hozzáadva” jelöléssel, kétszer nem vehetők fel); mennyiség nélkül is felvehetők az anyagok (felület nélküli szerkezet, vastagság nélküli réteg, 0 mennyiségű tétel, m²-es tétel vastagság nélkül egyrétegű szerkezetként), a pipák minden kiválasztott adatkészletű sorban kapcsolhatók; „Mind bekapcsolása” és „Eredmény elvetése” gomb; a réteg számítási módja mindig az adat egységéhez illő.</td></tr>
         <tr><td>v26</td><td>2026-12-04</td><td>MI-asszisztens: egyszerre több fájl feltöltése (kiválasztással vagy behúzással), a fájlok listája eltávolítási lehetőséggel; a fájlok és a bemásolt szöveg együtt kerülnek feldolgozásra, így pl. a rétegrend és a felületek lehetnek külön fájlban; a forrás a fájlnevet is mutatja.</td></tr>
         <tr><td>v25</td><td>2026-12-03</td><td>MI-asszisztens: költségvetésből (Excel/PDF/CSV) vagy rétegrend-leírásból a szerkezetek és tételek kinyerése, tételenként EPD-jelöltek keresése az ÖKOBAUDAT-ban és a saját anyagok között, az MI választása megbízhatósággal és indoklással, a mennyiségek átszámítása az EPD egységére, jóváhagyó táblázat, hozzáadás a projekthez. Javítás: a széles oldalpanel mobilon nem lóg ki.</td></tr>
@@ -4289,7 +4290,7 @@ ${JSON.stringify(list)}`;
       `${AS.res ? `<details class="as-new"><summary>Új feldolgozás (az alábbi eredményt lecseréli)</summary>` : ""}` +
       `<div class="cm-grid"><label class="field"><span class="label">Dokumentum típusa</span><select id="as-kind">${Object.entries(AS_KIND).map(([k, v]) => `<option value="${k}">${esc(v.split(" (")[0])}</option>`).join("")}</select></label>` +
       `<label class="field wide"><span class="label">Az épület röviden (opcionális, segít az értelmezésben)</span><input id="as-ctx" placeholder="pl. kétszintes családi ház, 140 m², kerámia falazat, fafödém" value="${esc((P.report && P.report.btype) || "")}"></label></div>` +
-      `<div class="as-in"><label class="btn primary">Fájlok kiválasztása…<input type="file" id="as-file" multiple accept=".xlsx,.xlsm,.xls,.ods,.pdf,.csv,.txt,.md" hidden></label><span class="hint" id="as-fname">Egyszerre több fájl is: Excel, PDF, CSV vagy szöveg – ide is húzhatod őket</span></div><ul id="as-files" class="as-files"></ul>` +
+      `<div class="as-in"><label class="btn primary">Fájlok kiválasztása…<input type="file" id="as-file" multiple accept=".xlsx,.xlsm,.xls,.ods,.pdf,.csv,.txt,.md" hidden></label><span class="hint" id="as-fname">Excel, PDF, CSV vagy szöveg. Több fájl egyszerre vagy egymás után is – a lista gyűlik, és együtt dolgozza fel őket.</span></div><ul id="as-files" class="as-files"></ul>` +
       `<details id="as-paste-w"><summary>…és/vagy másold be a szöveget</summary><textarea id="as-paste" rows="8" placeholder="pl.&#10;Külső fal, 185 m², ebből nyílás 33 m²: 1 cm vakolat, 38 cm Porotherm 38 N+F, 15 cm EPS 80, 0,5 cm nemesvakolat&#10;Zárófödém 140 m²: 25 cm vb. lemez C25/30, 100 kg/m³ vasalás, 20 cm kőzetgyapot…"></textarea></details>` +
       `<div class="btns" style="margin-top:10px"><button class="btn primary" type="button" id="as-run">Feldolgozás</button><span class="hint" id="as-st" role="status"></span></div>` +
       `${AS.res ? `</details>` : ""}`;
@@ -4301,6 +4302,7 @@ ${JSON.stringify(list)}`;
     const ul = $("as-files"); if (!ul || !AS) return;
     ul.innerHTML = (AS.docs || []).map((x, k) => `<li><span class="as-fn">${esc(x.name)}</span><span class="hint">${x.busy ? "beolvasás…" : x.err ? `<span class="cm-err">${esc(x.err)}</span>` : nf(x.text.length, 0) + " karakter"}</span><button class="btn sm" type="button" data-as-rm="${k}" aria-label="${esc(x.name)} eltávolítása">✕</button></li>`).join("");
     const ok = (AS.docs || []).filter(x => x.text), n = ok.reduce((a, x) => a + x.text.length, 0);
+    const lb = document.querySelector('#drawer label.btn:has(#as-file)'); if (lb && lb.firstChild && lb.firstChild.nodeType === 3) lb.firstChild.textContent = (AS.docs || []).length ? "+ Újabb fájl hozzáadása…" : "Fájlok kiválasztása…";
     const st = $("as-st"); if (st && !(AS.docs || []).some(x => x.busy)) st.textContent = ok.length ? `${ok.length} fájl beolvasva, összesen ${nf(n, 0)} karakter. Nyomd meg a „Feldolgozás” gombot.` : "";
   }
   async function asAddFiles(fs) {
@@ -4318,7 +4320,11 @@ ${JSON.stringify(list)}`;
   document.addEventListener("drop", e => { if (!AS || !$("as-files") || !(e.target.closest && e.target.closest("#drawer"))) return; e.preventDefault(); $("drawer").classList.remove("as-drop"); asAddFiles([...(e.dataTransfer.files || [])]); });
   document.addEventListener("change", async e => {
     const t = e.target; if (!AS || !t.closest || !t.closest("#drawer")) return;
-    if (t.id === "as-file") { const fs = [...t.files]; t.value = ""; asAddFiles(fs); }
+    if (t.id === "as-file") {
+      const fs = [...(t.files || [])]; t.value = "";
+      if (!fs.length) { const st = $("as-st"); if (st) st.textContent = "A készülék nem adta át a kiválasztott fájlokat. Egyes telefonos alkalmazások (pl. a Claude-app) csak egy fájlt engednek egyszerre: válaszd ki őket egyenként – a lista gyűlik, és a végén együtt dolgozza fel őket."; return; }
+      asAddFiles(fs);
+    }
     if (t.dataset.asOn) { const x = AS.res.list.find(y => y.key === t.dataset.asOn); x.on = t.checked; renderAssist(); asPersist(); }
     if (t.dataset.asPick != null) { const x = AS.res.list.find(y => y.key === t.dataset.asPick); x.pick = t.value ? (BY_ID.has(+t.value) ? +t.value : t.value) : null; x.conf = null; x.reason = t.value ? "kézzel választva" : ""; x.on = !!x.pick; renderAssist(); asPersist(); }
   });
