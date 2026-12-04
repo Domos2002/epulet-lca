@@ -450,6 +450,11 @@ a.btn { text-decoration: none; color: var(--ink); display: inline-flex; align-it
 .as-in { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 10px 0 6px; }
 #as-paste { width: 100%; font: inherit; font-size: 14px; padding: 8px; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); color: var(--ink); margin-top: 6px; box-sizing: border-box; }
 .as-body { margin-top: 14px; }
+.as-files { list-style: none; padding: 0; margin: 4px 0 8px; display: grid; gap: 4px; }
+.as-files li { display: flex; align-items: center; gap: 10px; padding: 4px 4px 4px 10px; border: 1px solid var(--line); border-radius: var(--r); min-width: 0; }
+.as-fn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 14px; }
+.as-files .btn { padding: 3px 10px; min-height: 0; }
+#drawer.as-drop { outline: 3px dashed var(--gr8); outline-offset: -8px; }
 .as-busy { display: flex; gap: 12px; align-items: center; padding: 14px; border: 1px solid var(--line); border-radius: var(--r); flex-wrap: wrap; }
 .as-busy > div:nth-child(2) { flex: 1; min-width: 200px; }
 .spin { width: 22px; height: 22px; border: 3px solid var(--line); border-top-color: var(--gr8); border-radius: 50%; animation: asspin 0.9s linear infinite; flex: none; }
@@ -991,7 +996,7 @@ table.ot { min-width: 1000px; }
     </section>
 
     <section id="d8f"><h2>8/f. MI-asszisztens: tételek és EPD-párosítás dokumentumból</h2>
-      <p>A „Szerkezetek” panel „✦ MI-asszisztens” gombjával egy tételes költségvetés vagy kiírás (Excel, PDF, CSV), illetve a rétegrendek és felületek leírása (PDF, szöveg vagy bemásolt szöveg) dolgozható fel. A lépések:</p>
+      <p>A „Szerkezetek” panel „✦ MI-asszisztens” gombjával egy tételes költségvetés vagy kiírás (Excel, PDF, CSV), illetve a rétegrendek és felületek leírása (PDF, szöveg vagy bemásolt szöveg) dolgozható fel. Egyszerre több fájl is feltölthető (kiválasztással vagy az oldalpanelre húzva) a bemásolt szöveggel együtt: a program fájlnévvel jelölt fejlécekkel egy dokumentumba fűzi őket, így az MI összekapcsolja a külön fájlban lévő adatokat (pl. rétegrend és felület), és a kétszer szereplő mennyiségeket (összesítő és részletező) nem veszi fel kétszer. Nagy anyagnál a program darabokra bontja a szöveget, lehetőleg fájlhatáron. A lépések:</p>
       <ol>
         <li><b>Kinyerés (MI).</b> Az MI kigyűjti a beépített anyagokat: a felülettel és rétegrenddel leírt szerkezeteket (pl. külső fal 185 m², rétegek vastagsággal), illetve az egyedi tételeket mennyiséggel és egységgel (m³, m², fm, kg, t, db). Csak a dokumentumban szereplő számokat használhatja; a hiányzó adatot üresen hagyja. A munkadíjat, gépbérletet, szállítást, ideiglenes szerkezeteket (zsaluzat, állvány) és a jelentéktelen segédanyagokat kihagyja – ezeket a „Kihagyott tételek” lista mutatja indoklással. Minden anyaghoz német és angol keresőszavakat ad.</li>
         <li><b>Jelöltek (a program).</b> A keresőszavakkal a program a beépített keresővel tételenként legfeljebb 8 adatkészletet keres az ÖKOBAUDAT-ban és a saját anyagok között (a saját anyagok előnyt kapnak).</li>
@@ -1050,6 +1055,7 @@ table.ot { min-width: 1000px; }
 
     <section id="d13"><h2>13. Változásnapló</h2>
       <table class="dt"><thead><tr><th>Verzió</th><th>Dátum</th><th>Változás</th></tr></thead><tbody>
+        <tr><td>v26</td><td>2026-12-04</td><td>MI-asszisztens: egyszerre több fájl feltöltése (kiválasztással vagy behúzással), a fájlok listája eltávolítási lehetőséggel; a fájlok és a bemásolt szöveg együtt kerülnek feldolgozásra, így pl. a rétegrend és a felületek lehetnek külön fájlban; a forrás a fájlnevet is mutatja.</td></tr>
         <tr><td>v25</td><td>2026-12-03</td><td>MI-asszisztens: költségvetésből (Excel/PDF/CSV) vagy rétegrend-leírásból a szerkezetek és tételek kinyerése, tételenként EPD-jelöltek keresése az ÖKOBAUDAT-ban és a saját anyagok között, az MI választása megbízhatósággal és indoklással, a mennyiségek átszámítása az EPD egységére, jóváhagyó táblázat, hozzáadás a projekthez. Javítás: a széles oldalpanel mobilon nem lóg ki.</td></tr>
         <tr><td>v24</td><td>2026-12-03</td><td>Szerkezetek (rétegrendek): felület és rétegek alapján a mennyiségek automatikus számítása az EPD deklarált egységében (m³, m² vastagság-arányosan, kg sűrűséggel, kg/m², db/fm per m², fix), nyílások levonása, újraszámolás módosításkor; projekt exportálása és importálása fájlként (saját anyagokkal és épületképpel).</td></tr>
         <tr><td>v23</td><td>2026-11-27</td><td>Átfogó ellenőrzés és javítások: (1) a besorolás (A–G) a GWP-t nem bontó anyagokat (EN 15804+A1, ill. csak „összes” értékkel megadott saját anyag) eddig 0-val vette figyelembe – most a GWP összessel számol, és ezt jelzi; (2) a számmezők a „1.234,5” alakot eddig 1,234-nek, a „−5” alakot 0-nak olvasták – javítva; (3) saját anyag űrlapján a „−6,42E+02” és ezres tagolású értékek is elfogadottak; (4) PDF-ből a szóközzel tagolt ezresek („1 234,5”) nem esnek szét; (5) a saját anyagok automatikus ellenőrzése (összeg, előjel, fa biogén, sűrűség, fajlagos GWP) figyelmeztetéssel a listában és a projektben; (6) figyelmeztetés, ha bontott nézetben anyag kimarad, vagy kg/t mennyiséghez nincs tömeg.</td></tr>
@@ -4062,7 +4068,8 @@ Két forma van:
 Ne vegyél fel: munkadíjat önmagában, gépbérletet, szállítást, bontást, ideiglenes szerkezetet (zsaluzat, állvány), segédanyagot (ragasztó, dübel, tömítő) – hacsak nem jelentős tömegű. Ha egy tétel anyag + munka, az anyagot vedd fel.
 Minden anyaghoz adj keresőszavakat az ÖKOBAUDAT német nyelvű adatbázisához ("search_de": 2–3 rövid német kifejezés, pl. "Transportbeton C25/30", "Mauerziegel", "Hochlochziegel", "EPS-Hartschaum", "Mineralwolle", "Steinwolle", "Bewehrungsstahl", "Gipskartonplatte", "Brettsperrholz", "Konstruktionsvollholz", "Kalkzementputz", "Dachziegel", "Bitumenbahn", "Estrich", "Fliesen", "Holzfenster", "Kunststofffenster") és angolul ("search_en": 1–2 kifejezés).
 "group" értékei: alap (alapozás, talajon fekvő), kfal (külső fal), bfal (belső fal), fodem (födém, lépcső), teto (tető), hom (homlokzat, hőszigetelés), nyil (nyílászáró), burk (burkolat, felületképzés), gep (épületgépészet), egyeb.
-"source": a tétel helye a dokumentumban (tételszám, sorszám vagy rövid idézet), hogy ellenőrizhető legyen.
+"source": a tétel helye a dokumentumban (fájlnév, ha több fájl van, és tételszám, sorszám vagy rövid idézet), hogy ellenőrizhető legyen.
+A dokumentum több fájlból is állhat („=== Fájl: … ===” fejlécek). Ilyenkor kapcsold össze az összetartozó adatokat (pl. a rétegrend az egyik fájlban, a felület a másikban), és ugyanazt a mennyiséget ne vedd fel kétszer, ha több fájlban is szerepel (pl. összesítő és részletező költségvetés) – az ilyet írd az "assumptions" közé.
 Válasz: egyetlen JSON-objektum, pontosan ebben a szerkezetben:
 {"structures":[{"name":"","group":"${AS_GROUPS}","area_m2":0,"openings_m2":null,"source":"","layers":[{"material":"","thickness_mm":null,"kg_per_m2":null,"per_m2":null,"search_de":[""],"search_en":[""]}]}],
  "items":[{"name":"","group":"","quantity":0,"unit":"m3|m2|m|kg|t|db","thickness_mm":null,"area_m2":null,"density_kg_m3":null,"source":"","search_de":[""],"search_en":[""]}],
@@ -4129,7 +4136,10 @@ ${JSON.stringify(list)}`;
     try {
       // 1) kinyerés – nagy dokumentumot darabokban
       const CH = 90000, parts = [];
-      for (let i = 0; i < text.length; i += CH) { let j = Math.min(text.length, i + CH); if (j < text.length) { const nl = text.lastIndexOf("\n", j); if (nl > i + CH / 2) j = nl; } parts.push(text.slice(i, j)); if (j !== i + CH) i = j - CH; }
+      for (let i = 0; i < text.length; i += CH) { let j = Math.min(text.length, i + CH); if (j < text.length) { const fh = text.lastIndexOf("\n=== Fájl: ", j), nl = text.lastIndexOf("\n", j); j = fh > i + CH / 3 ? fh : nl > i + CH / 2 ? nl : j; }
+        let part = text.slice(i, j);
+        if (!/^\s*=== Fájl: /.test(part)) { const h = text.slice(0, i).match(/=== Fájl: ([^\n]*?) ===(?![\s\S]*=== Fájl: )/); if (h) part = `=== Fájl: ${h[1].replace(/ \(folytatás\)$/, "")} (folytatás) ===\n` + part; }
+        parts.push(part); if (j !== i + CH) i = j - CH; }
       const structs = [], items = [], skipped = [], assumptions = [];
       for (let k = 0; k < parts.length; k++) {
         asLog(`Dokumentum feldolgozása${parts.length > 1 ? ` (${k + 1} / ${parts.length}. rész)` : ""}… (fél–két perc is lehet)`);
@@ -4231,23 +4241,37 @@ ${JSON.stringify(list)}`;
       h += `<p class="note">Az MI-asszisztens itt nem érhető el. A <b>Claude-os változatban</b> ingyenesen használható (a Claude-fiókodat használja); a telepített programban saját Anthropic API-kulccsal (⋯ → MI-funkciók). Az eredményt a projekt menüjének „Projekt exportálása” pontjával viheted át, és a kezdőlapon a „Projekt importálása” gombbal töltheted be.</p>`;
       openDrawer(h, from, true); return;
     }
-    h += `<p>Tölts fel egy <b>tételes költségvetést</b> (Excel vagy PDF), vagy a <b>rétegrendek és felületek</b> leírását (PDF, szöveg, vagy másold be). Az MI kigyűjti az anyagokat és mennyiségeiket, a program megkeresi hozzájuk a lehetséges adatkészleteket, az MI kiválasztja a legjobbat – te pedig jóváhagyod. Az MI csak a dokumentumban szereplő számokat használja.</p>` +
+    h += `<p>Tölts fel egy vagy több fájlt: <b>tételes költségvetést</b> (Excel vagy PDF), a <b>rétegrendek és felületek</b> leírását (PDF, szöveg), vagy másold be a szöveget. A fájlokat együtt dolgozza fel, így a rétegrend és a felületek lehetnek külön fájlban is. Az MI kigyűjti az anyagokat és mennyiségeiket, a program megkeresi hozzájuk a lehetséges adatkészleteket, az MI kiválasztja a legjobbat – te pedig jóváhagyod. Az MI csak a dokumentumban szereplő számokat használja.</p>` +
       `<div class="cm-grid"><label class="field"><span class="label">Dokumentum típusa</span><select id="as-kind">${Object.entries(AS_KIND).map(([k, v]) => `<option value="${k}">${esc(v.split(" (")[0])}</option>`).join("")}</select></label>` +
       `<label class="field wide"><span class="label">Az épület röviden (opcionális, segít az értelmezésben)</span><input id="as-ctx" placeholder="pl. kétszintes családi ház, 140 m², kerámia falazat, fafödém" value="${esc((P.report && P.report.btype) || "")}"></label></div>` +
-      `<div class="as-in"><label class="btn primary">Fájl kiválasztása…<input type="file" id="as-file" accept=".xlsx,.xlsm,.xls,.ods,.pdf,.csv,.txt,.md" hidden></label><span class="hint" id="as-fname">Excel, PDF, CSV vagy szöveg</span></div>` +
-      `<details id="as-paste-w"><summary>…vagy másold be a szöveget</summary><textarea id="as-paste" rows="8" placeholder="pl.&#10;Külső fal, 185 m², ebből nyílás 33 m²: 1 cm vakolat, 38 cm Porotherm 38 N+F, 15 cm EPS 80, 0,5 cm nemesvakolat&#10;Zárófödém 140 m²: 25 cm vb. lemez C25/30, 100 kg/m³ vasalás, 20 cm kőzetgyapot…"></textarea></details>` +
+      `<div class="as-in"><label class="btn primary">Fájlok kiválasztása…<input type="file" id="as-file" multiple accept=".xlsx,.xlsm,.xls,.ods,.pdf,.csv,.txt,.md" hidden></label><span class="hint" id="as-fname">Egyszerre több fájl is: Excel, PDF, CSV vagy szöveg – ide is húzhatod őket</span></div><ul id="as-files" class="as-files"></ul>` +
+      `<details id="as-paste-w"><summary>…és/vagy másold be a szöveget</summary><textarea id="as-paste" rows="8" placeholder="pl.&#10;Külső fal, 185 m², ebből nyílás 33 m²: 1 cm vakolat, 38 cm Porotherm 38 N+F, 15 cm EPS 80, 0,5 cm nemesvakolat&#10;Zárófödém 140 m²: 25 cm vb. lemez C25/30, 100 kg/m³ vasalás, 20 cm kőzetgyapot…"></textarea></details>` +
       `<div class="btns" style="margin-top:10px"><button class="btn primary" type="button" id="as-run">Feldolgozás</button><span class="hint" id="as-st" role="status"></span></div>` +
       `<div id="as-body" class="as-body"></div>`;
     openDrawer(h, from, true);
   }
+  function asFilesHtml() {
+    const ul = $("as-files"); if (!ul || !AS) return;
+    ul.innerHTML = (AS.docs || []).map((x, k) => `<li><span class="as-fn">${esc(x.name)}</span><span class="hint">${x.busy ? "beolvasás…" : x.err ? `<span class="cm-err">${esc(x.err)}</span>` : nf(x.text.length, 0) + " karakter"}</span><button class="btn sm" type="button" data-as-rm="${k}" aria-label="${esc(x.name)} eltávolítása">✕</button></li>`).join("");
+    const ok = (AS.docs || []).filter(x => x.text), n = ok.reduce((a, x) => a + x.text.length, 0);
+    const st = $("as-st"); if (st && !(AS.docs || []).some(x => x.busy)) st.textContent = ok.length ? `${ok.length} fájl beolvasva, összesen ${nf(n, 0)} karakter. Nyomd meg a „Feldolgozás” gombot.` : "";
+  }
+  async function asAddFiles(fs) {
+    if (!AS || !fs.length) return; AS.docs = AS.docs || [];
+    const add = fs.filter(f => !AS.docs.some(x => x.name === f.name && x.size === f.size)).map(f => ({ name: f.name, size: f.size, f, text: "", busy: true }));
+    AS.docs.push(...add); asFilesHtml();
+    for (const x of add) {
+      try { x.text = (await fileToText(x.f)) || ""; if (!x.text.trim()) x.err = "nincs kiolvasható szöveg (szkennelt PDF?)"; }
+      catch (err) { x.err = (err && err.message) || "nem sikerült beolvasni"; }
+      x.busy = false; delete x.f; asFilesHtml();
+    }
+  }
+  document.addEventListener("dragover", e => { if (AS && e.target.closest && e.target.closest("#drawer") && $("as-files")) { e.preventDefault(); $("drawer").classList.add("as-drop"); } });
+  document.addEventListener("dragleave", e => { if (AS && $("drawer") && !e.relatedTarget) $("drawer").classList.remove("as-drop"); });
+  document.addEventListener("drop", e => { if (!AS || !$("as-files") || !(e.target.closest && e.target.closest("#drawer"))) return; e.preventDefault(); $("drawer").classList.remove("as-drop"); asAddFiles([...(e.dataTransfer.files || [])]); });
   document.addEventListener("change", async e => {
     const t = e.target; if (!AS || !t.closest || !t.closest("#drawer")) return;
-    if (t.id === "as-file") {
-      const f = t.files[0]; t.value = ""; if (!f) return;
-      $("as-fname").textContent = f.name; $("as-st").textContent = "Fájl beolvasása…";
-      try { AS.text = await fileToText(f); AS.fname = f.name; $("as-st").textContent = `Beolvasva: ${nf(AS.text.length, 0)} karakter. Nyomd meg a „Feldolgozás” gombot.`; }
-      catch (err) { AS.text = ""; $("as-st").textContent = (err && err.message) || "A fájlt nem sikerült beolvasni."; }
-    }
+    if (t.id === "as-file") { const fs = [...t.files]; t.value = ""; asAddFiles(fs); }
     if (t.dataset.asOn) { const x = AS.res.list.find(y => y.key === t.dataset.asOn); x.on = t.checked; renderAssist(); }
     if (t.dataset.asPick != null) { const x = AS.res.list.find(y => y.key === t.dataset.asPick); x.pick = t.value ? (BY_ID.has(+t.value) ? +t.value : t.value) : null; x.conf = null; x.reason = t.value ? "kézzel választva" : ""; x.on = !!x.pick; renderAssist(); }
   });
@@ -4256,12 +4280,16 @@ ${JSON.stringify(list)}`;
     if (b.id === "b-assist") { openAssistant(b); return; }
     if (!AS || !b.closest("#drawer")) return;
     if (b.id === "as-run") {
-      const pasted = ($("as-paste") || {}).value || "", text = (pasted.trim() ? pasted : AS.text || "").trim();
+      if ((AS.docs || []).some(x => x.busy)) { $("as-st").textContent = "Még tart a fájlok beolvasása…"; return; }
+      const pasted = (($("as-paste") || {}).value || "").trim(), docs = (AS.docs || []).filter(x => x.text);
+      const all = docs.map(x => ({ name: x.name, text: x.text })).concat(pasted ? [{ name: "bemásolt szöveg", text: pasted }] : []);
+      const text = all.length === 1 && !docs.length ? pasted : all.map(x => `=== Fájl: ${x.name} ===\n${x.text.trim()}`).join("\n\n");
       if (!text) { $("as-st").textContent = "Előbb válassz fájlt, vagy másold be a szöveget."; return; }
       if (new Blob([text]).size > 900000) { $("as-st").textContent = "A dokumentum nagyon nagy; töltsd fel kisebb részekben."; return; }
       $("as-st").textContent = ""; AS.res = null; runAssistant(text, $("as-kind").value, $("as-ctx").value.trim());
     }
     if (b.id === "as-stop" && AS.ctl) AS.ctl.abort();
+    if (b.dataset.asRm != null) { AS.docs.splice(+b.dataset.asRm, 1); asFilesHtml(); }
     if (b.id === "as-apply") applyAssistant();
   });
 
