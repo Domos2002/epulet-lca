@@ -461,6 +461,7 @@ a.btn { text-decoration: none; color: var(--ink); display: inline-flex; align-it
 .as-ways > div { border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px; display: grid; gap: 4px; }
 @media (max-width: 640px) { .as-ways { grid-template-columns: 1fr; } }
 .as-help { margin: 4px 0 10px; font-size: 14px; } .as-help > summary { cursor: pointer; font-weight: 600; } .as-help ol { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px; }
+.as-warn { display: block; color: var(--ink); background: var(--warn-bg); border-radius: var(--r); padding: 8px 10px; margin-top: 6px; }
 .as-det-ok { color: var(--gr8); font-weight: 600; }
 .as-conf.given { background: color-mix(in srgb, var(--gr8) 16%, var(--bg)); color: var(--gr8); }
 .as-files { list-style: none; padding: 0; margin: 4px 0 8px; display: grid; gap: 4px; }
@@ -1016,7 +1017,7 @@ table.ot { min-width: 1000px; }
       </ul>
       <p>Ezeknél az MI csak az EPD kiválasztásában segít: az anyagnévhez német és angol keresőszavakat ad, majd a jelöltek közül választ. MI nélkül (telepített program API-kulcs nélkül) a program beépített szótárral (gyakori magyar és ArchiCAD-anyagnevek → ÖKOBAUDAT-keresőszavak) keres, az első találatot „távoli” jelöléssel, kikapcsolva javasolja, és az adatkészletet a táblázatban kell kiválasztani. A mennyiség az EPD egységére a lenti szabályokkal számolódik át (m³ × sűrűség → kg, ahol a kimutatás sűrűsége elsőbbséget kap; m³ → m² az EPD vastagságával, vagy ha az nem ismert, a kimutatás felületével).</p>
       <h3>MI-asszisztens (szöveges dokumentumok)</h3>
-      <p>A „Szerkezetek” panel „✦ MI-asszisztens” gombjával egy tételes költségvetés vagy kiírás (Excel, PDF, CSV), illetve a rétegrendek és felületek leírása (PDF, szöveg vagy bemásolt szöveg) dolgozható fel. Egyszerre több fájl is feltölthető (kiválasztással vagy az oldalpanelre húzva) a bemásolt szöveggel együtt: a program fájlnévvel jelölt fejlécekkel egy dokumentumba fűzi őket, így az MI összekapcsolja a külön fájlban lévő adatokat (pl. rétegrend és felület), és a kétszer szereplő mennyiségeket (összesítő és részletező) nem veszi fel kétszer. Nagy anyagnál a program darabokra bontja a szöveget, lehetőleg fájlhatáron. A lépések:</p>
+      <p>A „Szerkezetek” panel „✦ MI-asszisztens” gombjával egy tételes költségvetés vagy kiírás (Excel, PDF, CSV), illetve a rétegrendek és felületek leírása (PDF, szöveg vagy bemásolt szöveg) dolgozható fel. Egyszerre több fájl is feltölthető (kiválasztással, az oldalpanelre húzva, egymás után, vagy egy ZIP-csomagban, amelyet a program kibont) a bemásolt szöveggel együtt. A telefonos Claude-app Androidon a többes kijelölést nem adja át az oldalnak; ott a ZIP vagy az egyenkénti hozzáadás a megoldás. A fájlokat a program fájlnévvel jelölt fejlécekkel egy dokumentumba fűzi őket, így az MI összekapcsolja a külön fájlban lévő adatokat (pl. rétegrend és felület), és a kétszer szereplő mennyiségeket (összesítő és részletező) nem veszi fel kétszer. Nagy anyagnál a program darabokra bontja a szöveget, lehetőleg fájlhatáron. A lépések:</p>
       <ol>
         <li><b>Kinyerés (MI).</b> Az MI kigyűjti a beépített anyagokat: a felülettel és rétegrenddel leírt szerkezeteket (pl. külső fal 185 m², rétegek vastagsággal), illetve az egyedi tételeket mennyiséggel és egységgel (m³, m², fm, kg, t, db). Csak a dokumentumban szereplő számokat használhatja; a hiányzó adatot üresen hagyja. A munkadíjat, gépbérletet, szállítást, ideiglenes szerkezeteket (zsaluzat, állvány) és a jelentéktelen segédanyagokat kihagyja – ezeket a „Kihagyott tételek” lista mutatja indoklással. Minden anyaghoz német és angol keresőszavakat ad.</li>
         <li><b>Jelöltek (a program).</b> A keresőszavakkal a program a beépített keresővel tételenként legfeljebb 8 adatkészletet keres az ÖKOBAUDAT-ban és a saját anyagok között (a saját anyagok előnyt kapnak).</li>
@@ -1075,6 +1076,7 @@ table.ot { min-width: 1000px; }
 
     <section id="d13"><h2>13. Változásnapló</h2>
       <table class="dt"><thead><tr><th>Verzió</th><th>Dátum</th><th>Változás</th></tr></thead><tbody>
+        <tr><td>v31</td><td>2026-12-05</td><td>Adatbevitel dokumentumból: ZIP-csomag feltöltése (a program kibontja, és a benne lévő Excel, PDF, CSV és szöveges fájlokat együtt olvassa be) – megoldás arra, hogy a telefonos Claude-app a többes fájlkijelölést nem adja át az oldalnak; ha a fájlválasztóból üresen tér vissza, a program ezt megmagyarázza.</td></tr>
         <tr><td>v30</td><td>2026-12-05</td><td>ArchiCAD-anyagkimutatás beolvasása MI nélkül (Excel / szöveg, magyar–angol–német oszlopnevek, anyagonként és elemtípusonként összegezve, légrétegek és összesítő sorok kihagyva, elemtípusból szerkezeti csoport); kitölthető mennyiségsablon (Excel) letöltése és beolvasása, opcionális EPD-megadással; az MI ezeknél csak az EPD-t azonosítja; beépített magyar → ÖKOBAUDAT keresőszótár (MI nélkül is jobb jelöltek); a telepített programban API-kulcs nélkül is használható az ArchiCAD- és sablonbeolvasás; útmutató az ArchiCAD-exporthoz.</td></tr>
         <tr><td>v29</td><td>2026-12-04</td><td>Szakvélemény Word-fájlként (.docx): szerkeszthető szöveg, címsorstílusok, táblázatok tartalomhoz igazított oszlopszélességgel és ismétlődő fejlécsorral, ábrák, címlap épületképpel és eredménydobozzal, élőfej és élőláb oldalszámmal. A korábbi, képekből összerakott PDF (amelyben a szöveg, ábrák és táblázatok egymásra csúszhattak) helyett; a nyomtatható HTML megmaradt, a táblázatai már nem darabolódnak.</td></tr>
         <tr><td>v28</td><td>2026-12-04</td><td>MI-asszisztens: a fájlok egymás után is hozzáadhatók („+ Újabb fájl hozzáadása…”), a lista gyűlik; ha a telefonos alkalmazás a többes kijelölést nem adja át, a program ezt jelzi.</td></tr>
@@ -4552,7 +4554,7 @@ ${JSON.stringify(list)}`;
     h += `${AS.res ? `<details class="as-new"><summary>Új feldolgozás (az alábbi eredményt lecseréli)</summary>` : ""}` +
       (sampleFn ? `<div class="cm-grid"><label class="field"><span class="label">Szöveges dokumentum típusa</span><select id="as-kind">${Object.entries(AS_KIND).map(([k, v]) => `<option value="${k}">${esc(v.split(" (")[0])}</option>`).join("")}</select></label>` +
       `<label class="field wide"><span class="label">Az épület röviden (opcionális, segít az értelmezésben)</span><input id="as-ctx" placeholder="pl. kétszintes családi ház, 140 m², kerámia falazat, fafödém" value="${esc((P.report && P.report.btype) || "")}"></label></div>` : `<select id="as-kind" hidden><option value="any"></option></select>`) +
-      `<div class="as-in"><label class="btn primary">Fájlok kiválasztása…<input type="file" id="as-file" multiple accept=".xlsx,.xlsm,.xls,.ods,.pdf,.csv,.txt,.md" hidden></label><span class="hint" id="as-fname">Excel, PDF, CSV vagy szöveg. Több fájl egyszerre vagy egymás után is – a lista gyűlik, és együtt dolgozza fel őket.</span></div><ul id="as-files" class="as-files"></ul>` +
+      `<div class="as-in"><label class="btn primary">Fájlok kiválasztása…<input type="file" id="as-file" multiple accept=".xlsx,.xlsm,.xls,.ods,.pdf,.csv,.txt,.tsv,.md,.zip" hidden></label><span class="hint" id="as-fname">Excel, PDF, CSV, szöveg – vagy több fájl egy ZIP-be tömörítve. Egymás után is hozzáadhatod őket: a lista gyűlik, és együtt dolgozza fel őket.</span></div><ul id="as-files" class="as-files"></ul>` +
       (sampleFn ? `<details id="as-paste-w"><summary>…és/vagy másold be a szöveget</summary><textarea id="as-paste" rows="8" placeholder="pl.&#10;Külső fal, 185 m², ebből nyílás 33 m²: 1 cm vakolat, 38 cm Porotherm 38 N+F, 15 cm EPS 80, 0,5 cm nemesvakolat&#10;Zárófödém 140 m²: 25 cm vb. lemez C25/30, 100 kg/m³ vasalás, 20 cm kőzetgyapot…"></textarea></details>` : "") +
       `<div class="btns" style="margin-top:10px"><button class="btn primary" type="button" id="as-run">Feldolgozás</button><span class="hint" id="as-st" role="status"></span></div>` +
       `${AS.res ? `</details>` : ""}`;
@@ -4564,10 +4566,32 @@ ${JSON.stringify(list)}`;
     ul.innerHTML = (AS.docs || []).map((x, k) => `<li><span class="as-fn">${esc(x.name)}</span><span class="hint">${x.busy ? "beolvasás…" : x.err ? `<span class="cm-err">${esc(x.err)}</span>` : x.det ? `<span class="as-det-ok">${esc(x.det.label)}: ${esc(x.det.info)} · pontos, MI nélkül olvasva</span>` : nf(x.text.length, 0) + " karakter · az MI értelmezi"}</span><button class="btn sm" type="button" data-as-rm="${k}" aria-label="${esc(x.name)} eltávolítása">✕</button></li>`).join("");
     const ok = (AS.docs || []).filter(x => x.text || x.det), n = ok.reduce((a, x) => a + (x.text || "").length, 0);
     const lb = document.querySelector('#drawer label.btn:has(#as-file)'); if (lb && lb.firstChild && lb.firstChild.nodeType === 3) lb.firstChild.textContent = (AS.docs || []).length ? "+ Újabb fájl hozzáadása…" : "Fájlok kiválasztása…";
-    const st = $("as-st"); if (st && !(AS.docs || []).some(x => x.busy)) st.textContent = ok.length ? `${ok.length} fájl beolvasva. Nyomd meg a „Feldolgozás” gombot.` : "";
+    const st = $("as-st"); if (st) st.classList.remove("as-warn"); if (st && !(AS.docs || []).some(x => x.busy)) st.textContent = ok.length ? `${ok.length} fájl beolvasva. Nyomd meg a „Feldolgozás” gombot.` : "";
+  }
+  // ZIP-csomag kibontása: a telefonos Claude-app a többes kijelölést nem adja át, egy .zip viszont egy fájl
+  let zipP = null;
+  function loadZip() {
+    if (window.JSZip) return Promise.resolve(window.JSZip);
+    if (!zipP) zipP = new Promise((ok, bad) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
+      s.onload = () => window.JSZip ? ok(window.JSZip) : bad(new Error("zip")); s.onerror = () => { zipP = null; bad(new Error("A ZIP-kibontó nem töltődött be (internetkapcsolat?).")); }; document.head.appendChild(s); });
+    return zipP;
+  }
+  async function unzipFiles(f) {
+    const Z = await loadZip(), z = await Z.loadAsync(await f.arrayBuffer()), out = [];
+    for (const e of Object.values(z.files)) {
+      if (e.dir || /(^|\/)(__MACOSX|\.)/.test(e.name) || !/\.(xlsx|xlsm|xls|ods|pdf|csv|txt|tsv|md)$/i.test(e.name)) continue;
+      out.push(new File([await e.async("blob")], e.name.split("/").pop()));
+    }
+    return out;
   }
   async function asAddFiles(fs) {
     if (!AS || !fs.length) return; AS.docs = AS.docs || [];
+    const zips = fs.filter(f => /\.zip$/i.test(f.name));
+    if (zips.length) {
+      fs = fs.filter(f => !/\.zip$/i.test(f.name)); const st = $("as-st");
+      for (const z of zips) { try { if (st) st.textContent = `${z.name} kibontása…`; const got = await unzipFiles(z); fs.push(...got); if (!got.length && st) st.textContent = `${z.name}: nincs benne feldolgozható fájl (Excel, PDF, CSV, szöveg).`; } catch (err) { if (st) st.textContent = `${z.name}: ${(err && err.message) || "nem sikerült kibontani"}`; } }
+      if (!fs.length) return;
+    }
     const add = fs.filter(f => !AS.docs.some(x => x.name === f.name && x.size === f.size)).map(f => ({ name: f.name, size: f.size, f, text: "", busy: true }));
     AS.docs.push(...add); asFilesHtml();
     for (const x of add) {
@@ -4576,14 +4600,20 @@ ${JSON.stringify(list)}`;
       x.busy = false; delete x.f; asFilesHtml();
     }
   }
+  // ha a fájlválasztóból üres kézzel tér vissza (a Claude-app Androidon így viselkedik többes kijelölésnél), megmondjuk, mit lehet tenni
+  const MULTI_HINT = "Ha több fájlt jelöltél ki, és nem jelentek meg a listában: a telefonos Claude-app a többes kijelölést nem adja tovább az oldalnak (ezt az oldal nem tudja megkerülni). Megoldás: a telefon Fájlok alkalmazásában jelöld ki a fájlokat → Tömörítés (ZIP), és ezt az egy .zip fájlt töltsd fel – a program kibontja és mindet beolvassa. Vagy nyisd meg a programot böngészőben (Chrome), ott a többes kijelölés működik.";
+  function asMultiHint() { const st = $("as-st"); if (st) { st.textContent = MULTI_HINT; st.classList.add("as-warn"); } }
+  document.addEventListener("click", e => { const l = e.target.closest && e.target.closest("label"); if (AS && l && l.querySelector("#as-file")) AS.pickAt = Date.now(); }, true);
+  const asBack = () => { if (!AS || !AS.pickAt) return; const at = AS.pickAt; setTimeout(() => { if (AS && AS.pickAt === at && Date.now() - at > 1500 && /Android/i.test(navigator.userAgent)) { AS.pickAt = 0; asMultiHint(); } }, 1200); };
+  window.addEventListener("focus", asBack); document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") asBack(); });
   document.addEventListener("dragover", e => { if (AS && e.target.closest && e.target.closest("#drawer") && $("as-files")) { e.preventDefault(); $("drawer").classList.add("as-drop"); } });
   document.addEventListener("dragleave", e => { if (AS && $("drawer") && !e.relatedTarget) $("drawer").classList.remove("as-drop"); });
   document.addEventListener("drop", e => { if (!AS || !$("as-files") || !(e.target.closest && e.target.closest("#drawer"))) return; e.preventDefault(); $("drawer").classList.remove("as-drop"); asAddFiles([...(e.dataTransfer.files || [])]); });
   document.addEventListener("change", async e => {
     const t = e.target; if (!AS || !t.closest || !t.closest("#drawer")) return;
     if (t.id === "as-file") {
-      const fs = [...(t.files || [])]; t.value = "";
-      if (!fs.length) { const st = $("as-st"); if (st) st.textContent = "A készülék nem adta át a kiválasztott fájlokat. Egyes telefonos alkalmazások (pl. a Claude-app) csak egy fájlt engednek egyszerre: válaszd ki őket egyenként – a lista gyűlik, és a végén együtt dolgozza fel őket."; return; }
+      AS.pickAt = 0; const fs = [...(t.files || [])]; t.value = "";
+      if (!fs.length) { asMultiHint(); return; }
       asAddFiles(fs);
     }
     if (t.dataset.asOn) { const x = AS.res.list.find(y => y.key === t.dataset.asOn); x.on = t.checked; renderAssist(); asPersist(); }
