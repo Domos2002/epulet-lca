@@ -457,6 +457,12 @@ a.btn { text-decoration: none; color: var(--ink); display: inline-flex; align-it
 .as-new { margin: 10px 0; border: 1px solid var(--line); border-radius: var(--r); padding: 8px 12px; }
 .as-new > summary { cursor: pointer; font-weight: 600; }
 .as-tbl input[type=checkbox] { width: 22px; height: 22px; cursor: pointer; }
+.as-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 10px; }
+.as-ways > div { border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px; display: grid; gap: 4px; }
+@media (max-width: 640px) { .as-ways { grid-template-columns: 1fr; } }
+.as-help { margin: 4px 0 10px; font-size: 14px; } .as-help > summary { cursor: pointer; font-weight: 600; } .as-help ol { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px; }
+.as-det-ok { color: var(--gr8); font-weight: 600; }
+.as-conf.given { background: color-mix(in srgb, var(--gr8) 16%, var(--bg)); color: var(--gr8); }
 .as-files { list-style: none; padding: 0; margin: 4px 0 8px; display: grid; gap: 4px; }
 .as-files li { display: flex; align-items: center; gap: 10px; padding: 4px 4px 4px 10px; border: 1px solid var(--line); border-radius: var(--r); min-width: 0; }
 .as-fn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 14px; }
@@ -812,7 +818,7 @@ table.ot { min-width: 1000px; }
     <nav class="toc" aria-label="Tartalom">
       <a href="#d1">1. Szabványos keret</a><a href="#d2">2. Háttéradatbázis</a><a href="#d2b">2/b. Saját anyagok</a><a href="#d3">3. Adatfeldolgozás</a>
       <a href="#d4">4. Indikátorok</a><a href="#d5">5. Életciklus-modulok</a><a href="#d6">6. Számítási képletek</a>
-      <a href="#d7">7. Javasolt alapértékek</a><a href="#d8">8. Üzemeltetés (B6–B7)</a><a href="#d8b">8/b. Elemzés, diagramok</a><a href="#d8c">8/c. Besorolás, idővonal</a><a href="#d8d">8/d. Szakvélemény</a><a href="#d8e">8/e. Szerkezetek, projektfájl</a><a href="#d8f">8/f. MI-asszisztens</a><a href="#d9">9. Elnevezések, csoportok</a>
+      <a href="#d7">7. Javasolt alapértékek</a><a href="#d8">8. Üzemeltetés (B6–B7)</a><a href="#d8b">8/b. Elemzés, diagramok</a><a href="#d8c">8/c. Besorolás, idővonal</a><a href="#d8d">8/d. Szakvélemény</a><a href="#d8e">8/e. Szerkezetek, projektfájl</a><a href="#d8f">8/f. ArchiCAD, sablon, MI-asszisztens</a><a href="#d9">9. Elnevezések, csoportok</a>
       <a href="#d10">10. Mentés, adatkezelés</a><a href="#d11">11. Korlátok</a><a href="#d12">12. Hivatkozások</a><a href="#d13">13. Változásnapló</a>
     </nav>
 
@@ -1002,7 +1008,14 @@ table.ot { min-width: 1000px; }
       <p><b>Projektfájl.</b> A projekt menüjében („⋯ → Projekt exportálása”) a projekt egyetlen fájlba menthető (.lca.json): anyaglista, szerkezetek, üzemeltetés, beállítások, szakvélemény-adatok, a projektben használt saját anyagok és az épületkép. A kezdőlapon a „Projekt importálása” gombbal bármelyik változatba (telepített program, böngésző, Claude-os oldal) betölthető; a már meglévő saját anyagokat (azonos EPD) nem duplikálja. Az import mindig új projektet hoz létre, a meglévőket nem írja felül.</p>
     </section>
 
-    <section id="d8f"><h2>8/f. MI-asszisztens: tételek és EPD-párosítás dokumentumból</h2>
+    <section id="d8f"><h2>8/f. Adatbevitel dokumentumból: ArchiCAD-kimutatás, sablon, MI-asszisztens</h2>
+      <p><b>Pontos beolvasás MI nélkül.</b> Két forrás mennyiségeit a program szabályok alapján, közvetlenül olvassa be – ezeknél semmi nem marad ki, és nincs értelmezési hiba:</p>
+      <ul>
+        <li><b>ArchiCAD (vagy más BIM-program) anyagkimutatása</b> Excelben (.xlsx) vagy tabulátorral tagolt szövegként. A program az első 25 sorban megkeresi a fejlécet, és a magyar, angol vagy német oszlopneveket felismeri: építőanyag neve (kötelező), térfogat (nettó, ha van), felület, vastagság (mm, cm vagy m), sűrűség, tömeg, elemtípus, darabszám. Az azonos anyagú sorokat elemtípusonként összegzi; az „Összesen” sorokat, az üres nevű (részösszeg) sorokat és a légrétegeket kihagyja. A mennyiség elsősorban a térfogat (m³), ennek hiányában a felület, a tömeg vagy a darabszám. Az elemtípusból adódik a szerkezeti csoport (födém, tető, alapozás, nyílászáró); falaknál a külső / belső döntést az MI hozza meg, MI nélkül „külső fal”.</li>
+        <li><b>A program kitölthető sablonja</b> (letölthető Excel): a „Szerkezetek” munkalapon szerkezetenként felület, nyílások és rétegek vastagsággal; a „Tételek” munkalapon egyedi tételek mennyiséggel és egységgel. Opcionálisan megadható az EPD is (pontos név vagy ÖKOBAUDAT-azonosító): ilyenkor nincs párosítás, a sor „megadva” jelölést kap. A „PÉLDA” kezdetű sorokat a program kihagyja.</li>
+      </ul>
+      <p>Ezeknél az MI csak az EPD kiválasztásában segít: az anyagnévhez német és angol keresőszavakat ad, majd a jelöltek közül választ. MI nélkül (telepített program API-kulcs nélkül) a program beépített szótárral (gyakori magyar és ArchiCAD-anyagnevek → ÖKOBAUDAT-keresőszavak) keres, az első találatot „távoli” jelöléssel, kikapcsolva javasolja, és az adatkészletet a táblázatban kell kiválasztani. A mennyiség az EPD egységére a lenti szabályokkal számolódik át (m³ × sűrűség → kg, ahol a kimutatás sűrűsége elsőbbséget kap; m³ → m² az EPD vastagságával, vagy ha az nem ismert, a kimutatás felületével).</p>
+      <h3>MI-asszisztens (szöveges dokumentumok)</h3>
       <p>A „Szerkezetek” panel „✦ MI-asszisztens” gombjával egy tételes költségvetés vagy kiírás (Excel, PDF, CSV), illetve a rétegrendek és felületek leírása (PDF, szöveg vagy bemásolt szöveg) dolgozható fel. Egyszerre több fájl is feltölthető (kiválasztással vagy az oldalpanelre húzva) a bemásolt szöveggel együtt: a program fájlnévvel jelölt fejlécekkel egy dokumentumba fűzi őket, így az MI összekapcsolja a külön fájlban lévő adatokat (pl. rétegrend és felület), és a kétszer szereplő mennyiségeket (összesítő és részletező) nem veszi fel kétszer. Nagy anyagnál a program darabokra bontja a szöveget, lehetőleg fájlhatáron. A lépések:</p>
       <ol>
         <li><b>Kinyerés (MI).</b> Az MI kigyűjti a beépített anyagokat: a felülettel és rétegrenddel leírt szerkezeteket (pl. külső fal 185 m², rétegek vastagsággal), illetve az egyedi tételeket mennyiséggel és egységgel (m³, m², fm, kg, t, db). Csak a dokumentumban szereplő számokat használhatja; a hiányzó adatot üresen hagyja. A munkadíjat, gépbérletet, szállítást, ideiglenes szerkezeteket (zsaluzat, állvány) és a jelentéktelen segédanyagokat kihagyja – ezeket a „Kihagyott tételek” lista mutatja indoklással. Minden anyaghoz német és angol keresőszavakat ad.</li>
@@ -1062,6 +1075,7 @@ table.ot { min-width: 1000px; }
 
     <section id="d13"><h2>13. Változásnapló</h2>
       <table class="dt"><thead><tr><th>Verzió</th><th>Dátum</th><th>Változás</th></tr></thead><tbody>
+        <tr><td>v30</td><td>2026-12-05</td><td>ArchiCAD-anyagkimutatás beolvasása MI nélkül (Excel / szöveg, magyar–angol–német oszlopnevek, anyagonként és elemtípusonként összegezve, légrétegek és összesítő sorok kihagyva, elemtípusból szerkezeti csoport); kitölthető mennyiségsablon (Excel) letöltése és beolvasása, opcionális EPD-megadással; az MI ezeknél csak az EPD-t azonosítja; beépített magyar → ÖKOBAUDAT keresőszótár (MI nélkül is jobb jelöltek); a telepített programban API-kulcs nélkül is használható az ArchiCAD- és sablonbeolvasás; útmutató az ArchiCAD-exporthoz.</td></tr>
         <tr><td>v29</td><td>2026-12-04</td><td>Szakvélemény Word-fájlként (.docx): szerkeszthető szöveg, címsorstílusok, táblázatok tartalomhoz igazított oszlopszélességgel és ismétlődő fejlécsorral, ábrák, címlap épületképpel és eredménydobozzal, élőfej és élőláb oldalszámmal. A korábbi, képekből összerakott PDF (amelyben a szöveg, ábrák és táblázatok egymásra csúszhattak) helyett; a nyomtatható HTML megmaradt, a táblázatai már nem darabolódnak.</td></tr>
         <tr><td>v28</td><td>2026-12-04</td><td>MI-asszisztens: a fájlok egymás után is hozzáadhatók („+ Újabb fájl hozzáadása…”), a lista gyűlik; ha a telefonos alkalmazás a többes kijelölést nem adja át, a program ezt jelzi.</td></tr>
         <tr><td>v27</td><td>2026-12-04</td><td>MI-asszisztens: az eredmény a projektben megmarad (újranyitáskor és újratöltés után is visszajön, a már felvett sorok „hozzáadva” jelöléssel, kétszer nem vehetők fel); mennyiség nélkül is felvehetők az anyagok (felület nélküli szerkezet, vastagság nélküli réteg, 0 mennyiségű tétel, m²-es tétel vastagság nélkül egyrétegű szerkezetként), a pipák minden kiválasztott adatkészletű sorban kapcsolhatók; „Mind bekapcsolása” és „Eredmény elvetése” gomb; a réteg számítási módja mindig az adat egységéhez illő.</td></tr>
@@ -4064,6 +4078,181 @@ A szöveg PDF-ből automatikusan kiolvasott: a táblázatok cellái között " |
     if (/\.pdf$/.test(n)) return (await pdfToText(f)).text;
     return await f.text();
   }
+  // ---------- determinisztikus beolvasás (MI nélkül): ArchiCAD-anyagkimutatás és a program kitölthető sablonja
+  // táblázat sorai (Excel munkalapok, vagy tabulátorral / pontosvesszővel tagolt szöveg)
+  async function fileToSheets(f) {
+    const n = f.name.toLowerCase();
+    if (/\.(xlsx|xlsm|xls|ods)$/.test(n)) {
+      const X = await loadXlsx(), wb = X.read(new Uint8Array(await f.arrayBuffer()), { type: "array" });
+      return wb.SheetNames.map(s => ({ name: s, rows: X.utils.sheet_to_json(wb.Sheets[s], { header: 1, raw: true, blankrows: false, defval: "" }) }));
+    }
+    if (/\.(csv|txt|tsv|xls\.txt)$/.test(n)) {
+      const t = (await f.text()).replace(/^﻿/, ""), ls = t.split(/\r?\n/).filter(l => l.trim());
+      const first = ls.slice(0, 30).join("\n"), d = (first.match(/\t/g) || []).length > 3 ? "\t" : (first.match(/;/g) || []).length > 3 ? ";" : ",";
+      return [{ name: f.name, rows: ls.map(l => l.split(d).map(c => c.replace(/^"(.*)"$/, "$1").trim())) }];
+    }
+    return null;
+  }
+  const cellTxt = c => (c == null ? "" : String(c)).trim();
+  // szám a cellából: „12,5”, „1 234,5 m³”, „0.38 m” – a mértékegységet külön visszaadja
+  function cellNum(c) {
+    if (typeof c === "number") return { v: c, u: "" };
+    const s = cellTxt(c); if (!s) return { v: null, u: "" };
+    const m = s.match(/^([-−–]?[\d\s.,' ]+)\s*([a-zA-Zµ²³\/0-9]*)\s*$/); if (!m) return { v: null, u: "" };
+    const v = parseFloat(normNumText(m[1])); return { v: isFinite(v) ? v : null, u: norm(m[2] || "").replace("²", "2").replace("³", "3") };
+  }
+  const SKIP_MAT = /\b(leg ?(res|reteg|ter)|levego|air( ?space| ?gap)?|luft(schicht)?|ures|uregek|nincs|none|ohne|empty)\b/;
+  const TOTAL_ROW = /^(mind)?(o?sszesen|osszes|total|grand total|summe|gesamt|insgesamt)\b/;
+  // elemtípus → szerkezeti csoport (falnál nem dönthető el, hogy külső vagy belső: azt az MI vagy te döntöd el)
+  function typeGroup(t) {
+    const s = norm(t); if (!s) return null;
+    if (/fodem|slab|decke|lepcso|stair|treppe/.test(s)) return "fodem";
+    if (/teto|roof|dach|hejaz|shell|schale/.test(s)) return "teto";
+    if (/alap|found|fundament|sav ?alap/.test(s)) return "alap";
+    if (/ablak|ajto|window|door|fenster|tur|fuggonyfal|curtain|vorhang/.test(s)) return "nyil";
+    if (/oszlop|gerenda|column|beam|stutze|trager|unterzug/.test(s)) return "egyeb";
+    if (/gepesz|mep|cso|duct|pipe|rohr/.test(s)) return "gep";
+    return null;
+  }
+  const isWall = t => /\bfal|wall|wand/.test(norm(t));
+  // fejlécsor keresése: oszlopnév-minták súlyozva (magyar, angol, német ArchiCAD)
+  const AC_COLS = {
+    mat: [[/^(epitoanyag|building material|baustoff)/, 3], [/(epitoanyag|building material|baustoff)( ?nev| ?name)?/, 3], [/^(anyag|material)\b/, 2], [/^(nev|name)$/, 1]],
+    vol: [[/(terfogat|volume|volumen).*(netto|net)/, 3], [/(terfogat|volume|volumen)/, 2]],
+    area: [[/(felulet|terulet|area|surface|flache).*(netto|net)/, 3], [/(felulet|terulet|area|surface|flache)/, 2]],
+    th: [[/(vastagsag|thickness|dicke|starke)/, 2]],
+    rho: [[/(suruseg|density|dichte|rohdichte)/, 2]],
+    mass: [[/(tomeg|suly|mass|weight|gewicht)/, 2]],
+    type: [[/(elemtipus|element type|elementtyp|eszkoz|tool|werkzeug)/, 3], [/^(tipus|type|typ)$/, 1]],
+    cnt: [[/^(darab|db|count|anzahl|stuck|pcs)\b/, 2]]
+  };
+  function findHeader(rows) {
+    let best = null;
+    rows.slice(0, 25).forEach((r, ri) => {
+      const cols = {}, sc = {};
+      r.forEach((c, ci) => { const h = norm(cellTxt(c)).replace(/\s+/g, " "); if (!h || h.length > 60) return;
+        Object.entries(AC_COLS).forEach(([k, pats]) => pats.forEach(([re, w]) => { if (re.test(h) && (sc[k] || 0) < w && !Object.entries(cols).some(([k2, c2]) => k2 !== k && c2 === ci)) { cols[k] = ci; sc[k] = w; } })); });
+      if (cols.mat == null || (cols.vol == null && cols.area == null && cols.mass == null)) return;
+      const s = (sc.mat || 0) + (cols.vol != null ? 2 : 0) + (cols.area != null ? 1 : 0) + (cols.th != null ? 1 : 0) + (cols.type != null ? 1 : 0);
+      if (!best || s > best.s) best = { ri, cols, s, head: r.map(cellTxt) };
+    });
+    return best;
+  }
+  // ArchiCAD (vagy más BIM-program) anyagkimutatása → tételek anyagonként (és elemtípusonként) összegezve
+  function parseTakeoff(sheets, fname) {
+    for (const sh of sheets) {
+      const H = findHeader(sh.rows); if (!H) continue;
+      const c = H.cols, hu = k => norm(H.head[c[k]] || "");
+      const thMul = v => { const h = hu("th"); if (/\bmm\b/.test(h)) return v; if (/\bcm\b/.test(h)) return v * 10; if (/[(\[]\s*m\s*[)\]]|\bm$/.test(h)) return v * 1000; return v < 2 ? v * 1000 : v; };
+      const agg = new Map(), skipped = [];
+      for (let ri = H.ri + 1; ri < sh.rows.length; ri++) {
+        const r = sh.rows[ri], name = cellTxt(r[c.mat]); if (!name) continue;
+        const nn = norm(name);
+        if (TOTAL_ROW.test(nn)) continue;
+        if (SKIP_MAT.test(nn)) { skipped.push({ text: name, reason: "légréteg / nem anyag" }); continue; }
+        const g = k => c[k] != null ? cellNum(r[c[k]]) : { v: null, u: "" };
+        let vol = g("vol").v, area = g("area").v, mass = g("mass").v, rho = g("rho").v, cnt = g("cnt").v;
+        const thc = g("th"); let th = thc.v != null && thc.v > 0 ? (thc.u === "mm" ? thc.v : thc.u === "cm" ? thc.v * 10 : thc.u === "m" ? thc.v * 1000 : thMul(thc.v)) : null;
+        if (mass != null && /\bt\b|tonn/.test(hu("mass"))) mass *= 1000;
+        if (!(vol > 0) && !(area > 0) && !(mass > 0) && !(cnt > 0)) continue;
+        const type = c.type != null ? cellTxt(r[c.type]) : "";
+        const key = norm(type) + "|" + nn;
+        const a = agg.get(key) || { name, type, vol: 0, area: 0, mass: 0, cnt: 0, rho: null, ths: new Set(), rows: [] };
+        a.vol += vol > 0 ? vol : 0; a.area += area > 0 ? area : 0; a.mass += mass > 0 ? mass : 0; a.cnt += cnt > 0 ? cnt : 0;
+        if (rho > 0) a.rho = rho; if (th) a.ths.add(Math.round(th * 10) / 10); a.rows.push(ri + 1); agg.set(key, a);
+      }
+      if (!agg.size) continue;
+      const rowsTxt = rs => rs.length > 4 ? `${rs[0]}–${rs[rs.length - 1]}. sor (${rs.length} sor)` : rs.join(", ") + ". sor";
+      const items = [...agg.values()].map(a => {
+        const th = a.ths.size === 1 ? [...a.ths][0] : null;
+        const it = { name: a.name + (a.type ? ` (${a.type})` : ""), material: a.name, elemType: a.type, group: typeGroup(a.type), source: `${fname}${sheets.length > 1 ? " / " + sh.name : ""}, ${rowsTxt(a.rows)}`, det: "ac",
+          thickness_mm: th, density_kg_m3: a.rho, wall: isWall(a.type) };
+        if (a.vol > 0) Object.assign(it, { quantity: +a.vol.toPrecision(10), unit: "m3", area_m2: a.area > 0 ? +a.area.toPrecision(10) : null });
+        else if (a.area > 0) Object.assign(it, { quantity: +a.area.toPrecision(10), unit: "m2" });
+        else if (a.mass > 0) Object.assign(it, { quantity: +a.mass.toPrecision(10), unit: "kg" });
+        else Object.assign(it, { quantity: a.cnt, unit: "db" });
+        return it;
+      });
+      return { kind: "ac", label: "anyagkimutatás (BIM)", structs: [], items, skipped, info: `${items.length} anyag${H.cols.type != null ? " elemtípusonként" : ""}` };
+    }
+    return null;
+  }
+  // ---- a program kitölthető sablonja
+  const TPL_S = ["Szerkezet neve", "Csoport", "Felület (m²)", "Nyílások (m²)", "Réteg anyaga", "Vastagság (mm)", "EPD (opcionális)", "Megjegyzés"];
+  const TPL_I = ["Tétel / anyag", "Csoport", "Mennyiség", "Egység", "Vastagság (mm)", "Sűrűség (kg/m³)", "EPD (opcionális)", "Megjegyzés"];
+  function groupOf(txt) {
+    const s = norm(cellTxt(txt)); if (!s) return null;
+    const g = SGROUPS.find(g => g.id === s) || SGROUPS.find(g => norm(g.name).startsWith(s) || s.startsWith(norm(g.name).split(/[ ,]/)[0]));
+    return g ? g.id : typeGroup(s) || null;
+  }
+  // EPD-megadás a sablonban: a program azonosítója, ÖKOBAUDAT-UUID, vagy pontos név
+  function epdOf(txt) {
+    const s = cellTxt(txt); if (!s) return null;
+    if (BY_ID.has(s)) return s; if (/^\d+$/.test(s) && BY_ID.has(+s)) return +s;
+    const ns = norm(s);
+    const d = DATA.find(d => d.id && String(d.id).toLowerCase() === s.toLowerCase()) || DATA.find(d => d.uuid && String(d.uuid).toLowerCase() === s.toLowerCase()) || DATA.find(d => norm(d.n) === ns) || DATA.find(d => d.e && norm(d.e) === ns);
+    return d ? d.i : undefined;
+  }
+  const UNIT_OF = s => { const u = norm(cellTxt(s)).replace("²", "2").replace("³", "3").replace(/\s/g, ""); return /^(m3|kobmeter|m\^3)$/.test(u) ? "m3" : /^(m2|negyzetmeter|m\^2)$/.test(u) ? "m2" : /^(fm|m|folyometer)$/.test(u) ? "m" : /^(kg)$/.test(u) ? "kg" : /^(t|tonna)$/.test(u) ? "t" : /^(db|darab|pcs|stk)$/.test(u) ? "db" : u; };
+  function parseTemplate(sheets, fname) {
+    const find = (want, key) => { for (const sh of sheets) for (let ri = 0; ri < Math.min(10, sh.rows.length); ri++) { const r = sh.rows[ri].map(c => norm(cellTxt(c))); if (r.includes(norm(want[0])) && r.includes(norm(want[key]))) return { sh, ri, ix: want.map(w => r.indexOf(norm(w))) }; } return null; };
+    const S = find(TPL_S, 4), I = find(TPL_I, 2); if (!S && !I) return null;
+    const structs = [], items = [], bad = [];
+    if (S) {
+      let cur = null;
+      for (let ri = S.ri + 1; ri < S.sh.rows.length; ri++) {
+        const r = S.sh.rows[ri], v = k => r[S.ix[k]], name = cellTxt(v(0)), mat = cellTxt(v(4));
+        if (/^pelda/.test(norm(name)) || (!name && cur && cur.ex)) { cur = { ex: true }; continue; }
+        if (name) { cur = { name, group: groupOf(v(1)) || (isWall(name) ? "kfal" : "egyeb"), area_m2: cellNum(v(2)).v, openings_m2: cellNum(v(3)).v, source: `${fname}, Szerkezetek ${ri + 1}. sor`, layers: [], det: "tpl" }; structs.push(cur); }
+        if (!mat || !cur || cur.ex) continue;
+        const e = epdOf(v(6)); if (e === undefined) bad.push(`${ri + 1}. sor: „${cellTxt(v(6))}” – nincs ilyen EPD`);
+        cur.layers.push({ material: mat, thickness_mm: cellNum(v(5)).v, epd: e || null });
+      }
+    }
+    if (I) {
+      for (let ri = I.ri + 1; ri < I.sh.rows.length; ri++) {
+        const r = I.sh.rows[ri], v = k => r[I.ix[k]], name = cellTxt(v(0)); if (!name || /^pelda/.test(norm(name))) continue;
+        const e = epdOf(v(6)); if (e === undefined) bad.push(`Tételek ${ri + 1}. sor: „${cellTxt(v(6))}” – nincs ilyen EPD`);
+        items.push({ name, group: groupOf(v(1)), quantity: cellNum(v(2)).v, unit: UNIT_OF(v(3)) || "m3", thickness_mm: cellNum(v(4)).v, density_kg_m3: cellNum(v(5)).v, source: `${fname}, Tételek ${ri + 1}. sor`, epd: e || null, det: "tpl" });
+      }
+    }
+    const st = structs.filter(s => s.layers.length);
+    return { kind: "tpl", label: "kitöltött sablon", structs: st, items, skipped: bad.map(t => ({ text: t, reason: "az EPD-t nem találtam; párosítás a név alapján" })), info: `${st.length} szerkezet, ${items.length} tétel` };
+  }
+  async function downloadTemplate() {
+    const X = await loadXlsx();
+    const groups = SGROUPS.map(g => g.name).join(", ");
+    const sS = [TPL_S,
+      ["PÉLDA – Külső fal", "Külső falak", 185, 33, "Mészcement vakolat", 15, "", "a PÉLDA kezdetű sorokat a program kihagyja"],
+      ["", "", "", "", "Porotherm 38 N+F falazat", 380, "", ""],
+      ["", "", "", "", "EPS 80 hőszigetelés", 150, "", ""],
+      ["", "", "", "", "Nemesvakolat", 5, "", ""],
+      ["PÉLDA – Zárófödém", "Födémek", 140, "", "Vasbeton lemez C25/30", 200, "", ""],
+      ["", "", "", "", "Kőzetgyapot", 250, "", ""]];
+    const sI = [TPL_I,
+      ["PÉLDA – Betonacél", "Alapozás", 2.9, "t", "", "", "", "a PÉLDA kezdetű sorokat a program kihagyja"],
+      ["PÉLDA – Sávalap beton C16/20", "Alapozás", 12.4, "m3", "", "", "", ""],
+      ["PÉLDA – Ablak, 3 rétegű üvegezés", "Nyílászárók", 26.4, "m2", "", "", "", "a felület m²-ben"]];
+    const help = [["Kitölthető mennyiségsablon – Épület-LCA számoló"], [],
+      ["Szerkezetek munkalap"], ["Egy sor = egy réteg. Új szerkezetnél írd be a nevét, csoportját és felületét; a következő rétegeinél ezeket hagyd üresen."],
+      ["A rétegeket kívülről befelé / felülről lefelé sorold fel, vastagsággal (mm). A felület a teljes felület, a nyílások felületét külön oszlopba írd: a program levonja."],
+      [], ["Tételek munkalap"], ["Egyedi tételek mennyiséggel és egységgel: m3, m2, m (folyóméter), kg, t, db. Az m²-es réteganyagnál add meg a vastagságot is."],
+      [], ["Csoport (a program csoportjai)"], [groups],
+      [], ["EPD (opcionális)"], ["Ha tudod, melyik adatkészlet kell: írd be a nevét pontosan úgy, ahogy a programban szerepel, vagy az ÖKOBAUDAT-azonosítóját (UUID). Üresen hagyva a program keres hozzá EPD-t (a Claude-os változatban az MI választ), és a jóváhagyó táblázatban módosíthatod."],
+      [], ["A „PÉLDA” kezdetű sorokat a program kihagyja – nyugodtan töröld vagy írd felül őket."]];
+    const wb = X.utils.book_new();
+    const ws1 = X.utils.aoa_to_sheet(sS); ws1["!cols"] = [28, 16, 12, 12, 32, 14, 30, 30].map(w => ({ wch: w }));
+    const ws2 = X.utils.aoa_to_sheet(sI); ws2["!cols"] = [34, 16, 12, 9, 14, 14, 30, 30].map(w => ({ wch: w }));
+    const ws3 = X.utils.aoa_to_sheet(help); ws3["!cols"] = [{ wch: 120 }];
+    X.utils.book_append_sheet(wb, ws1, "Szerkezetek"); X.utils.book_append_sheet(wb, ws2, "Tételek"); X.utils.book_append_sheet(wb, ws3, "Útmutató");
+    const out = X.write(wb, { type: "array", bookType: "xlsx" });
+    return saveFile("LCA-mennyisegsablon.xlsx", new Blob([out], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+  }
+  async function detectDet(f) {
+    let sh = null; try { sh = await fileToSheets(f); } catch (e) { return null; }
+    if (!sh) return null;
+    return parseTemplate(sh, f.name) || parseTakeoff(sh, f.name);
+  }
   const AS_KIND = {
     kv: "Tételes költségvetés vagy kiírás (tételek mennyiséggel és egységgel)",
     rr: "Rétegrendek és felületek (szerkezetek rétegei vastagsággal, és a szerkezetek felülete)",
@@ -4100,9 +4289,54 @@ ${JSON.stringify(list)}`;
   }
   const asNum = x => { const v = typeof x === "number" ? x : parseNum(x); return isFinite(v) && v > 0 ? v : null; };
   // helyi jelöltkeresés a keresőszavakra (az MI csak ezek közül választhat)
+  // gyakori magyar / ArchiCAD-anyagnevek → ÖKOBAUDAT-keresőszavak (MI nélkül is jó jelölteket ad; az MI szavai elé nem kerül)
+  const HU_TERMS = [
+    [/betonacel|vasalas|armatura|rebar|reinforc/, ["Bewehrungsstahl", "Betonstahl"]],
+    [/porusbeton|ytong|gazbeton|aerated/, ["Porenbeton"]],
+    [/meszhomok|kalksand|silka/, ["Kalksandstein"]],
+    [/vasbeton|monolit|beton|concrete/, ["Transportbeton C25/30", "Transportbeton", "Beton"]],
+    [/porotherm|tegla|falazo|keramia ?blokk|brick|ziegel/, ["Mauerziegel", "Vormauerziegel"]],
+    [/\bxps\b/, ["Extrudierter Polystyrol XPS", "XPS"]],
+    [/\beps\b|polisztirol|polystyr|hungarocell/, ["EPS-Hartschaum", "EPS"]],
+    [/kozetgyapot|stone ?wool|steinwolle/, ["Mineralwolle-Dämmstoff", "Steinwolle"]],
+    [/asvanygyapot|mineral ?wool|mineralwolle|szigeteles - gyapot|gyapot/, ["Mineralwolle-Dämmstoff", "Mineralwolle"]],
+    [/uveggyapot|glass ?wool/, ["Mineralwolle-Dämmstoff", "Glaswolle"]],
+    [/fagyapot|wood ?fib|holzfaser/, ["Holzfaserdämmstoff", "Holzfaser"]],
+    [/\bpir\b|\bpur\b|poliuretan|polyuret/, ["PIR Hartschaum", "PIR"]],
+    [/gipszkarton|gk ?lap|plasterboard|gypsum board|rigips/, ["Gipsplatte", "Gipskartonplatte"]],
+    [/gipszrost|fermacell/, ["Gipsfaser-Platten", "Gipsfaserplatte"]],
+    [/nemesvakolat|szilikat|silikon ?vakolat|homlokzati vakolat/, ["Silikonharzputz", "Kunstharzputz", "Putz"]],
+    [/hoszigetelo vakolat/, ["Wärmedämmputz", "Putz"]],
+    [/gipszvakolat|gips ?putz/, ["Gipsputz (innen)", "Gipsputz"]],
+    [/vakolat|meszcement|plaster|render|putz/, ["Kalkzement Putzmörtel", "Kalkputzmörtel", "Putz"]],
+    [/esztrich|aljzatbeton|aljzat|screed/, ["Zementestrich", "Estrich"]],
+    [/csempe|jarolap|keramia ?burk|greslap|tile|fliese/, ["Keramische Fliesen und Platten", "Steinzeugfliesen"]],
+    [/parketta|parquet/, ["Mehrschichtparkett", "Parkett"]],
+    [/laminalt padlo|laminate/, ["Laminat"]],
+    [/clt|keresztretegelt|cross ?lam|brettsperr/, ["Brettsperrholz"]],
+    [/retegelt ragasztott|ragasztott fa|glulam|brettschicht/, ["Brettschichtholz"]],
+    [/\bosb\b/, ["OSB"]],
+    [/retegelt lemez|plywood|furner/, ["Furniersperrholz", "Sperrholz"]],
+    [/\bfa\b|faanyag|puhafa|fenyo|gerenda|szarufa|lec|deszka|timber|softwood|wood|holz/, ["Konstruktionsvollholz", "Nadelschnittholz getrocknet"]],
+    [/cserep|tetofed|roof ?tile|dachziegel/, ["Dachziegel"]],
+    [/bitumen|vizszigeteles|lemezszigeteles|waterproof/, ["Bitumenbahn"]],
+    [/parazaro|parafek|folia|membran|vapou?r/, ["Dampfbremse PE", "Dampfbremse"]],
+    [/alumin/, ["Aluminium"]],
+    [/acel|steel|stahl/, ["Baustahl: Profile", "Baustahl"]],
+    [/uveg|glass|glas/, ["Mehrscheibenisolierglas", "Flachglas"]],
+    [/ablak|window|fenster/, ["Fenster 3-Scheiben", "Fenster"]],
+    [/ajto|door/, ["Tür"]],
+    [/kavics|gravel/, ["Kies"]],
+    [/homok|sand/, ["Sand"]],
+    [/habarcs|mortar/, ["Mauermörtel", "Mörtel"]],
+    [/cink|titancink|zinc/, ["Zinkblech", "Zink"]],
+    [/rez|copper/, ["Kupfer"]],
+    [/agyag|vályog|valyog|clay|lehm/, ["Lehm"]]
+  ];
+  const huTerms = name => { const n = norm(String(name || "")); const out = []; for (const [re, t] of HU_TERMS) if (re.test(n)) { out.push(...t); if (out.length >= 4) break; } return out; };
   function candidatesFor(terms) {
     const seen = new Map();
-    const look = t => { let w = String(t).trim().split(/\s+/), r = matSearch(w.join(" "), 6);   // ha a teljes kifejezésre kevés a találat, rövidebben is
+    const look = t => { let w = String(t).replace(/[-–—_/\\,.;:()\[\]+*"']+/g, " ").trim().split(/\s+/).filter(Boolean); if (!w.length) return []; let r0 = w, r = matSearch(r0.join(" "), 6);   // ha a teljes kifejezésre kevés a találat, rövidebben is
       while (r.length < 3 && w.length > 1) { w = w.slice(0, -1); r = r.concat(matSearch(w.join(" "), 6).filter(d => !r.includes(d))); }
       return r.slice(0, 6); };
     (terms || []).filter(Boolean).slice(0, 6).forEach((t, ti) => look(t).forEach((d, r) => { const sc = ti * 2 + r + (d.t === "u" ? -3 : 0); if (!seen.has(d.i) || seen.get(d.i).sc > sc) seen.set(d.i, { d, sc }); }));
@@ -4127,6 +4361,7 @@ ${JSON.stringify(list)}`;
       if (d.u === "m3") return { q, u: "du", txt: `${nf(q, 3)} m³` };
       if (d.u === "kg") { const rho = asNum(it.density_kg_m3) || d.rho || d.bd; return rho ? { q: q * rho, u: "du", txt: `${nf(q, 3)} m³ × ${nf(rho, 0)} kg/m³` } : { err: "m³ → kg: a sűrűség kell" }; }
       if (d.u === "m2" && d.th) return { q: q / d.th, u: "du", txt: `${nf(q, 3)} m³ ÷ ${nf(d.th * 1000, 0)} mm (EPD-vastagság)` };
+      if (d.u === "m2" && asNum(it.area_m2)) return { q: asNum(it.area_m2), u: "du", txt: `${nf(asNum(it.area_m2), 2)} m² felület (az EPD vastagsága nem ismert)` };
       return { err: `m³-es tétel, de az adat ${ul(d.u)} egységű` };
     }
     if (u === "kg" || u === "t") {
@@ -4141,7 +4376,15 @@ ${JSON.stringify(list)}`;
     return { err: `a tétel egysége (${it.unit}) nem váltható át az adat egységére (${ul(d.u)})` };
   }
   function asLog(msg) { if (!AS) return; AS.log.push(msg); const el = $("as-log"); if (el) el.textContent = msg; }
-  async function runAssistant(text, kind, ctx) {
+  function termsPrompt(list) {
+    return `Épület életciklus-elemzés (LCA). Az alábbi anyagnevek egy épületmodell (pl. ArchiCAD) anyagkimutatásából vagy egy kitöltött mennyiségsablonból származnak; a mennyiségek pontosak, csak az anyagot kell azonosítani.
+Minden anyaghoz adj keresőszavakat az ÖKOBAUDAT német nyelvű adatbázisához ("search_de": 2–3 rövid német kifejezés, pl. "Transportbeton C25/30", "Hochlochziegel", "Mauerziegel", "EPS-Hartschaum", "Mineralwolle", "Steinwolle", "Bewehrungsstahl", "Gipskartonplatte", "Brettsperrholz", "Konstruktionsvollholz", "Kalkzementputz", "Dachziegel", "Bitumenbahn", "Zementestrich", "Fliesen") és angolul ("search_en": 1–2 kifejezés). Az ArchiCAD-anyagnevek gyakran általánosak („Beton - Szerkezeti”, „Szigetelés - Ásványgyapot”, „Tégla”): ilyenkor a legvalószínűbb építőanyagra adj keresőszót.
+Ha "need_group" igaz, add meg a szerkezeti csoportot is ("group": ${AS_GROUPS}) az anyag és az elemtípus alapján (falnál: kfal = külső/teherhordó fal, bfal = belső, könnyű válaszfal, hom = homlokzati hőszigetelés, burkolat).
+Válasz: egyetlen JSON-objektum: {"terms":[{"key":"","search_de":[""],"search_en":[""],"group":""}]}
+Anyagok:
+${JSON.stringify(list)}`;
+  }
+  async function runAssistant(text, kind, ctx, pre) {
     AS.busy = true; AS.ctl = new AbortController(); renderAssist();
     try {
       // 1) kinyerés – nagy dokumentumot darabokban
@@ -4150,8 +4393,8 @@ ${JSON.stringify(list)}`;
         let part = text.slice(i, j);
         if (!/^\s*=== Fájl: /.test(part)) { const h = text.slice(0, i).match(/=== Fájl: ([^\n]*?) ===(?![\s\S]*=== Fájl: )/); if (h) part = `=== Fájl: ${h[1].replace(/ \(folytatás\)$/, "")} (folytatás) ===\n` + part; }
         parts.push(part); if (j !== i + CH) i = j - CH; }
-      const structs = [], items = [], skipped = [], assumptions = [];
-      for (let k = 0; k < parts.length; k++) {
+      const structs = [...((pre && pre.structs) || [])], items = [...((pre && pre.items) || [])], skipped = [...((pre && pre.skipped) || [])], assumptions = [];
+      for (let k = 0; k < (text ? parts.length : 0); k++) {
         asLog(`Dokumentum feldolgozása${parts.length > 1 ? ` (${k + 1} / ${parts.length}. rész)` : ""}… (fél–két perc is lehet)`);
         const r = await sampleFn.json(extractPrompt(parts[k], kind, ctx), { modelTier: "default", cache: false, signal: AS.ctl.signal, maxTokens: 16000 });
         (r.structures || []).forEach(s => structs.push(s)); (r.items || []).forEach(x => items.push(x));
@@ -4159,12 +4402,25 @@ ${JSON.stringify(list)}`;
       }
       // egységes lista: szerkezetek rétegei és tételek
       const list = [];
-      structs.forEach((s, si) => (s.layers || []).forEach((L, li) => list.push({ key: `s${si}l${li}`, kind: "layer", si, li, name: L.material, group: s.group, L, terms: [...(L.search_de || []), ...(L.search_en || []), L.material] })));
-      items.forEach((it, ii) => list.push({ key: `i${ii}`, kind: "item", ii, it, name: it.name, group: it.group, terms: [...(it.search_de || []), ...(it.search_en || []), it.name] }));
-      list.forEach(x => { x.cands = candidatesFor(x.terms); });
-      // 2) választás – 20-as csomagokban
-      const ask = list.filter(x => x.cands.length);
-      for (let k = 0; k < ask.length; k += 20) {
+      structs.forEach((s, si) => (s.layers || []).forEach((L, li) => list.push({ key: `s${si}l${li}`, kind: "layer", si, li, name: L.material, group: s.group, L, terms: [...(L.search_de || []), ...(L.search_en || []), ...huTerms(L.material), L.material] })));
+      items.forEach((it, ii) => list.push({ key: `i${ii}`, kind: "item", ii, it, name: it.name, group: it.group, terms: [...(it.search_de || []), ...(it.search_en || []), ...huTerms(it.material || it.name), it.material || it.name] }));
+      // a sablonban megadott EPD; a pontos mennyiségű (MI nélkül olvasott) anyagokhoz keresőszavak az MI-től
+      list.forEach(x => { const src = x.kind === "item" ? x.it : x.L; x.det = x.kind === "item" ? x.it.det : structs[x.si].det; if (src.epd != null && BY_ID.has(src.epd)) x.fixed = src.epd; });
+      const need = list.filter(x => x.det && !x.fixed);
+      for (let k = 0; sampleFn && k < need.length; k += 40) {
+        asLog(`Anyagok azonosítása: ${Math.min(k + 40, need.length)} / ${need.length}…`);
+        const chunk = need.slice(k, k + 40).map(x => ({ key: x.key, material: x.kind === "item" ? (x.it.material || x.it.name) : x.name, element_type: x.kind === "item" ? x.it.elemType || null : null, quantity: x.kind === "item" ? `${x.it.quantity} ${x.it.unit}${x.it.thickness_mm ? ", " + x.it.thickness_mm + " mm" : ""}` : null, need_group: x.kind === "item" && (!x.it.group || x.it.wall) }));
+        const r = await sampleFn.json(termsPrompt(chunk), { modelTier: "default", cache: false, signal: AS.ctl.signal, maxTokens: 8000 });
+        (r.terms || []).forEach(t => { const x = need.find(y => y.key === t.key); if (!x) return;
+          x.terms = [...(t.search_de || []), ...(t.search_en || []), ...x.terms].filter(z => typeof z === "string" && z.trim());
+          if (x.kind === "item" && SG_BY[t.group] && (!x.it.group || x.it.wall)) { x.it.group = t.group; x.group = t.group; } });
+      }
+      list.forEach(x => { if (x.kind === "item" && !x.group && x.it.wall) { x.it.group = "kfal"; x.group = "kfal"; }
+        x.cands = candidatesFor(x.terms); if (x.fixed != null && !x.cands.some(d => d.i === x.fixed)) x.cands.unshift(BY_ID.get(x.fixed)); });
+      // 2) választás – 20-as csomagokban (MI nélkül: az első találat, „távoli” jelöléssel, kikapcsolva)
+      const ask = list.filter(x => x.cands.length && x.fixed == null);
+      if (!sampleFn) ask.forEach(x => { x.pick = x.cands[0].i; x.conf = "low"; x.reason = "a név szerinti első találat (MI nélkül) – ellenőrizd, és ha jó, kapcsold be"; });
+      for (let k = 0; sampleFn && k < ask.length; k += 20) {
         asLog(`EPD-párosítás: ${Math.min(k + 20, ask.length)} / ${ask.length} anyag…`);
         const chunk = ask.slice(k, k + 20).map(x => ({ key: x.key, material: x.name, quantity: x.kind === "item" ? `${x.it.quantity} ${x.it.unit}${x.it.thickness_mm ? ", " + x.it.thickness_mm + " mm" : ""}${x.it.area_m2 ? ", összesen " + x.it.area_m2 + " m²" : ""}` : `réteg${x.L.thickness_mm ? ", " + x.L.thickness_mm + " mm" : ""}`, candidates: x.cands.map(candInfo) }));
         const r = await sampleFn.json(matchPrompt(chunk), { modelTier: "default", cache: false, signal: AS.ctl.signal, maxTokens: 6000 });
@@ -4176,8 +4432,8 @@ ${JSON.stringify(list)}`;
           x.reason = String(c.reason || "").slice(0, 300);
         });
       }
-      list.forEach(x => { x.on = !!x.pick && x.conf !== "low"; });
-      AS.res = { structs, items, list, skipped, assumptions, when: new Date().toISOString(), files: (AS.docs || []).filter(x => x.text).map(x => x.name) };
+      list.forEach(x => { if (x.fixed != null) { x.pick = x.fixed; x.conf = "given"; x.reason = "a sablonban megadott adatkészlet"; } x.on = !!x.pick && x.conf !== "low"; });
+      AS.res = { structs, items, list, skipped, assumptions, when: new Date().toISOString(), files: (AS.docs || []).filter(x => x.text || x.det).map(x => x.name) };
       asPersist();
       asLog("");
     } catch (e) {
@@ -4211,7 +4467,7 @@ ${JSON.stringify(list)}`;
     if (d.u === "m2" && ms.includes("area")) return { mode: "area", v: "" };
     return { mode: ms.includes("th") ? "th" : ms[0], v: "" };
   }
-  const CONF_L = { high: "biztos", medium: "hasonló", low: "távoli" };
+  const CONF_L = { high: "biztos", medium: "hasonló", low: "távoli", given: "megadva" };
   function asRowHtml(x) {
     const d = x.pick != null ? BY_ID.get(x.pick) : null;
     const s = x.kind === "layer" ? AS.res.structs[x.si] || {} : null;
@@ -4282,36 +4538,40 @@ ${JSON.stringify(list)}`;
   }
   function openAssistant(from) {
     AS = { log: [], res: asUnpack(P.aiLast) };
-    let h = head("MI-asszisztens: mennyiségek és EPD-k a dokumentumból", "Adatbevitel");
-    if (!sampleFn && !AS.res) {
-      h += `<p class="note">Az MI-asszisztens itt nem érhető el. A <b>Claude-os változatban</b> ingyenesen használható (a Claude-fiókodat használja); a telepített programban saját Anthropic API-kulccsal (⋯ → MI-funkciók). Az eredményt a projekt menüjének „Projekt exportálása” pontjával viheted át, és a kezdőlapon a „Projekt importálása” gombbal töltheted be.</p>`;
-      openDrawer(h, from, true); return;
-    }
-    if (sampleFn) h += `<p>Tölts fel egy vagy több fájlt: <b>tételes költségvetést</b> (Excel vagy PDF), a <b>rétegrendek és felületek</b> leírását (PDF, szöveg), vagy másold be a szöveget. A fájlokat együtt dolgozza fel, így a rétegrend és a felületek lehetnek külön fájlban is. Az MI kigyűjti az anyagokat és mennyiségeiket, a program megkeresi hozzájuk a lehetséges adatkészleteket, az MI kiválasztja a legjobbat – te pedig jóváhagyod. Az MI csak a dokumentumban szereplő számokat használja.</p>` +
-      `${AS.res ? `<details class="as-new"><summary>Új feldolgozás (az alábbi eredményt lecseréli)</summary>` : ""}` +
-      `<div class="cm-grid"><label class="field"><span class="label">Dokumentum típusa</span><select id="as-kind">${Object.entries(AS_KIND).map(([k, v]) => `<option value="${k}">${esc(v.split(" (")[0])}</option>`).join("")}</select></label>` +
-      `<label class="field wide"><span class="label">Az épület röviden (opcionális, segít az értelmezésben)</span><input id="as-ctx" placeholder="pl. kétszintes családi ház, 140 m², kerámia falazat, fafödém" value="${esc((P.report && P.report.btype) || "")}"></label></div>` +
+    let h = head("Adatbevitel dokumentumból: mennyiségek és EPD-k", "MI-asszisztens");
+    h += `<div class="as-ways"><div><b>Pontos, MI nélkül</b><span class="hint">ArchiCAD-anyagkimutatás (Excel) vagy a program kitöltött sablonja: a mennyiségeket a program közvetlenül olvassa be; az MI csak az EPD kiválasztásában segít.</span></div>` +
+      `<div><b>MI-vel értelmezve</b><span class="hint">Költségvetés, kiírás, műleírás, rétegrend-leírás (Excel, PDF, szöveg): az MI gyűjti ki a tételeket; ahol a dokumentum nem ad mennyiséget, ott üresen marad.</span></div></div>` +
+      `<details class="as-help"><summary>Hogyan exportálj anyagkimutatást ArchiCAD-ből?</summary><ol>` +
+      `<li>Nyisd meg az <b>Interaktív jegyzék</b> (Interactive Schedule) kimutatásait a Navigátorban vagy a Dokumentum menüből, és hozz létre egy újat <b>Építőanyagok</b> (Building Materials / Components) jegyzékként – vagy használd a sablonban meglévő építőanyag-kimutatást.</li>` +
+      `<li>Feltétel: az elemtípusok közül a szerkezetek (Fal, Födém, Tető, Héj, Oszlop, Gerenda, Lépcső, Alap) – a nyílászárókat külön tételként érdemes megadni.</li>` +
+      `<li>Mezők: <b>Építőanyag neve</b>, <b>Elemtípus</b> (ebből tudja a program a szerkezeti csoportot), <b>Térfogat (nettó)</b>, és ha van: Felület, Vastagság, Sűrűség.</li>` +
+      `<li>Mentsd el Excelbe (a jegyzék ablakában Mentés másként / Exportálás → .xlsx), és töltsd fel ide. A menük neve verziótól és nyelvtől függően kicsit eltérhet; a program a magyar, angol és német oszlopneveket is felismeri.</li>` +
+      `<li>Ha ugyanaz az anyag több sorban szerepel, a program összegzi (elemtípusonként); az „Összesen” sorokat és a légrétegeket kihagyja.</li></ol></details>` +
+      `<div class="btns"><button class="btn" type="button" id="as-tpl">Kitölthető sablon letöltése (Excel)</button></div>`;
+    if (!sampleFn) h += `<p class="note">Az MI itt nem érhető el (a Claude-os változatban ingyenes, a telepített programban API-kulccsal: ⋯ → MI-funkciók). Az ArchiCAD-kimutatás és a kitöltött sablon így is beolvasható; az EPD-t a program a név alapján javasolja, és a táblázatban választod ki.</p>`;
+    h += `${AS.res ? `<details class="as-new"><summary>Új feldolgozás (az alábbi eredményt lecseréli)</summary>` : ""}` +
+      (sampleFn ? `<div class="cm-grid"><label class="field"><span class="label">Szöveges dokumentum típusa</span><select id="as-kind">${Object.entries(AS_KIND).map(([k, v]) => `<option value="${k}">${esc(v.split(" (")[0])}</option>`).join("")}</select></label>` +
+      `<label class="field wide"><span class="label">Az épület röviden (opcionális, segít az értelmezésben)</span><input id="as-ctx" placeholder="pl. kétszintes családi ház, 140 m², kerámia falazat, fafödém" value="${esc((P.report && P.report.btype) || "")}"></label></div>` : `<select id="as-kind" hidden><option value="any"></option></select>`) +
       `<div class="as-in"><label class="btn primary">Fájlok kiválasztása…<input type="file" id="as-file" multiple accept=".xlsx,.xlsm,.xls,.ods,.pdf,.csv,.txt,.md" hidden></label><span class="hint" id="as-fname">Excel, PDF, CSV vagy szöveg. Több fájl egyszerre vagy egymás után is – a lista gyűlik, és együtt dolgozza fel őket.</span></div><ul id="as-files" class="as-files"></ul>` +
-      `<details id="as-paste-w"><summary>…és/vagy másold be a szöveget</summary><textarea id="as-paste" rows="8" placeholder="pl.&#10;Külső fal, 185 m², ebből nyílás 33 m²: 1 cm vakolat, 38 cm Porotherm 38 N+F, 15 cm EPS 80, 0,5 cm nemesvakolat&#10;Zárófödém 140 m²: 25 cm vb. lemez C25/30, 100 kg/m³ vasalás, 20 cm kőzetgyapot…"></textarea></details>` +
+      (sampleFn ? `<details id="as-paste-w"><summary>…és/vagy másold be a szöveget</summary><textarea id="as-paste" rows="8" placeholder="pl.&#10;Külső fal, 185 m², ebből nyílás 33 m²: 1 cm vakolat, 38 cm Porotherm 38 N+F, 15 cm EPS 80, 0,5 cm nemesvakolat&#10;Zárófödém 140 m²: 25 cm vb. lemez C25/30, 100 kg/m³ vasalás, 20 cm kőzetgyapot…"></textarea></details>` : "") +
       `<div class="btns" style="margin-top:10px"><button class="btn primary" type="button" id="as-run">Feldolgozás</button><span class="hint" id="as-st" role="status"></span></div>` +
       `${AS.res ? `</details>` : ""}`;
-    else h += `<p class="note">Új feldolgozás csak a Claude-os változatban vagy API-kulccsal lehetséges; a korábbi eredményből itt is felvehetsz anyagokat.</p>`;
     h += `<div id="as-body" class="as-body"></div>`;
     openDrawer(h, from, true); renderAssist();
   }
   function asFilesHtml() {
     const ul = $("as-files"); if (!ul || !AS) return;
-    ul.innerHTML = (AS.docs || []).map((x, k) => `<li><span class="as-fn">${esc(x.name)}</span><span class="hint">${x.busy ? "beolvasás…" : x.err ? `<span class="cm-err">${esc(x.err)}</span>` : nf(x.text.length, 0) + " karakter"}</span><button class="btn sm" type="button" data-as-rm="${k}" aria-label="${esc(x.name)} eltávolítása">✕</button></li>`).join("");
-    const ok = (AS.docs || []).filter(x => x.text), n = ok.reduce((a, x) => a + x.text.length, 0);
+    ul.innerHTML = (AS.docs || []).map((x, k) => `<li><span class="as-fn">${esc(x.name)}</span><span class="hint">${x.busy ? "beolvasás…" : x.err ? `<span class="cm-err">${esc(x.err)}</span>` : x.det ? `<span class="as-det-ok">${esc(x.det.label)}: ${esc(x.det.info)} · pontos, MI nélkül olvasva</span>` : nf(x.text.length, 0) + " karakter · az MI értelmezi"}</span><button class="btn sm" type="button" data-as-rm="${k}" aria-label="${esc(x.name)} eltávolítása">✕</button></li>`).join("");
+    const ok = (AS.docs || []).filter(x => x.text || x.det), n = ok.reduce((a, x) => a + (x.text || "").length, 0);
     const lb = document.querySelector('#drawer label.btn:has(#as-file)'); if (lb && lb.firstChild && lb.firstChild.nodeType === 3) lb.firstChild.textContent = (AS.docs || []).length ? "+ Újabb fájl hozzáadása…" : "Fájlok kiválasztása…";
-    const st = $("as-st"); if (st && !(AS.docs || []).some(x => x.busy)) st.textContent = ok.length ? `${ok.length} fájl beolvasva, összesen ${nf(n, 0)} karakter. Nyomd meg a „Feldolgozás” gombot.` : "";
+    const st = $("as-st"); if (st && !(AS.docs || []).some(x => x.busy)) st.textContent = ok.length ? `${ok.length} fájl beolvasva. Nyomd meg a „Feldolgozás” gombot.` : "";
   }
   async function asAddFiles(fs) {
     if (!AS || !fs.length) return; AS.docs = AS.docs || [];
     const add = fs.filter(f => !AS.docs.some(x => x.name === f.name && x.size === f.size)).map(f => ({ name: f.name, size: f.size, f, text: "", busy: true }));
     AS.docs.push(...add); asFilesHtml();
     for (const x of add) {
-      try { x.text = (await fileToText(x.f)) || ""; if (!x.text.trim()) x.err = "nincs kiolvasható szöveg (szkennelt PDF?)"; }
+      try { x.det = await detectDet(x.f); if (!x.det) { x.text = (await fileToText(x.f)) || ""; if (!x.text.trim()) x.err = "nincs kiolvasható szöveg (szkennelt PDF?)"; } }
       catch (err) { x.err = (err && err.message) || "nem sikerült beolvasni"; }
       x.busy = false; delete x.f; asFilesHtml();
     }
@@ -4335,14 +4595,17 @@ ${JSON.stringify(list)}`;
     if (!AS || !b.closest("#drawer")) return;
     if (b.id === "as-run") {
       if ((AS.docs || []).some(x => x.busy)) { $("as-st").textContent = "Még tart a fájlok beolvasása…"; return; }
-      const pasted = (($("as-paste") || {}).value || "").trim(), docs = (AS.docs || []).filter(x => x.text);
+      const pasted = (($("as-paste") || {}).value || "").trim(), det = (AS.docs || []).filter(x => x.det), docs = (AS.docs || []).filter(x => x.text && !x.det);
       const all = docs.map(x => ({ name: x.name, text: x.text })).concat(pasted ? [{ name: "bemásolt szöveg", text: pasted }] : []);
       const text = all.length === 1 && !docs.length ? pasted : all.map(x => `=== Fájl: ${x.name} ===\n${x.text.trim()}`).join("\n\n");
-      if (!text) { $("as-st").textContent = "Előbb válassz fájlt, vagy másold be a szöveget."; return; }
+      if (!text && !det.length) { $("as-st").textContent = "Előbb válassz fájlt, vagy másold be a szöveget."; return; }
+      if (text && !sampleFn) { $("as-st").textContent = "A szöveges dokumentumokat (PDF, költségvetés, bemásolt szöveg) csak az MI tudja értelmezni, ami itt nem érhető el. Vedd ki őket a listából: az ArchiCAD-kimutatás és a kitöltött sablon MI nélkül is beolvasható."; return; }
       if (new Blob([text]).size > 900000) { $("as-st").textContent = "A dokumentum nagyon nagy; töltsd fel kisebb részekben."; return; }
-      $("as-st").textContent = ""; AS.res = null; runAssistant(text, $("as-kind").value, $("as-ctx").value.trim());
+      const pre = { structs: [], items: [], skipped: [] }; det.forEach(x => { pre.structs.push(...x.det.structs); pre.items.push(...x.det.items); pre.skipped.push(...x.det.skipped); });
+      $("as-st").textContent = ""; AS.res = null; runAssistant(text, $("as-kind").value, ($("as-ctx") || {}).value ? $("as-ctx").value.trim() : "", JSON.parse(JSON.stringify(pre)));
     }
     if (b.id === "as-stop" && AS.ctl) AS.ctl.abort();
+    if (b.id === "as-tpl") { b.disabled = true; downloadTemplate().catch(err => { const st = $("as-st"); if (st) st.textContent = (err && err.message) || "A sablont nem sikerült elkészíteni."; }).finally(() => { b.disabled = false; }); }
     if (b.dataset.asRm != null) { AS.docs.splice(+b.dataset.asRm, 1); asFilesHtml(); }
     if (b.id === "as-apply") applyAssistant();
     if (b.id === "as-all") { AS.res.list.forEach(x => { if (x.pick && !x.done) x.on = true; }); renderAssist(); asPersist(); }
